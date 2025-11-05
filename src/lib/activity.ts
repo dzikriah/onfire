@@ -3,7 +3,6 @@ import {
   addDoc,
   serverTimestamp,
   query,
-  where,
   getDocs,
   orderBy,
   Timestamp,
@@ -25,14 +24,16 @@ export type ActivityInput = Omit<Activity, 'id' | 'createdAt'>;
 /**
  * Logs a user activity to Firestore.
  * This is a "fire-and-forget" function and does not need to be awaited.
- * @param db The Firestore instance.
+ * @param db The Firestore instance (can be client or admin).
  * @param activity The activity data to log.
  */
-export const logActivity = (db: Firestore, activity: ActivityInput) => {
+export const logActivity = (db: Firestore | any, activity: ActivityInput) => {
   if (!activity.userId) {
     console.error('Activity log attempt failed: Missing userId.');
     return;
   }
+  // This function can now accept both client and admin Firestore instances.
+  // The collection path is compatible with both.
   const activitiesRef = collection(db, 'users', activity.userId, 'activities');
   addDoc(activitiesRef, {
     ...activity,

@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import { useState } from "react"
@@ -10,8 +11,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Button } from "@/components/ui/button"
 import { submitPrompt, type ChatState } from './actions'
 import { useUser } from "@/firebase"
-import { logActivity } from "@/lib/activity"
-
 
 export interface Message {
   id: string
@@ -28,7 +27,7 @@ const languages = [
 ]
 
 export default function AIExpatChatPage() {
-  const { user, firestore } = useUser();
+  const { user } = useUser();
   const [messages, setMessages] = useState<Message[]>([
       {
         id: '1',
@@ -44,7 +43,7 @@ export default function AIExpatChatPage() {
   const [error, setError] = useState<string | null>(null);
 
   const handleSendMessage = async (content: string) => {
-    if (!content.trim() || !user || !firestore) return;
+    if (!content.trim() || !user) return;
 
     const newMessage: Message = {
       id: Date.now().toString(),
@@ -58,14 +57,6 @@ export default function AIExpatChatPage() {
     setIsTyping(true)
     setError(null);
 
-    // Log user activity (fire-and-forget)
-    logActivity(firestore, {
-        userId: user.uid,
-        type: 'chat',
-        title: 'Expat AI Chat Message Sent',
-        description: `User prompt: "${content.substring(0, 100)}${content.length > 100 ? '...' : ''}"`
-    });
-
     const historyForAI = newMessages.slice(0, -1).map(msg => ({
         role: msg.role,
         content: msg.content
@@ -74,6 +65,7 @@ export default function AIExpatChatPage() {
     const result: ChatState = await submitPrompt({
         history: historyForAI,
         prompt: content,
+        userId: user.uid,
     });
 
 

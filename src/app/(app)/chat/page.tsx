@@ -10,8 +10,8 @@ import ChatInputBar from "@/components/ChatInputBar"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { submitPrompt, type ChatState } from './actions'
-import { useUser } from "@/firebase/auth/use-user"
-import type { Message as AIMessage } from '@/ai/schemas'
+import { useUser } from "@/firebase"
+import type { Message as AIMessage } from '@/ai/flows/ai-cultural-consultant-chat'
 
 
 export interface Message {

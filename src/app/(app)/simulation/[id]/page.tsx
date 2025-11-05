@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import {
   Clock,
   X,
@@ -24,9 +24,11 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Separator } from '@/components/ui/separator';
 
-export default function SimulationPage({ params }: { params: { id: string } }) {
+export default function SimulationPage() {
   const router = useRouter();
+  const params = useParams();
   
   // Component State
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -39,7 +41,8 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
 
   // Load scenario data based on URL parameter
   useEffect(() => {
-    const currentScenario = scenarios.find(s => s.id === params.id);
+    const scenarioId = params.id as string;
+    const currentScenario = scenarios.find(s => s.id === scenarioId);
     if (currentScenario) {
       setScenario(currentScenario);
     } else {
@@ -169,25 +172,38 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
               <CardContent>
                 {aiFeedback && !aiFeedback.isError ? (
                   // AI Feedback View
-                  <div className="space-y-4">
+                  <div className="space-y-6">
                     <div className="border rounded-lg p-4 bg-gray-50">
                       <p className="font-semibold text-sm">Your chosen response:</p>
                       <p className="text-gray-700 italic">"{selectedOption?.text}"</p>
                     </div>
-                    <div className="border-primary/50 border-l-4 p-4 bg-primary/5">
-                      <h3 className="font-bold flex items-center gap-2 text-primary">
-                        <Sparkles className="h-5 w-5" />
-                        AI Insight
-                      </h3>
-                      <p className="text-sm text-gray-800 mt-2">
-                        {aiFeedback.feedback}
-                      </p>
-                      <h4 className="font-semibold mt-4 text-gray-900">
-                        Suggestions:
-                      </h4>
-                      <p className="text-sm text-gray-800 mt-1">
-                        {aiFeedback.suggestions}
-                      </p>
+
+                    <div className="rounded-lg border border-primary/20 bg-primary/5">
+                        <div className="p-4">
+                            <h3 className="font-bold flex items-center gap-2 text-primary text-lg">
+                                <Sparkles className="h-5 w-5" />
+                                AI Insight
+                            </h3>
+                            <p className="text-sm text-gray-800 mt-2 leading-relaxed">
+                                {aiFeedback.feedback}
+                            </p>
+                        </div>
+                        
+                        {aiFeedback.suggestions && aiFeedback.suggestions.length > 0 && (
+                            <>
+                                <Separator className='bg-primary/20'/>
+                                <div className="p-4">
+                                    <h4 className="font-semibold text-md text-gray-900">
+                                        Suggestions for Improvement:
+                                    </h4>
+                                    <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-gray-800">
+                                        {aiFeedback.suggestions.map((suggestion, index) => (
+                                            <li key={index} className="leading-relaxed">{suggestion}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </>
+                        )}
                     </div>
                      <Button onClick={handleNextScene}>
                         {isLastScene ? 'Finish Simulation' : 'Continue to Next Scene'}

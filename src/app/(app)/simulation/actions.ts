@@ -18,7 +18,7 @@ const FormSchema = z.object({
 export type FormState = {
   message: string;
   feedback?: string;
-  suggestions?: string;
+  suggestions?: string[];
   isError: boolean;
 };
 
@@ -62,5 +62,3 @@ export async function getFeedback(formData: FormData): Promise<FormState> {
     };
   }
 }
-
-    

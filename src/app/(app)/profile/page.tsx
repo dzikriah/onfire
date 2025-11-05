@@ -1,7 +1,7 @@
 "use client"
 
 import type React from "react"
-import { useState, useEffect }from "react"
+import { useState, useEffect, useTransition } from "react"
 import {
   Menu,
   Drama,
@@ -18,6 +18,7 @@ import {
   Shield,
   Loader2,
   Activity,
+  AlertCircle,
 } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -41,7 +42,8 @@ import { useUser } from "@/firebase"
 import { getActivities, type Activity as ActivityType } from "@/lib/activity"
 import { doc, getDoc } from "firebase/firestore"
 import { formatDistanceToNow } from "date-fns"
-
+import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "firebase/auth"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 type SettingsTab =
   | "profile"
@@ -53,13 +55,16 @@ type SettingsTab =
   | "help"
 
 export default function ProfilePage() {
-  const { user, firestore, loading: userLoading } = useUser()
+  const { user, firestore, auth, loading: userLoading } = useUser()
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile")
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [showProfilePictureModal, setShowProfilePictureModal] = useState(false)
   const [isDownloading, setIsDownloading] = useState(false)
   const [recentActivities, setRecentActivities] = useState<ActivityType[]>([])
   const [activitiesLoading, setActivitiesLoading] = useState(true)
+  const [isPasswordPending, startPasswordTransition] = useTransition();
+  const [passwordStatus, setPasswordStatus] = useState<{ isError: boolean; message: string; } | null>(null);
+
 
   const [formData, setFormData] = useState({
     fullName: "Sarah Johnson",
@@ -84,6 +89,16 @@ export default function ProfilePage() {
   const creditUsage = getCreditUsage(userUsage)
 
   const searchParams = useSearchParams()
+
+  useEffect(() => {
+    if (user) {
+        setFormData(prev => ({
+            ...prev,
+            fullName: user.displayName || 'New User',
+            email: user.email || '',
+        }));
+    }
+  }, [user]);
 
   useEffect(() => {
     const tab = searchParams.get("tab")
@@ -154,6 +169,41 @@ export default function ProfilePage() {
       setShowProfilePictureModal(false)
     }
   }
+  
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user || !auth || !user.email) {
+      setPasswordStatus({ isError: true, message: 'User not authenticated.' });
+      return;
+    }
+    if (formData.newPassword !== formData.confirmPassword) {
+      setPasswordStatus({ isError: true, message: 'New passwords do not match.' });
+      return;
+    }
+    if (formData.newPassword.length < 6) {
+        setPasswordStatus({ isError: true, message: 'Password must be at least 6 characters long.' });
+        return;
+    }
+
+    startPasswordTransition(async () => {
+        setPasswordStatus(null);
+        try {
+            const credential = EmailAuthProvider.credential(user.email!, formData.currentPassword);
+            await reauthenticateWithCredential(user, credential);
+            await updatePassword(user, formData.newPassword);
+            setPasswordStatus({ isError: false, message: 'Password updated successfully!' });
+            setFormData(prev => ({ ...prev, currentPassword: '', newPassword: '', confirmPassword: '' }));
+        } catch (error: any) {
+            let message = 'An error occurred. Please try again.';
+            if (error.code === 'auth/wrong-password') {
+                message = 'Incorrect current password.';
+            } else if (error.code === 'auth/weak-password') {
+                message = 'The new password is too weak.';
+            }
+            setPasswordStatus({ isError: true, message });
+        }
+    });
+  };
 
   const handleDeleteAccount = () => {
     console.log("Deleting account...")
@@ -356,6 +406,7 @@ export default function ProfilePage() {
                         value={formData.email}
                         onChange={handleInputChange}
                         className="flex-1 rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
+                        disabled
                       />
                       <span className="text-xs bg-green-100 text-green-800 rounded-full px-3 py-1 flex items-center gap-1">
                         <CheckCircle className="w-3 h-3" />
@@ -542,50 +593,63 @@ export default function ProfilePage() {
             {activeTab === "account" && (
               <>
                 <div className="soft-card rounded-2xl bg-white shadow-lg p-8">
-                  <h3 className="text-lg font-bold text-black mb-4">
-                    Change Password
-                  </h3>
-                  <div className="space-y-4">
-                    <div>
-                      <label className="block text-sm font-medium text-black mb-2">
-                        Current Password
-                      </label>
-                      <Input
-                        type="password"
-                        name="currentPassword"
-                        value={formData.currentPassword}
-                        onChange={handleInputChange}
-                        className="w-full rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
-                      />
+                   <form onSubmit={handlePasswordChange}>
+                    <h3 className="text-lg font-bold text-black mb-4">
+                        Change Password
+                    </h3>
+                    {passwordStatus && (
+                        <Alert variant={passwordStatus.isError ? "destructive" : "default"} className={`mb-4 ${passwordStatus.isError ? '' : 'bg-green-50 border-green-200 text-green-800'}`}>
+                            <AlertCircle className={`h-4 w-4 ${passwordStatus.isError ? 'text-destructive' : 'text-green-600'}`} />
+                            <AlertTitle>{passwordStatus.isError ? 'Error' : 'Success'}</AlertTitle>
+                            <AlertDescription>{passwordStatus.message}</AlertDescription>
+                        </Alert>
+                    )}
+                    <div className="space-y-4">
+                        <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                            Current Password
+                        </label>
+                        <Input
+                            type="password"
+                            name="currentPassword"
+                            value={formData.currentPassword}
+                            onChange={handleInputChange}
+                            required
+                            className="w-full rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
+                        />
+                        </div>
+                        <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                            New Password
+                        </label>
+                        <Input
+                            type="password"
+                            name="newPassword"
+                            value={formData.newPassword}
+                            onChange={handleInputChange}
+                             required
+                            className="w-full rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
+                        />
+                        </div>
+                        <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                            Confirm New Password
+                        </label>
+                        <Input
+                            type="password"
+                            name="confirmPassword"
+                            value={formData.confirmPassword}
+                            onChange={handleInputChange}
+                             required
+                            className="w-full rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
+                        />
+                        </div>
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium text-black mb-2">
-                        New Password
-                      </label>
-                      <Input
-                        type="password"
-                        name="newPassword"
-                        value={formData.newPassword}
-                        onChange={handleInputChange}
-                        className="w-full rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-black mb-2">
-                        Confirm New Password
-                      </label>
-                      <Input
-                        type="password"
-                        name="confirmPassword"
-                        value={formData.confirmPassword}
-                        onChange={handleInputChange}
-                        className="w-full rounded-xl border-2 border-black/20 bg-white p-3 focus:border-black focus:outline-none"
-                      />
-                    </div>
-                  </div>
-                  <Button className="mt-6 rounded-full bg-black text-white px-6 py-2 shadow-md hover:bg-gray-800 transition-colors">
-                    Update Password
-                  </Button>
+                    <Button type="submit" disabled={isPasswordPending} className="mt-6 rounded-full bg-black text-white px-6 py-2 shadow-md hover:bg-gray-800 transition-colors">
+                         {isPasswordPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                        Update Password
+                    </Button>
+                   </form>
                 </div>
 
                 <div className="soft-card rounded-2xl bg-red-50 border-l-4 border-red-500 p-6">
@@ -1056,5 +1120,3 @@ export default function ProfilePage() {
     </div>
   )
 }
-
-    

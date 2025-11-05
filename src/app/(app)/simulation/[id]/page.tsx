@@ -11,6 +11,7 @@ import {
   Loader2,
   AlertCircle,
   CheckCircle,
+  ArrowRight,
 } from 'lucide-react';
 import { scenarios, type Scenario, type ResponseOption } from '@/lib/data';
 import { getFeedback, type FormState } from '../actions';
@@ -26,33 +27,27 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function SimulationPage({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const [id, setId] = useState<string | null>(null);
-
+  
+  // Component State
   const [scenario, setScenario] = useState<Scenario | null>(null);
+  const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
   const [timeElapsed, setTimeElapsed] = useState(0);
-  const [selectedOption, setSelectedOption] = useState<ResponseOption | null>(
-    null
-  );
+  const [selectedOption, setSelectedOption] = useState<ResponseOption | null>(null);
   const [aiFeedback, setAiFeedback] = useState<FormState | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [isPending, startTransition] = useTransition();
 
+  // Load scenario data based on URL parameter
   useEffect(() => {
-    // This component is a Client Component, so we can read the param on the client.
-    setId(params.id);
-  }, [params.id]);
-
-
-  useEffect(() => {
-    if (!id) return;
-    const currentScenario = scenarios.find(s => s.id === id);
+    const currentScenario = scenarios.find(s => s.id === params.id);
     if (currentScenario) {
       setScenario(currentScenario);
     } else {
       router.push('/simulation');
     }
-  }, [id, router]);
+  }, [params.id, router]);
 
+  // Timer for the simulation duration
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeElapsed(prev => prev + 1);
@@ -66,16 +61,28 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const handleNextScene = () => {
+    if (!scenario) return;
+    
+    if (currentSceneIndex < scenario.scenes.length - 1) {
+      setCurrentSceneIndex(prevIndex => prevIndex + 1);
+      setAiFeedback(null);
+      setSelectedOption(null);
+    } else {
+      // End of scenario, navigate to a results page or back to the list
+      router.push('/simulation');
+    }
+  };
+
   const handleSubmit = () => {
     if (!scenario || !selectedOption) return;
 
-    // Use currentScene from the scenario state
-    const currentScene = scenario.scenes[0];
+    const currentScene = scenario.scenes[currentSceneIndex];
 
     const formData = new FormData();
     formData.append('scenario', currentScene.characterPrompt);
     // Add the cultural note to the response to give the AI more context
-    const responseWithContext = `${selectedOption.text} (Note: This response is ${selectedOption.culturalNote})`;
+    const responseWithContext = `${selectedOption.text} (Cultural Note: This response is ${selectedOption.culturalNote})`;
     formData.append('response', responseWithContext);
     formData.append('culturalContext', scenario.culturalContext);
 
@@ -83,11 +90,6 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
       const result = await getFeedback(formData);
       setAiFeedback(result);
     });
-  };
-
-  const handleTryAnotherResponse = () => {
-    setAiFeedback(null);
-    setSelectedOption(null);
   };
 
   const handleExitClick = () => {
@@ -106,10 +108,12 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
     );
   }
 
-  const currentScene = scenario.scenes[0];
+  const currentScene = scenario.scenes[currentSceneIndex];
+  const isLastScene = currentSceneIndex === scenario.scenes.length - 1;
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
+      {/* Header */}
       <div className="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 shadow-sm p-4 z-50">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <h2 className="font-semibold text-lg">{scenario.title}</h2>
@@ -129,8 +133,10 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
         </div>
       </div>
 
+      {/* Main Content */}
       <div className="flex-1 pt-24 pb-12">
         <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Left/Main Panel */}
           <div className="lg:col-span-2 space-y-6">
             {/* Character & Scene */}
             <div className="border border-gray-200 rounded-2xl bg-gray-50 p-6 shadow-sm">
@@ -162,6 +168,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
               </CardHeader>
               <CardContent>
                 {aiFeedback && !aiFeedback.isError ? (
+                  // AI Feedback View
                   <div className="space-y-4">
                     <div className="border rounded-lg p-4 bg-gray-50">
                       <p className="font-semibold text-sm">Your chosen response:</p>
@@ -182,11 +189,13 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
                         {aiFeedback.suggestions}
                       </p>
                     </div>
-                     <Button onClick={handleTryAnotherResponse} variant="outline">
-                        Choose a different response
+                     <Button onClick={handleNextScene}>
+                        {isLastScene ? 'Finish Simulation' : 'Continue to Next Scene'}
+                        <ArrowRight className="ml-2 h-4 w-4" />
                       </Button>
                   </div>
                 ) : (
+                  // Response Selection View
                   <div className="space-y-4">
                      <div className="space-y-3">
                       {currentScene.options.map((option) => (
@@ -232,7 +241,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
             </Card>
           </div>
 
-          {/* Sidebar */}
+          {/* Right Sidebar */}
           <div className="space-y-4">
             <Card>
               <CardHeader className="flex flex-row items-center gap-2">
@@ -265,10 +274,22 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
                 </CardContent>
               </Card>
             )}
+             <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Progress</CardTitle>
+                </CardHeader>
+                <CardContent>
+                   <p className="text-sm text-muted-foreground">Scene {currentSceneIndex + 1} of {scenario.scenes.length}</p>
+                    <div className="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                        <div className="bg-primary h-2.5 rounded-full" style={{ width: `${((currentSceneIndex + 1) / scenario.scenes.length) * 100}%` }}></div>
+                    </div>
+                </CardContent>
+            </Card>
           </div>
         </div>
       </div>
 
+      {/* Exit Confirmation Modal */}
       {showExitConfirm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">

@@ -6,7 +6,7 @@ export type ResponseOption = {
 };
 
 export type Scene = {
-  sceneDescription: string;
+  sceneId: number;
   characterPrompt: string;
   options: ResponseOption[];
 };
@@ -54,8 +54,8 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
       {
-        sceneDescription: 'You have just presented your final offer. The air is thick with anticipation when Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
-        characterPrompt: 'Thank you for your detailed proposal. It is very comprehensive.',
+        sceneId: 1,
+        characterPrompt: 'You have just presented your final offer. The air is thick with anticipation when Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
         options: [
           {
             id: 'A',
@@ -72,6 +72,27 @@ export const scenarios: Scenario[] = [
             text: 'Is there something wrong with the proposal? Your silence is making me nervous.',
             culturalNote: 'This response interprets silence negatively and shows a lack of composure.'
           }
+        ]
+      },
+      {
+        sceneId: 2,
+        characterPrompt: 'Mr. Tanaka nods slightly in response to your patience. He then says, "There is one small point of concern regarding the implementation timeline. It seems very ambitious."',
+        options: [
+            {
+                id: 'A',
+                text: 'We are confident we can meet it. Our team is the best in the business.',
+                culturalNote: 'This can be perceived as overly boastful and dismissive of his concern.'
+            },
+            {
+                id: 'B',
+                text: 'I understand your concern. Could you elaborate on which parts of the timeline you see as the biggest challenge? We are open to discussing adjustments.',
+                culturalNote: 'This shows respect for his opinion and opens a collaborative dialogue.'
+            },
+            {
+                id: 'C',
+                text: 'The timeline is standard for a project of this scope. We cannot change it.',
+                culturalNote: 'This is inflexible and confrontational, which can harm the relationship.'
+            }
         ]
       }
     ]
@@ -100,8 +121,8 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
       {
-        sceneDescription: 'You are halfway through your presentation. You have just finished explaining a recent challenge where your team faced a minor production delay but managed to get back on schedule. Mr. Sato listens intently, without expression, and then asks:',
-        characterPrompt: 'Thank you for the detailed explanation. What measures are you taking to prevent such a delay from happening again in the future?',
+        sceneId: 1,
+        characterPrompt: 'You are halfway through your presentation. You have just finished explaining a recent challenge where your team faced a minor production delay but managed to get back on schedule. Mr. Sato listens intently, without expression, and then asks: "Thank you for the detailed explanation. What measures are you taking to prevent such a delay from happening again in the future?"',
         options: [
           {
             id: 'A',
@@ -120,6 +141,27 @@ export const scenarios: Scenario[] = [
           }
         ],
       },
+      {
+        sceneId: 2,
+        characterPrompt: 'Mr. Sato considers your countermeasure. He then asks, "Regarding your next quarter\'s forecast, the growth projection seems quite high. What is the basis for this optimism?"',
+        options: [
+          {
+            id: 'A',
+            text: 'We are sure we can achieve it. We plan to work harder and longer hours if needed.',
+            culturalNote: 'This lacks a data-driven basis and relies on effort alone, which may not be convincing.'
+          },
+          {
+            id: 'B',
+            text: 'The forecast is based on a new marketing campaign launching next month and a recent competitor analysis showing a gap in the market. Here is the supporting data.',
+            culturalNote: 'This provides a logical, data-backed rationale for the forecast, which is highly valued.'
+          },
+          {
+            id: 'C',
+            text: 'It is an ambitious goal, but we believe in setting high targets to motivate the team.',
+            culturalNote: 'This may sound like you are setting unrealistic expectations without a solid plan.'
+          }
+        ]
+      }
     ],
   },
   {
@@ -140,8 +182,8 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
        {
-        sceneDescription: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine. You ask to speak with him privately.',
-        characterPrompt: 'Guten Tag! Yes, what is it?',
+        sceneId: 1,
+        characterPrompt: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine and ask to speak with him privately. He responds, "Guten Tag! Yes, what is it?"',
         options: [
           {
             id: 'A',
@@ -158,6 +200,27 @@ export const scenarios: Scenario[] = [
             text: 'I\'m really disappointed about the delay, Klaus. The whole team is now under pressure because of this.',
             culturalNote: 'This response is emotionally charged and focuses on blame, which is generally not productive in this cultural context.'
           }
+        ]
+      },
+      {
+        sceneId: 2,
+        characterPrompt: 'Klaus considers your direct feedback. He explains a technical issue that caused the delay. He then says, "I have fixed the issue, but I believe the initial time estimate for that task was not realistic."',
+        options: [
+            {
+                id: 'A',
+                text: 'Everyone else is managing their time. We all have to stick to the schedule.',
+                culturalNote: 'This is dismissive of his valid point and may create resentment.'
+            },
+            {
+                id: 'B',
+                text: 'Thank you for the explanation. Let\'s review the time estimates for future tasks together to ensure they are accurate. Your expertise is valuable here.',
+                culturalNote: 'This is collaborative and shows you value his professional opinion, turning a problem into a process improvement.'
+            },
+            {
+                id: 'C',
+                text: 'I\'ll see what I can do, but no promises. The deadlines are set from above.',
+                culturalNote: 'This is a non-committal response that avoids taking responsibility for project planning.'
+            }
         ]
       }
     ]
@@ -180,8 +243,8 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
        {
-        sceneDescription: 'As you try to start, you notice a couple of team members are having a quiet but animated side-conversation about a weekend football match. The agenda is full, and you need to get started.',
-        characterPrompt: '(Chatting with a colleague) ...and then he scored in the last minute! Unbelievable!',
+        sceneId: 1,
+        characterPrompt: 'As you try to start, you notice a couple of team members are having a quiet but animated side-conversation about a weekend football match. The agenda is full, and you need to get started. One of them says, "...and then he scored in the last minute! Unbelievable!"',
         options: [
           {
             id: 'A',
@@ -198,6 +261,27 @@ export const scenarios: Scenario[] = [
             text: 'Ignore the side-conversation and start talking loudly over them to begin the meeting.',
             culturalNote: 'This response is passive-aggressive and disrespectful, which is highly likely to offend team members.'
           }
+        ]
+      },
+      {
+        sceneId: 2,
+        characterPrompt: 'The team settles down, and you begin the first agenda item. Sofia, the marketing lead, passionately disagrees with a point in your plan, interrupting you to make her case. "I don\'t think this will work for our customers here," she says emphatically.',
+        options: [
+            {
+                id: 'A',
+                text: 'Sofia, please wait until I have finished speaking. We will have a Q&A at the end.',
+                culturalNote: 'This enforces rigid turn-taking, which can be seen as stifling in a culture where interruptions signify engagement.'
+            },
+            {
+                id: 'B',
+                text: 'That\'s an interesting perspective, Sofia. Thank you for sharing. Tell me more about why you think that is.',
+                culturalNote: 'This embraces the interruption as a sign of engagement and encourages open discussion, showing you value her input.'
+            },
+            {
+                id: 'C',
+                text: 'Let\'s take this offline. We need to stick to the agenda for now.',
+                culturalNote: 'This shuts down the conversation and may make Sofia feel her contribution is not valued.'
+            }
         ]
       }
     ]

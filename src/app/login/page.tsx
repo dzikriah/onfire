@@ -1,15 +1,13 @@
 "use client"
 
-import type React from "react"
+import { useState, useEffect } from "react"
+import { signIn, useSession } from "next-auth/react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
-import { useState, useEffect } from "react"
 import { Footer } from "@/components/Footer"
 import { Navbar } from "@/components/Navbar"
-import { useAuth, useUser } from "@/firebase"
-import { useRouter } from "next/navigation"
-import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, AuthErrorCodes } from "firebase/auth"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertCircle, Loader2 } from "lucide-react"
 
@@ -18,57 +16,46 @@ export default function LoginPage() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const auth = useAuth()
-  const { user, isUserLoading } = useUser()
   const router = useRouter()
+  const { data: session, status } = useSession()
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (status === "authenticated") {
       router.push("/dashboard")
     }
-  }, [user, isUserLoading, router])
-
-  const getFriendlyErrorMessage = (errorCode: string) => {
-    switch (errorCode) {
-      case AuthErrorCodes.INVALID_LOGIN_CREDENTIALS:
-        return "Invalid email or password. Please try again."
-      case AuthErrorCodes.USER_DELETED:
-        return "This user account has been deleted."
-      case AuthErrorCodes.TOO_MANY_ATTEMPTS_TRY_LATER:
-        return "Access to this account has been temporarily disabled due to many failed login attempts. You can immediately restore it by resetting your password or you can try again later."
-      default:
-        return "An unexpected error occurred. Please try again."
-    }
-  }
+  }, [status, router])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!auth) return
     setLoading(true)
     setError(null)
+
     try {
-      await signInWithEmailAndPassword(auth, email, password)
-      router.push("/dashboard")
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      })
+
+      if (result?.error) {
+        setError("Invalid email or password")
+      } else {
+        router.push("/dashboard")
+      }
     } catch (err: any) {
-      setError(getFriendlyErrorMessage(err.code))
+      setError("An error occurred. Please try again.")
     } finally {
       setLoading(false)
     }
   }
 
   const handleGoogleLogin = async () => {
-    if (!auth) return
     setLoading(true)
     setError(null)
-    const provider = new GoogleAuthProvider()
     try {
-      await signInWithPopup(auth, provider)
-      router.push("/dashboard")
+      await signIn("google", { callbackUrl: "/dashboard" })
     } catch (err: any) {
-      if (err.code !== AuthErrorCodes.POPUP_CLOSED_BY_USER) {
-        setError(getFriendlyErrorMessage(err.code))
-      }
-    } finally {
+      setError("Google login failed")
       setLoading(false)
     }
   }
@@ -78,24 +65,22 @@ export default function LoginPage() {
     setPassword("demo123")
   }
 
-  if (isUserLoading || user) {
+  if (status === "loading") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
-    );
+    )
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
-
       <div className="h-[73px]" />
 
       <div className="flex flex-1">
-        {/* Left Side - Decorative with Image */}
+        {/* Left Side - Decorative */}
         <div className="hidden lg:flex lg:w-1/2 bg-black relative overflow-hidden items-center justify-center p-12">
-          {/* Large Gray Organic Blob Shape */}
           <div
             className="absolute w-[600px] h-[600px] bg-gray-300"
             style={{
@@ -103,8 +88,6 @@ export default function LoginPage() {
               transform: "rotate(-15deg)",
             }}
           />
-
-          {/* Black Oval Frame with Image */}
           <div className="relative z-10 w-[400px] h-[500px] bg-black rounded-[50%] flex items-center justify-center shadow-2xl">
             <img
               src="/colorful-hot-air-balloon-in-sky.jpg"
@@ -116,7 +99,6 @@ export default function LoginPage() {
 
         {/* Right Side - Form */}
         <div className="w-full lg:w-1/2 flex flex-col">
-          {/* Form Content */}
           <div className="flex-1 flex items-center justify-center px-6 py-12">
             <div className="w-full max-w-md">
               <div className="mb-10">
@@ -124,14 +106,13 @@ export default function LoginPage() {
                 <p className="text-gray-600">Sign in to continue your journey</p>
               </div>
 
-               {error && (
+              {error && (
                 <Alert variant="destructive" className="mb-6">
                   <AlertCircle className="h-4 w-4" />
                   <AlertTitle>Login Failed</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
               )}
-
 
               <div className="mb-6 p-4 bg-gray-100 border border-gray-300 rounded-full">
                 <div className="flex items-start gap-3">
@@ -247,7 +228,6 @@ export default function LoginPage() {
         </div>
       </div>
 
-      {/* Footer */}
       <Footer />
     </div>
   )

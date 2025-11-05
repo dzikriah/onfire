@@ -1,19 +1,15 @@
 "use client"
 
-import type React from "react"
+import { useState, useEffect } from "react"
+import { signIn, useSession } from "next-auth/react"
+import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
-import { useState, useEffect } from "react"
 import { Footer } from "@/components/Footer"
 import { Navbar } from "@/components/Navbar"
-import { useAuth, useUser } from "@/firebase"
-import { useRouter } from "next/navigation"
-import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile, AuthErrorCodes } from "firebase/auth"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertCircle, Loader2 } from "lucide-react"
-import { setDoc, doc } from "firebase/firestore"
-import { useFirestore } from "@/firebase"
 
 export default function SignUpPage() {
   const [fullName, setFullName] = useState("")
@@ -21,101 +17,81 @@ export default function SignUpPage() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const auth = useAuth()
-  const firestore = useFirestore()
-  const { user, isUserLoading } = useUser()
   const router = useRouter()
+  const { data: session, status } = useSession()
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (status === "authenticated") {
       router.push("/onboarding")
     }
-  }, [user, isUserLoading, router])
-  
-  const getFriendlyErrorMessage = (errorCode: string) => {
-    switch (errorCode) {
-      case AuthErrorCodes.EMAIL_EXISTS:
-        return "This email address is already in use by another account."
-      case AuthErrorCodes.INVALID_EMAIL:
-        return "The email address is not valid."
-      case AuthErrorCodes.WEAK_PASSWORD:
-        return "The password is too weak. It must be at least 6 characters long."
-      default:
-        return "An unexpected error occurred. Please try again."
-    }
-  }
-
+  }, [status, router])
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!auth || !firestore) return
     setLoading(true)
     setError(null)
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password)
-      await updateProfile(userCredential.user, { displayName: fullName })
-      
-      // Create user document in Firestore
-      await setDoc(doc(firestore, "users", userCredential.user.uid), {
-        id: userCredential.user.uid,
-        email: userCredential.user.email,
-        fullName: fullName,
-        registrationDate: new Date().toISOString(),
-      });
 
-      router.push("/onboarding")
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, fullName }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        setError(data.error || "Registration failed")
+        setLoading(false)
+        return
+      }
+
+      // Auto login after registration
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      })
+
+      if (result?.error) {
+        setError("Registration successful but login failed")
+      } else {
+        router.push("/onboarding")
+      }
     } catch (err: any) {
-      setError(getFriendlyErrorMessage(err.code))
+      setError("An error occurred. Please try again.")
     } finally {
       setLoading(false)
     }
   }
 
   const handleGoogleSignUp = async () => {
-    if (!auth || !firestore) return
     setLoading(true)
     setError(null)
-    const provider = new GoogleAuthProvider()
     try {
-      const result = await signInWithPopup(auth, provider);
-      const gUser = result.user;
-
-      // Create user document in Firestore for new Google user
-      await setDoc(doc(firestore, "users", gUser.uid), {
-        id: gUser.uid,
-        email: gUser.email,
-        fullName: gUser.displayName,
-        registrationDate: new Date().toISOString(),
-      }, { merge: true }); // Use merge to avoid overwriting existing data if they logged in before
-
-      router.push("/onboarding")
+      await signIn("google", { callbackUrl: "/onboarding" })
     } catch (err: any) {
-      if (err.code !== AuthErrorCodes.POPUP_CLOSED_BY_USER) {
-        setError(getFriendlyErrorMessage(err.code));
-      }
-    } finally {
+      setError("Google sign-up failed")
       setLoading(false)
     }
   }
 
-  if (isUserLoading || user) {
+  if (status === "loading") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-white">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
-    );
+    )
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
-
       <div className="h-[97px]" />
 
       <div className="flex flex-1">
-        {/* Left Side - Decorative with Image */}
+        {/* Left Side - Decorative */}
         <div className="hidden lg:flex lg:w-1/2 bg-black relative overflow-hidden items-center justify-center p-12">
-          {/* Large Yellow Organic Blob Shape */}
           <div
             className="absolute w-[600px] h-[600px] bg-[#FFD93D]"
             style={{
@@ -123,8 +99,6 @@ export default function SignUpPage() {
               transform: "rotate(-15deg)",
             }}
           />
-
-          {/* Blue Oval Frame with Image */}
           <div className="relative z-10 w-[400px] h-[500px] bg-black rounded-[50%] flex items-center justify-center shadow-2xl">
             <img
               src="/colorful-hot-air-balloon-in-sky.jpg"
@@ -136,14 +110,13 @@ export default function SignUpPage() {
 
         {/* Right Side - Form */}
         <div className="w-full lg:w-1/2 flex flex-col">
-          {/* Form Content */}
           <div className="flex-1 flex items-center justify-center px-6 py-12">
             <div className="w-full max-w-md">
               <div className="mb-10">
                 <h1 className="text-4xl font-bold text-black mb-3">Create your Free Account</h1>
               </div>
 
-               {error && (
+              {error && (
                 <Alert variant="destructive" className="mb-6">
                   <AlertCircle className="h-4 w-4" />
                   <AlertTitle>Sign-up Failed</AlertTitle>

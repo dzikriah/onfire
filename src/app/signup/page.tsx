@@ -12,6 +12,8 @@ import { useRouter } from "next/navigation"
 import { createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile, AuthErrorCodes } from "firebase/auth"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { AlertCircle, Loader2 } from "lucide-react"
+import { setDoc, doc } from "firebase/firestore"
+import { useFirestore } from "@/firebase"
 
 export default function SignUpPage() {
   const [fullName, setFullName] = useState("")
@@ -20,12 +22,13 @@ export default function SignUpPage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const auth = useAuth()
+  const firestore = useFirestore()
   const { user, isUserLoading } = useUser()
   const router = useRouter()
 
   useEffect(() => {
     if (!isUserLoading && user) {
-      router.push("/dashboard")
+      router.push("/onboarding")
     }
   }, [user, isUserLoading, router])
   
@@ -45,13 +48,22 @@ export default function SignUpPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!auth) return
+    if (!auth || !firestore) return
     setLoading(true)
     setError(null)
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password)
       await updateProfile(userCredential.user, { displayName: fullName })
-      router.push("/dashboard")
+      
+      // Create user document in Firestore
+      await setDoc(doc(firestore, "users", userCredential.user.uid), {
+        id: userCredential.user.uid,
+        email: userCredential.user.email,
+        fullName: fullName,
+        registrationDate: new Date().toISOString(),
+      });
+
+      router.push("/onboarding")
     } catch (err: any) {
       setError(getFriendlyErrorMessage(err.code))
     } finally {
@@ -60,13 +72,23 @@ export default function SignUpPage() {
   }
 
   const handleGoogleSignUp = async () => {
-    if (!auth) return
+    if (!auth || !firestore) return
     setLoading(true)
     setError(null)
     const provider = new GoogleAuthProvider()
     try {
-      await signInWithPopup(auth, provider)
-      router.push("/dashboard")
+      const result = await signInWithPopup(auth, provider);
+      const gUser = result.user;
+
+      // Create user document in Firestore for new Google user
+      await setDoc(doc(firestore, "users", gUser.uid), {
+        id: gUser.uid,
+        email: gUser.email,
+        fullName: gUser.displayName,
+        registrationDate: new Date().toISOString(),
+      }, { merge: true }); // Use merge to avoid overwriting existing data if they logged in before
+
+      router.push("/onboarding")
     } catch (err: any) {
       if (err.code !== AuthErrorCodes.POPUP_CLOSED_BY_USER) {
         setError(getFriendlyErrorMessage(err.code));

@@ -39,7 +39,20 @@ const nextConfig: NextConfig = {
       }
     }
     return config
-  }
+  },
+  // Add experimental settings for allowedDevOrigins and Turbopack
+  experimental: {
+    // This is required to allow requests from the development environment (cloud workstation)
+    allowedDevOrigins: ["*.cloudworkstations.dev"],
+  },
+  // Add specific Turbopack configuration to resolve the 'async_hooks' issue
+  turbo: {
+    resolve: {
+      fallback: {
+        async_hooks: false,
+      },
+    },
+  },
 };
 
 export default nextConfig;

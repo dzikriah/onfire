@@ -83,6 +83,102 @@
       "description": "Traditional Chinese architecture like the Great Wall or a temple.",
       "imageUrl": "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=800&q=80",
       "imageHint": "china architecture"
+    },
+    {
+      "id": "guide-japan-bowing",
+      "description": "Two business people bowing to each other.",
+      "imageUrl": "https://images.unsplash.com/photo-1545109070-77cf80ebb1e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGJvd2luZ3xlbnwwfHx8fDE3NjIzMzQ1NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business bowing"
+    },
+    {
+      "id": "guide-japan-meishi",
+      "description": "Exchanging business cards.",
+      "imageUrl": "https://images.unsplash.com/photo-1624567881801-a5a85867d990?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxidXNpbmVzcyUyMGNhcmRzfGVufDB8fHx8MTc2MjI4ODI5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business cards"
+    },
+    {
+      "id": "guide-japan-gift",
+      "description": "Giving a wrapped gift.",
+      "imageUrl": "https://images.unsplash.com/photo-1591313558566-96492bbec45d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxnaWZ0JTIwZ2l2aW5nfGVufDB8fHx8MTc2MjI4NTg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gift giving"
+    },
+    {
+      "id": "guide-japan-punctuality",
+      "description": "A person looking at a watch.",
+      "imageUrl": "https://images.unsplash.com/photo-1602503497793-4094d8c53e88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3YXRjaCUyMHRpbWV8ZW58MHx8fHwxNzYyMjk4Mjg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "watch time"
+    },
+    {
+      "id": "guide-japan-communication",
+      "description": "Two people in a subtle business conversation.",
+      "imageUrl": "https://images.unsplash.com/photo-1573497620053-ea5300f94f21?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGNvbnZlcnNhdGlvbnxlbnwwfHx8fDE3NjIzMzQ1NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business conversation"
+    },
+    {
+      "id": "guide-japan-seating",
+      "description": "A diagram of Kamiza and Shimoza seating.",
+      "imageUrl": "https://images.unsplash.com/photo-1582653291997-079a1c04e5a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtZWV0aW5nJTIwcm9vbXxlbnwwfHx8fDE3NjIzMzE2MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meeting room"
+    },
+    {
+      "id": "guide-korea-hierarchy",
+      "description": "A senior person leading a meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1758686254041-88d7b6ecee8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzZW5pb3IlMjBtZWV0aW5nfGVufDB8fHx8MTc2MjMzNDU0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "senior meeting"
+    },
+    {
+      "id": "guide-korea-meishi",
+      "description": "Exchanging business cards in a Korean context.",
+      "imageUrl": "https://images.unsplash.com/photo-1758721211964-a922a19d9208?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxrb3JlYW4lMjBidXNpbmVzc3xlbnwwfHx8fDE3NjIzMzQ1NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "korean business"
+    },
+    {
+      "id": "guide-korea-hoesik",
+      "description": "A team dinner with soju.",
+      "imageUrl": "https://images.unsplash.com/photo-1631942713685-7be3eb06822b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0ZWFtJTIwZGlubmVyfGVufDB8fHx8MTc2MjMzNDU0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "team dinner"
+    },
+    {
+      "id": "guide-korea-nunchi",
+      "description": "A person observing a group interaction thoughtfully.",
+      "imageUrl": "https://images.unsplash.com/photo-1758270705555-015de348a48a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxncm91cCUyMGR5bmFtaWNzfGVufDB8fHx8MTc2MjMzNDU0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "group dynamics"
+    },
+    {
+      "id": "guide-korea-kibun",
+      "description": "A pleasant and harmonious group atmosphere.",
+      "imageUrl": "https://images.unsplash.com/photo-1683445144198-9b989512f30b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXJtb25pb3VzJTIwbWVldGluZ3xlbnwwfHx8fDE3NjIzMzQ1NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "harmonious meeting"
+    },
+    {
+      "id": "guide-china-guanxi",
+      "description": "Business people shaking hands warmly.",
+      "imageUrl": "https://images.unsplash.com/photo-1686771416282-3888ddaf249b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxidXNpbmVzcyUyMGhhbmRzaGFrZXxlbnwwfHx8fDE3NjIzMDI0Njh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business handshake"
+    },
+    {
+      "id": "guide-china-face",
+      "description": "A person receiving a compliment in a group.",
+      "imageUrl": "https://images.unsplash.com/photo-1524070915974-97838e0bbbf2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncm91cCUyMHByYWlzZXxlbnwwfHx8fDE3NjIzMzQ1NDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "group praise"
+    },
+    {
+      "id": "guide-china-banquet",
+      "description": "A large business banquet with many dishes.",
+      "imageUrl": "https://images.unsplash.com/photo-1646781652500-40015cee4917?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxidXNpbmVzcyUyMGJhbnF1ZXR8ZW58MHx8fHwxNzYyMzM0NTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business banquet"
+    },
+    {
+      "id": "guide-china-negotiation",
+      "description": "A long negotiation table.",
+      "imageUrl": "https://images.unsplash.com/photo-1733059312871-f15a83c3ff2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxuZWdvdGlhdGlvbiUyMHRhYmxlfGVufDB8fHx8MTc2MjMzNDU0OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "negotiation table"
+    },
+    {
+      "id": "guide-china-gift",
+      "description": "A person politely refusing a gift.",
+      "imageUrl": "https://images.unsplash.com/photo-1677753727712-c79ce4c420c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxidXNpbmVzcyUyMGdpZnR8ZW58MHx8fHwxNzYyMzM0NTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business gift"
     }
   ]
 }

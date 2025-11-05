@@ -1,3 +1,4 @@
+
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { countryGuides } from "@/lib/data";
@@ -13,18 +14,18 @@ export default function CountryGuidePage({ params }: { params: { country: string
     notFound();
   }
   
-  const image = PlaceHolderImages.find(img => img.id === guide.image);
+  const heroImage = PlaceHolderImages.find(img => img.id === guide.image);
 
   return (
     <div className="flex flex-1 flex-col">
-       {image && (
+       {heroImage && (
         <div className="relative h-64 w-full">
             <Image
-                src={image.imageUrl}
+                src={heroImage.imageUrl}
                 alt={guide.name}
                 fill
                 className="object-cover"
-                data-ai-hint={image.imageHint}
+                data-ai-hint={heroImage.imageHint}
             />
              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         </div>
@@ -39,16 +40,34 @@ export default function CountryGuidePage({ params }: { params: { country: string
                 <CardHeader>
                     <CardTitle className="text-2xl">Key Etiquette & Communication Styles</CardTitle>
                 </CardHeader>
-                <CardContent>
-                    <div className="space-y-4">
-                        {guide.etiquette.map((item: any, index: number) => (
-                            <div key={item.title}>
-                                <h3 className="font-semibold text-lg">{item.title}</h3>
-                                <p className="text-muted-foreground mt-1">{item.description}</p>
-                                {index < guide.etiquette.length - 1 && <Separator className="mt-4"/>}
-                            </div>
-                        ))}
-                    </div>
+                <CardContent className="space-y-4">
+                    {guide.etiquette.map((item: any, index: number) => {
+                       const itemImage = PlaceHolderImages.find(img => img.id === item.image);
+                       return (
+                        <div key={item.title}>
+                           <Card className="overflow-hidden">
+                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {itemImage && (
+                                    <div className="relative h-48 md:h-full">
+                                        <Image
+                                            src={itemImage.imageUrl}
+                                            alt={item.title}
+                                            fill
+                                            className="object-cover"
+                                            data-ai-hint={itemImage.imageHint}
+                                        />
+                                    </div>
+                                )}
+                                <div className="p-6 md:col-span-2">
+                                    <h3 className="font-semibold text-lg">{item.title}</h3>
+                                    <p className="text-muted-foreground mt-2">{item.description}</p>
+                                </div>
+                             </div>
+                           </Card>
+                           {index < guide.etiquette.length - 1 && <Separator className="my-6"/>}
+                        </div>
+                       )
+                    })}
                 </CardContent>
             </Card>
         </div>

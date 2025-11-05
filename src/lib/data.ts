@@ -454,26 +454,32 @@ export const countryGuides = {
     etiquette: [
       {
         title: 'Bowing (Ojigi)',
+        image: 'guide-japan-bowing',
         description: 'Bowing is the traditional greeting and a sign of respect. The depth and duration of the bow depend on the status of the person you are greeting. A simple nod of the head is often sufficient for foreigners in casual situations, but a deeper bow is expected in formal business settings.',
       },
       {
         title: 'Business Cards (Meishi)',
+        image: 'guide-japan-meishi',
         description: 'Exchanging business cards is a formal ritual. Present your card with both hands, facing towards the recipient. Receive a card with both hands, study it carefully as a sign of respect, and place it on the table in front of you during the meeting. Never write on it or put it in your back pocket.',
       },
       {
         title: 'Gift Giving (Omiyage)',
+        image: 'guide-japan-gift',
         description: 'Gift-giving is a central part of Japanese business culture, symbolizing appreciation and the desire to build a relationship. The presentation (wrapping) is as important as the gift itself. It is polite to present the gift with both hands and downplay its value by saying something like, "This is just a small token."',
       },
       {
         title: 'Punctuality',
+        image: 'guide-japan-punctuality',
         description: 'Being on time is crucial. Arriving 5-10 minutes early for a business meeting is standard practice. Being late is considered a serious sign of disrespect.',
       },
       {
         title: 'Communication Style',
+        image: 'guide-japan-communication',
         description: 'Communication is often indirect and high-context. "No" is rarely said directly. Instead, phrases like "it is difficult" (muzukashii) or "we will consider it" (kentou shimasu) are used to signal disagreement or refusal. Silence is a normal part of conversation and is used for thoughtful consideration.',
       },
       {
         title: 'Hierarchy and Seating (Kamiza/Shimoza)',
+        image: 'guide-japan-seating',
         description: 'Understanding hierarchy is key. In meeting rooms or at dinners, the seat of honor (kamiza) is furthest from the door, reserved for the most senior person. The most junior person sits closest to the door (shimoza).',
       }
     ],
@@ -484,22 +490,27 @@ export const countryGuides = {
     etiquette: [
       {
         title: 'Hierarchy and Respect for Elders (Jeong)',
+        image: 'guide-korea-hierarchy',
         description: 'Respect for age and seniority is paramount. This concept, tied to "jeong" (a deep, emotional connection), dictates social interactions. Always greet the most senior person first. Use formal language and titles (like -nim) unless specifically invited to be casual. This hierarchy extends to all aspects of business, including who speaks first in meetings.',
       },
       {
         title: 'Business Cards (Myeongham)',
+        image: 'guide-korea-meishi',
         description: 'Similar to Japan, the exchange of business cards (myeongham) is a formal ritual. Present and receive cards with both hands. Take a moment to read the card carefully, acknowledging their name and title, before placing it on the table. This shows respect for their position.',
       },
       {
         title: 'Drinking Culture (Hoesik)',
+        image: 'guide-korea-hoesik',
         description: 'After-work dinners and drinks (hoesik) are crucial for team bonding and are often considered an extension of the workday. It is extremely important to accept a drink when offered by a senior. When drinking, turn your head to the side as a sign of respect. Never pour your own drink; always pour for others, starting with the most senior, and allow others to pour for you.',
       },
       {
         title: 'Nunchi (눈치)',
+        image: 'guide-korea-nunchi',
         description: 'Having good "nunchi," or the subtle art of "reading the air," is a critical social skill. It involves being aware of the mood and dynamics of a group, understanding unspoken cues, and anticipating others\' needs to maintain harmony. It\'s about emotional intelligence and situational awareness.',
       },
       {
         title: 'Kibun (기분)',
+        image: 'guide-korea-kibun',
         description: 'This refers to one\'s mood or state of mind. Maintaining a positive "kibun" for everyone in a group is important. Avoid causing someone to "lose face" or feel embarrassed, as this will damage their kibun and negatively impact the relationship and group harmony.',
       }
     ],
@@ -510,22 +521,27 @@ export const countryGuides = {
     etiquette: [
       {
         title: 'Guanxi (关系)',
+        image: 'guide-china-guanxi',
         description: 'Building a network of personal relationships and mutual obligation is fundamental to doing business. Trust and rapport are often established through social activities like dinners and banquets before business is finalized. Guanxi is a long-term investment.',
       },
       {
         title: 'Saving Face (面子, Mianzi)',
+        image: 'guide-china-face',
         description: 'Causing someone to lose face—their public dignity, reputation, and prestige—can be very damaging. Avoid public criticism, showing excessive emotion, or putting someone in an awkward position. Give compliments and show respect to give face. It is a social currency.',
       },
       {
         title: 'Banquets and Toasting',
+        image: 'guide-china-banquet',
         description: 'Business banquets are common and follow a specific protocol. The host gives the first toast. You should reciprocate by toasting your host later. When toasting someone of higher status, hold your glass lower than theirs. "Gān bēi!" (cheers) means you are expected to empty your glass.',
       },
       {
         title: 'Negotiation Style',
+        image: 'guide-china-negotiation',
         description: 'Negotiations can be long, detailed, and non-linear. Chinese negotiators are often skilled at using time and patience to their advantage, and may revisit points already agreed upon. A signed contract is often seen as the beginning of a relationship that can be adapted, not the final word.',
       },
       {
         title: 'Gift Giving',
+        image: 'guide-china-gift',
         description: 'Gifts are given to show respect and build guanxi. The gift should be of good quality, but not overly expensive to avoid any appearance of bribery. Refusing a gift several times before accepting is a common act of politeness. Gifts are generally not opened in front of the giver.',
       }
     ],

@@ -253,6 +253,70 @@ export const scenarios: Scenario[] = [
       },
     ],
   },
+  {
+    id: 'lunch-meeting-japan',
+    title: 'Business Lunch in Japan',
+    image: 'scenario-5',
+    description: 'You are having a business lunch with a potential client, Mr. Sato, in Tokyo. The goal is to build rapport before discussing business details.',
+    culturalContext: 'Business lunches in Japan are often more about relationship-building than decision-making. Topics tend to be neutral and light. Hierarchy is still present, and a junior person should not initiate business talk.',
+    character: {
+        name: 'Mr. Sato',
+        role: 'Potential Client',
+        emoji: '🙂',
+        trait: 'Polite'
+    },
+    scenes: [
+        {
+            sceneId: 1,
+            sceneDescription: 'You are seated at a traditional Japanese restaurant. After ordering, there is a quiet moment.',
+            characterPrompt: 'Have you had a chance to enjoy any of the sights in Tokyo?',
+            options: [
+                {
+                    id: 'A',
+                    text: 'Not really, I\'ve been focused on preparing for our business deal. Speaking of which, shall we discuss the proposal?',
+                    culturalNote: 'This is too direct and dismisses the attempt at small talk. It can make your counterpart uncomfortable by rushing into business.'
+                },
+                {
+                    id: 'B',
+                    text: 'Yes, I visited the Meiji Shrine this morning. It was beautiful. Have you been there recently?',
+                    culturalNote: 'This response engages in the small talk, shows interest in the local culture, and keeps the conversation light and personal.'
+                }
+            ]
+        }
+    ]
+  },
+  {
+    id: 'feedback-korea',
+    title: 'Giving Feedback in Korea',
+    image: 'scenario-6',
+    description: 'You are a manager in a Korean company. A junior team member, Min-jun, has made several mistakes on a recent report.',
+    culturalContext: 'In Korea, "saving face" (chaemyeon) is crucial. Public or direct criticism can be deeply humiliating. Feedback is often given indirectly or in a private, one-on-one setting, and is usually softened with positive comments.',
+    character: {
+        name: 'Min-jun',
+        role: 'Junior Team Member',
+        emoji: '🧑‍💻',
+        trait: 'Eager to please'
+    },
+    scenes: [
+        {
+            sceneId: 1,
+            sceneDescription: 'You need to address the errors in Min-jun\'s report to prevent them from happening again.',
+            characterPrompt: '(Min-jun approaches your desk) "Team-jang-nim (Manager), do you have a moment?"',
+            options: [
+                {
+                    id: 'A',
+                    text: 'Yes, Min-jun. I need to talk to you about the report. There are many mistakes, and you need to be more careful. Let\'s go over them now.',
+                    culturalNote: 'This approach is too blunt and direct. It will likely cause Min-jun to lose face and feel shame, which is counterproductive.'
+                },
+                {
+                    id: 'B',
+                    text: 'Of course, Min-jun. You\'ve been working hard. Let\'s grab a coffee later this afternoon to chat about the project. How about 3 PM?',
+                    culturalNote: 'This response is appropriate. It suggests a private, informal setting and prefaces the meeting in a positive way, which helps preserve face.'
+                }
+            ]
+        }
+    ]
+  }
 ];
 
 export const countryGuides = {

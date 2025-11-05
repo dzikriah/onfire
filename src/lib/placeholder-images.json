@@ -25,6 +25,18 @@
       "imageHint": "business presentation"
     },
     {
+      "id": "scenario-5",
+      "description": "Two people having a business lunch in a bright, modern restaurant.",
+      "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80",
+      "imageHint": "business lunch"
+    },
+    {
+      "id": "scenario-6",
+      "description": "A manager giving feedback to an employee in a one-on-one meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1560264280-88b68371db39?w=800&q=80",
+      "imageHint": "feedback meeting"
+    },
+    {
       "id": "dashboard-hero",
       "description": "An abstract image representing data and progress.",
       "imageUrl": "https://images.unsplash.com/photo-1531169509526-f8f1fdaa4a67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzYyMzA2OTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",

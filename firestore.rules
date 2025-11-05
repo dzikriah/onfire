@@ -1,0 +1,184 @@
+/**
+ * @fileoverview Firestore Security Rules for CultureQuest application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles, simulation sessions, and feedback,
+ * while allowing public read access to scenarios with owner-only write access.
+ * Data is nested under `/users/{userId}` for private user data and stored in the top-level `/scenarios` collection for scenarios.
+ *
+ * Data Structure:
+ * - `/users/{userId}`: Stores user profile information, accessible only to the user themselves.
+ * - `/scenarios/{scenarioId}`: Stores scenario data, publicly readable, but only editable/deletable by the creator.
+ * - `/users/{userId}/simulationSessions/{sessionId}`: Stores simulation session data for each user, accessible only to the user.
+ * - `/users/{userId}/simulationSessions/{sessionId}/feedback/{feedbackId}`: Stores feedback for each simulation session, accessible only to the user.
+ *
+ * Key Security Decisions:
+ * - Users can only access their own profile data and associated simulation sessions and feedback.
+ * - Scenarios are publicly readable but only the creator can modify or delete them.
+ * - Listing of users is explicitly denied.
+ * - The rules explicitly deny any write operation that uses `if true;`.
+ *
+ * Denormalization for Authorization:
+ * - Scenario documents include a `creatorId` field to simplify ownership checks for write operations.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Secure user profiles. Only the user can read/write their own profile.
+     * @path /users/{userId}
+     * @allow (create, update, delete, get, list) if request.auth.uid == userId
+     * @deny (create, update, delete, get, list) if request.auth.uid != userId
+     * @principle Enforces document ownership for all operations.  Validates userId in path matches authenticated user.
+     */
+    match /users/{userId} {
+      // Check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user is the owner of the document.
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      // Helper function to check if the authenticated user is the existing owner of the document.
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      // Allows creating a user document if the authenticated user's ID matches the document ID.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+
+      // Allows getting a user document if the authenticated user's ID matches the document ID.
+      allow get: if isOwner(userId);
+
+      // Allows listing user documents if the authenticated user's ID matches the document ID.
+      allow list: if false;
+
+      // Allows updating a user document if the authenticated user's ID matches the document ID.
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+
+      // Allows deleting a user document if the authenticated user's ID matches the document ID.
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Secure scenario documents. Allow public read access, but only the creator can modify or delete.
+     * @path /scenarios/{scenarioId}
+     * @allow (get, list) if true
+     * @allow (create) if request.auth.uid == request.resource.data.creatorId
+     * @allow (update, delete) if request.auth.uid == resource.data.creatorId
+     * @deny (create) if request.auth.uid != request.resource.data.creatorId
+     * @deny (update, delete) if request.auth.uid != resource.data.creatorId
+     * @principle Allows public read access but enforces owner-only writes.  Validates creatorId matches authenticated user for write operations.
+     */
+    match /scenarios/{scenarioId} {
+      // Check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user is the owner of the document.
+      function isOwner(creatorId) {
+        return isSignedIn() && request.auth.uid == creatorId;
+      }
+
+      // Helper function to check if the authenticated user is the existing owner of the document.
+      function isExistingOwner(creatorId) {
+        return isOwner(creatorId) && resource != null;
+      }
+
+      // Allows anyone to read scenario documents.
+      allow get, list: if true;
+
+      // Allows creating a scenario document if the authenticated user's ID matches the creatorId in the request data.
+      allow create: if isSignedIn() && request.resource.data.creatorId == request.auth.uid;
+
+      // Allows updating a scenario document if the authenticated user's ID matches the creatorId in the existing document.
+      allow update: if isExistingOwner(resource.data.creatorId);
+
+      // Allows deleting a scenario document if the authenticated user's ID matches the creatorId in the existing document.
+      allow delete: if isExistingOwner(resource.data.creatorId);
+    }
+
+    /**
+     * @description Secure simulation session documents. Only the owning user can read/write their own sessions.
+     * @path /users/{userId}/simulationSessions/{sessionId}
+     * @allow (create, get, list, update, delete) if request.auth.uid == userId
+     * @deny (create, get, list, update, delete) if request.auth.uid != userId
+     * @principle Enforces document ownership based on path.  Validates userId in path matches authenticated user.
+     */
+    match /users/{userId}/simulationSessions/{sessionId} {
+      // Check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user is the owner of the document.
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      // Helper function to check if the authenticated user is the existing owner of the document.
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      // Allows creating a simulation session document if the authenticated user's ID matches the userId in the path.
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+
+      // Allows getting a simulation session document if the authenticated user's ID matches the userId in the path.
+      allow get: if isOwner(userId);
+
+      // Allows listing simulation session documents if the authenticated user's ID matches the userId in the path.
+      allow list: if isOwner(userId);
+
+      // Allows updating a simulation session document if the authenticated user's ID matches the userId in the path.
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+
+      // Allows deleting a simulation session document if the authenticated user's ID matches the userId in the path.
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Secure feedback documents. Only the owning user can read/write feedback for their sessions.
+     * @path /users/{userId}/simulationSessions/{sessionId}/feedback/{feedbackId}
+     * @allow (create, get, list, update, delete) if request.auth.uid == userId
+     * @deny (create, get, list, update, delete) if request.auth.uid != userId
+     * @principle Enforces document ownership based on path.  Validates userId in path matches authenticated user.
+     */
+    match /users/{userId}/simulationSessions/{sessionId}/feedback/{feedbackId} {
+      // Check if the user is signed in
+      function isSignedIn() {
+        return request.auth != null;
+      }
+
+      // Helper function to check if the authenticated user is the owner of the document.
+      function isOwner(userId) {
+        return isSignedIn() && request.auth.uid == userId;
+      }
+
+      // Helper function to check if the authenticated user is the existing owner of the document.
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      // Allows creating a feedback document if the authenticated user's ID matches the userId in the path.
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+
+      // Allows getting a feedback document if the authenticated user's ID matches the userId in the path.
+      allow get: if isOwner(userId);
+
+      // Allows listing feedback documents if the authenticated user's ID matches the userId in the path.
+      allow list: if isOwner(userId);
+
+      // Allows updating a feedback document if the authenticated user's ID matches the userId in the path.
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+
+      // Allows deleting a feedback document if the authenticated user's ID matches the userId in the path.
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}

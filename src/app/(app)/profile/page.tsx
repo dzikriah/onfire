@@ -232,7 +232,6 @@ export default function ProfilePage() {
                                 <SelectValue placeholder="Select education level" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="">Select education level</SelectItem>
                               <SelectItem value="high-school">High School</SelectItem>
                               <SelectItem value="associate">Associate Degree</SelectItem>
                               <SelectItem value="bachelor">Bachelor's Degree</SelectItem>
@@ -249,7 +248,6 @@ export default function ProfilePage() {
                                 <SelectValue placeholder="Select years of experience" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="">Select years of experience</SelectItem>
                               <SelectItem value="0-1">0-1 years</SelectItem>
                               <SelectItem value="1-3">1-3 years</SelectItem>
                               <SelectItem value="3-5">3-5 years</SelectItem>
@@ -265,7 +263,6 @@ export default function ProfilePage() {
                                 <SelectValue placeholder="Not specified" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="">Not specified</SelectItem>
                               <SelectItem value="technology">Technology</SelectItem>
                               <SelectItem value="healthcare">Healthcare</SelectItem>
                               <SelectItem value="education">Education</SelectItem>

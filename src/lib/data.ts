@@ -380,6 +380,70 @@ export const scenarios: Scenario[] = [
             ]
         }
     ]
+  },
+  {
+    id: 'project-meeting-japan',
+    title: 'Project Meeting Dynamics in Japan',
+    image: 'scenario-9',
+    description: 'You are in a project meeting in Tokyo. You propose a new, innovative idea that deviates from the original plan.',
+    culturalContext: 'Japanese meetings are often for sharing information and formally approving decisions already made through informal, one-on-one discussions (nemawashi). Introducing a surprise idea can disrupt harmony and put others in an awkward position.',
+    character: {
+        name: 'Mr. Abe',
+        role: 'Project Manager',
+        emoji: '🤔',
+        trait: 'Traditional'
+    },
+    scenes: [
+        {
+            sceneId: 1,
+            sceneDescription: 'You present your new idea. Instead of enthusiastic discussion, the room falls silent. Your manager, Mr. Abe, looks thoughtful but says little.',
+            characterPrompt: 'That is an interesting perspective. We will take it into consideration.',
+            options: [
+                {
+                    id: 'A',
+                    text: 'You press the issue, asking "What does everyone think? Do you see the potential? I really think this is the better way forward."',
+                    culturalNote: 'This is too confrontational. The silence indicates they are uncomfortable or need to discuss it privately. Pushing for an immediate public opinion is poor form.'
+                },
+                {
+                    id: 'B',
+                    text: 'You acknowledge his comment, saying "Thank you." Later, you approach Mr. Abe privately to explain your idea in more detail and ask for his guidance on how to best socialize it with the team.',
+                    culturalNote: 'This respects the process. Discussing it privately (nemawashi) is the correct way to build support for a new idea without causing public discord.'
+                }
+            ]
+        }
+    ]
+  },
+  {
+    id: 'gift-giving-japan',
+    title: 'Gift Giving with a Japanese Client',
+    image: 'scenario-10',
+    description: 'At the end of a successful series of meetings in Osaka, you want to present a gift to your main client, Mr. Yoshida, to show appreciation.',
+    culturalContext: 'In Japan, gift-giving is an important ritual. The presentation and thoughtfulness are more important than the cost. A gift should be presented with two hands and a slight bow, often at the end of a visit. It is also polite to downplay the gift\'s significance.',
+    character: {
+        name: 'Mr. Yoshida',
+        role: 'Client Executive',
+        emoji: '🎁',
+        trait: 'Gracious'
+    },
+    scenes: [
+        {
+            sceneId: 1,
+            sceneDescription: 'As you are about to leave Mr. Yoshida\'s office, you pull out a beautifully wrapped gift.',
+            characterPrompt: '(He looks pleasantly surprised) "Oh, you shouldn\'t have!"',
+            options: [
+                {
+                    id: 'A',
+                    text: 'You say, "It\'s a very special item from my home country. I hope you like it," and hand it to him with one hand.',
+                    culturalNote: 'Handing a gift with one hand can be seen as too casual. Also, highlighting the gift\'s value can make the receiver feel obligated.'
+                },
+                {
+                    id: 'B',
+                    text: 'With a slight bow, you present the gift with both hands and say, "This is just a small token of our appreciation. I hope it is not too burdensome for you to accept."',
+                    culturalNote: 'This is the correct etiquette. Presenting with two hands and using humble language ("tsumaranai mono desu ga...") shows respect and politeness.'
+                }
+            ]
+        }
+    ]
   }
 ];
 

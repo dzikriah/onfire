@@ -108,39 +108,75 @@ export const scenarios: Scenario[] = [
         phrase: '何かご質問はございますか？',
         translation: 'Nani ka goshitsumon wa gozaimasu ka? (Are there any questions?)',
       },
+       {
+        phrase: 'ご迷惑をおかけして申し訳ありません。',
+        translation: 'Gomeiwaku o okake shite mōshiwake arimasen. (I apologize for the inconvenience.)',
+      },
     ],
     scenes: [
       {
         sceneId: 1,
+        characterPrompt: 'You are about to start your presentation. The room is silent, and all eyes are on you. Mr. Sato is sitting directly in front of you, with a neutral expression. How do you begin?',
+        options: [
+            {
+                id: 'A',
+                text: 'Alright everyone, let\'s get started. As you can see from the agenda...',
+                culturalNote: 'This opening is very direct and may be seen as lacking deference in a formal Japanese setting.'
+            },
+            {
+                id: 'B',
+                text: 'Good morning, Sato-sama, and esteemed colleagues. Thank you for your valuable time. I will now begin my report on the quarterly project status.',
+                culturalNote: 'This opening is formal, respectful, and uses appropriate honorifics, setting a proper tone for the meeting.'
+            }
+        ]
+      },
+      {
+        sceneId: 2,
         characterPrompt: 'You are halfway through your presentation. You have just finished explaining a recent challenge where your team faced a minor production delay but managed to get back on schedule. Mr. Sato listens intently, without expression, and then asks: "Thank you for the detailed explanation. What measures are you taking to prevent such a delay from happening again in the future?"',
         options: [
           {
             id: 'A',
-            text: 'It was a minor issue and won\'t happen again. We are very confident in our process.',
-            culturalNote: 'This response can be seen as dismissive and overconfident, lacking a concrete countermeasure.'
+            text: 'It was a minor issue and it’s already resolved. We are very confident in our process and don’t expect it to happen again.',
+            culturalNote: 'This response can be seen as dismissive and overconfident, lacking a concrete countermeasure (kaizen).'
           },
           {
             id: 'B',
-            text: 'I apologize for the delay. We have identified the root cause and implemented a new checklist for our pre-production process to ensure all components are verified. We project this will prevent 99% of similar issues.',
-            culturalNote: 'This response shows accountability, provides a concrete solution (kaizen), and uses data-driven language.'
+            text: 'I sincerely apologize for the inconvenience caused by the delay. We have identified the root cause and implemented a new checklist for our pre-production process. We project this will prevent similar issues.',
+            culturalNote: 'This response shows accountability, apologizes for the trouble (a sign of respect), and provides a concrete solution.'
           }
         ],
       },
       {
-        sceneId: 2,
+        sceneId: 3,
         characterPrompt: 'Mr. Sato considers your countermeasure. He then asks, "Regarding your next quarter\'s forecast, the growth projection seems quite high. What is the basis for this optimism?"',
         options: [
           {
             id: 'A',
-            text: 'We are sure we can achieve it. We plan to work harder and longer hours if needed.',
-            culturalNote: 'This lacks a data-driven basis and relies on effort alone, which may not be convincing.'
+            text: 'We are sure we can achieve it. We plan to work harder and longer hours if needed to hit the target.',
+            culturalNote: 'This lacks a data-driven basis and relies on effort alone, which may not be convincing or seem well-planned.'
           },
           {
             id: 'B',
-            text: 'The forecast is based on a new marketing campaign launching next month and a recent competitor analysis showing a gap in the market. Here is the supporting data.',
-            culturalNote: 'This provides a logical, data-backed rationale for the forecast, which is highly valued.'
+            text: 'The forecast is based on a new marketing campaign launching next month and recent competitor analysis. Here is the supporting data for that projection.',
+            culturalNote: 'This provides a logical, data-backed rationale for the forecast, which is highly valued in Japanese business culture.'
           }
         ]
+      },
+      {
+          sceneId: 4,
+          characterPrompt: 'You have reached the end of your presentation. Mr. Sato gives a slight nod. "Thank you for your report," he says. The room is quiet. What is your closing statement?',
+          options: [
+              {
+                  id: 'A',
+                  text: 'Great! So, are there any questions? If not, we\'re all done here.',
+                  culturalNote: 'This closing is abrupt and might be perceived as rushing the leadership.'
+              },
+              {
+                  id: 'B',
+                  text: 'Thank you for your attention. I am happy to answer any questions you may have now or at a later time. We appreciate your guidance.',
+                  culturalNote: 'This closing is respectful, shows openness to questions, and reinforces deference to the leadership.'
+              }
+          ]
       }
     ],
   },

@@ -15,22 +15,27 @@ import { Firestore } from 'firebase/firestore';
 export type UserState = {
   user: User | null;
   loading: boolean;
-  firestore: Firestore | null;
 };
 
 export const UserContext = createContext<UserState>({
   user: null,
   loading: true,
-  firestore: null,
 });
 
 export const useUser = () => {
-  return useContext(UserContext);
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const context = useContext(UserContext);
+
+  if (context === undefined) {
+    throw new Error('useUser must be used within a UserProvider.');
+  }
+
+  return { ...context, auth, firestore };
 };
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const auth = useAuth();
-  const firestore = useFirestore();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -40,23 +45,15 @@ export function UserProvider({ children }: { children: ReactNode }) {
       return;
     }
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setUser(user);
-        setLoading(false);
-      } else {
-        // If no user, sign in anonymously
-        signInAnonymously(auth).catch((error) => {
-          console.error("Anonymous sign-in failed:", error);
-          setLoading(false);
-        });
-      }
+      setUser(user);
+      setLoading(false);
     });
 
     return () => unsubscribe();
   }, [auth]);
 
   return (
-    <UserContext.Provider value={{ user, loading, firestore }}>
+    <UserContext.Provider value={{ user, loading }}>
       {children}
     </UserContext.Provider>
   );

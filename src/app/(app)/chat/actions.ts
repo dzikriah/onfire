@@ -2,8 +2,9 @@
 
 import { continueConversation } from '@/ai/flows/ai-cultural-consultant-chat';
 import { logActivity } from '@/lib/activity';
-import { initializeFirebase } from '@/firebase';
-import { ConversationInputSchema, type ConversationInput } from '@/ai/schemas';
+import { getFirestore } from 'firebase-admin/firestore';
+import { initializeApp, getApps, App } from 'firebase-admin/app';
+import { ConversationInputSchema } from '@/ai/schemas';
 
 export type ChatState = {
   isError: boolean;
@@ -11,7 +12,19 @@ export type ChatState = {
   response?: string;
 };
 
-const { firestore: db } = initializeFirebase();
+// --- Inisialisasi Firebase Admin SDK di server ---
+let adminApp: App;
+if (!getApps().length) {
+  // Jika tidak ada aplikasi yang diinisialisasi, buat satu
+  adminApp = initializeApp();
+} else {
+  // Jika sudah ada, dapatkan aplikasi default
+  adminApp = getApps()[0];
+}
+
+const db = getFirestore(adminApp);
+// --- Akhir Inisialisasi ---
+
 
 export async function submitPrompt(
   data: unknown,
@@ -25,19 +38,18 @@ export async function submitPrompt(
     };
   }
   try {
-    // The schema now expects `userId`, which we'll pull from the validated data.
     const { prompt, history, userId } = validatedFields.data;
 
-    // Log the activity
-    logActivity(db, {
-      userId: userId, // Pass the userId from the validated data
+    // Log the activity using the server-side Admin SDK
+    await logActivity(db, {
+      userId: userId,
       type: 'chat',
       title: 'Started a new Expat AI Chat',
       description: `User prompt: "${prompt.substring(0, 50)}..."`,
     });
 
     const result = await continueConversation(
-      { history, prompt }
+      { history, prompt, userId }
     );
     return {
       isError: false,

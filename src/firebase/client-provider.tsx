@@ -2,7 +2,30 @@
 
 import React, { useMemo, type ReactNode } from 'react';
 import { FirebaseProvider } from '@/firebase/provider';
-import { initializeFirebase } from '@/firebase';
+import { firebaseConfig } from '@/firebase/config';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore'
+import { UserProvider } from './auth/use-user';
+
+
+// IMPORTANT: DO NOT MODIFY THIS FUNCTION
+function initializeFirebase() {
+  if (getApps().length) {
+    return getSdks(getApp());
+  }
+  const firebaseApp = initializeApp(firebaseConfig);
+  return getSdks(firebaseApp);
+}
+
+function getSdks(firebaseApp: FirebaseApp) {
+  return {
+    firebaseApp,
+    auth: getAuth(firebaseApp),
+    firestore: getFirestore(firebaseApp)
+  };
+}
+
 
 interface FirebaseClientProviderProps {
   children: ReactNode;
@@ -10,9 +33,8 @@ interface FirebaseClientProviderProps {
 
 export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
   const firebaseServices = useMemo(() => {
-    // Initialize Firebase on the client side, once per component mount.
     return initializeFirebase();
-  }, []); // Empty dependency array ensures this runs only once on mount
+  }, []);
 
   return (
     <FirebaseProvider
@@ -20,7 +42,9 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
       auth={firebaseServices.auth}
       firestore={firebaseServices.firestore}
     >
-      {children}
+      <UserProvider>
+        {children}
+      </UserProvider>
     </FirebaseProvider>
   );
 }

@@ -8,6 +8,8 @@ import {
   Timestamp,
   Firestore,
 } from 'firebase/firestore';
+import type { Firestore as AdminFirestore } from 'firebase-admin/firestore';
+
 
 // Define the Activity type based on the backend.json schema
 export interface Activity {
@@ -23,25 +25,27 @@ export type ActivityInput = Omit<Activity, 'id' | 'createdAt'>;
 
 /**
  * Logs a user activity to Firestore.
- * This is a "fire-and-forget" function and does not need to be awaited.
+ * This can be called from both client and server environments.
  * @param db The Firestore instance (can be client or admin).
  * @param activity The activity data to log.
  */
-export const logActivity = (db: Firestore | any, activity: ActivityInput) => {
+export const logActivity = async (db: Firestore | AdminFirestore, activity: ActivityInput) => {
   if (!activity.userId) {
     console.error('Activity log attempt failed: Missing userId.');
     return;
   }
   // This function can now accept both client and admin Firestore instances.
   // The collection path is compatible with both.
-  const activitiesRef = collection(db, 'users', activity.userId, 'activities');
-  addDoc(activitiesRef, {
-    ...activity,
-    createdAt: serverTimestamp(),
-  }).catch(error => {
-    console.error('Error logging activity:', error);
+  const activitiesRef = collection(db as any, 'users', activity.userId, 'activities');
+  try {
+    await addDoc(activitiesRef, {
+      ...activity,
+      createdAt: serverTimestamp(),
+    });
+  } catch (error) {
+     console.error('Error logging activity:', error);
     // In a real app, you might want to emit this to a proper error handler
-  });
+  }
 };
 
 /**

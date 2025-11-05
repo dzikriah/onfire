@@ -15,16 +15,17 @@ const MessageSchema = z.object({
   content: z.string(),
 });
 
+export type ConversationInput = z.infer<typeof ConversationInputSchema>;
 const ConversationInputSchema = z.object({
   history: z.array(MessageSchema).describe('The conversation history.'),
   prompt: z.string().describe('The latest user prompt.'),
 });
-export type ConversationInput = z.infer<typeof ConversationInputSchema>;
 
+export type ConversationOutput = z.infer<typeof ConversationOutputSchema>;
 const ConversationOutputSchema = z.object({
   response: z.string().describe("The AI's response."),
 });
-export type ConversationOutput = z.infer<typeof ConversationOutputSchema>;
+
 
 export async function continueConversation(
   input: ConversationInput,

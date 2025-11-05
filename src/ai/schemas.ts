@@ -59,6 +59,22 @@ export type GenerateCulturalScenarioInput = z.infer<
 export const GenerateCulturalScenarioOutputSchema = z.object({
   scenario: z.string().describe('The generated role-play scenario.'),
 });
-export type GenerateCulturalScenarioOutput = z.infer<
+export type GenerateCulturalScenarioOutput = z_infer<
   typeof GenerateCulturalScenarioOutputSchema
 >;
+
+export const MessageSchema = z.object({
+  role: z.enum(['user', 'model']),
+  content: z.string(),
+});
+export type Message = z.infer<typeof MessageSchema>;
+
+export const ChatInputSchema = z.object({
+  history: z.array(MessageSchema),
+  prompt: z.string(),
+  userId: z.string(),
+});
+export type ChatInput = z.infer<typeof ChatInputSchema>;
+
+export const ChatOutputSchema = z.string();
+export type ChatOutput = z.infer<typeof ChatOutputSchema>;

@@ -6,13 +6,7 @@ import {
   type ChatOutput,
 } from '@/ai/flows/ai-cultural-consultant-chat';
 import { z } from 'zod';
-import { MessageSchema } from '@/ai/flows/ai-cultural-consultant-chat';
-
-const ChatRequestSchema = z.object({
-  history: z.array(MessageSchema),
-  prompt: z.string(),
-  userId: z.string(),
-});
+import { ChatInputSchema } from '@/ai/schemas';
 
 export type ChatState = {
   isError: boolean;
@@ -21,7 +15,7 @@ export type ChatState = {
 };
 
 export async function submitPrompt(data: unknown): Promise<ChatState> {
-  const validatedFields = ChatRequestSchema.safeParse(data);
+  const validatedFields = ChatInputSchema.safeParse(data);
 
   if (!validatedFields.success) {
     return {

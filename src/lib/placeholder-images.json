@@ -179,6 +179,24 @@
       "description": "A person politely refusing a gift.",
       "imageUrl": "https://images.unsplash.com/photo-1677753727712-c79ce4c420c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxidXNpbmVzcyUyMGdpZnR8ZW58MHx8fHwxNzYyMzM0NTQ5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "business gift"
+    },
+    {
+      "id": "guide-japan-nemawashi",
+      "description": "Two business people having an informal one-on-one discussion.",
+      "imageUrl": "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80",
+      "imageHint": "informal discussion"
+    },
+    {
+      "id": "guide-korea-inmaek",
+      "description": "A network of interconnected people, representing professional connections.",
+      "imageUrl": "https://images.unsplash.com/photo-1531538606174-0f90ff5dce83?w=800&q=80",
+      "imageHint": "professional network"
+    },
+    {
+      "id": "guide-china-seniority",
+      "description": "An older, senior executive leading a team meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80",
+      "imageHint": "senior executive"
     }
   ]
 }

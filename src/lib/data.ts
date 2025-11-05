@@ -481,6 +481,11 @@ export const countryGuides = {
         title: 'Hierarchy and Seating (Kamiza/Shimoza)',
         image: 'guide-japan-seating',
         description: 'Understanding hierarchy is key. In meeting rooms or at dinners, the seat of honor (kamiza) is furthest from the door, reserved for the most senior person. The most junior person sits closest to the door (shimoza).',
+      },
+      {
+        title: 'Consensus Building (Nemawashi)',
+        image: 'guide-japan-nemawashi',
+        description: '"Nemawashi" is the informal process of laying the groundwork and building consensus before a formal decision is made. Important decisions are rarely made in a meeting itself; the meeting is for the formal announcement. Discuss proposals one-on-one with key stakeholders beforehand to gain their support.',
       }
     ],
   },
@@ -512,6 +517,11 @@ export const countryGuides = {
         title: 'Kibun (기분)',
         image: 'guide-korea-kibun',
         description: 'This refers to one\'s mood or state of mind. Maintaining a positive "kibun" for everyone in a group is important. Avoid causing someone to "lose face" or feel embarrassed, as this will damage their kibun and negatively impact the relationship and group harmony.',
+      },
+      {
+        title: 'Personal Connections (Inmaek)',
+        image: 'guide-korea-inmaek',
+        description: '"Inmaek" refers to the network of personal connections that are vital for business success. These connections are often built on shared backgrounds like hometown, university (hakyeon), or military service. Business is often conducted based on these trusted relationships.',
       }
     ],
   },
@@ -543,6 +553,11 @@ export const countryGuides = {
         title: 'Gift Giving',
         image: 'guide-china-gift',
         description: 'Gifts are given to show respect and build guanxi. The gift should be of good quality, but not overly expensive to avoid any appearance of bribery. Refusing a gift several times before accepting is a common act of politeness. Gifts are generally not opened in front of the giver.',
+      },
+      {
+        title: 'Seniority and Hierarchy',
+        image: 'guide-china-seniority',
+        description: 'Respect for age and rank is crucial. The most senior person in a room should always be acknowledged first and treated with the most deference. They will lead meetings, make final decisions, and be seated in the position of honor. Always address them by their formal title.',
       }
     ],
   },

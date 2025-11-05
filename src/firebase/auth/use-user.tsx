@@ -17,25 +17,26 @@ export type UserState = {
   isUserLoading: boolean;
 };
 
-export const UserContext = createContext<UserState>({
+export const UserContext = createContext<UserState & { firestore: Firestore | null, auth: Auth | null }>({
   user: null,
   isUserLoading: true,
+  firestore: null,
+  auth: null,
 });
 
 export const useUser = () => {
-  const auth = useAuth();
-  const firestore = useFirestore();
   const context = useContext(UserContext);
 
   if (context === undefined) {
     throw new Error('useUser must be used within a UserProvider.');
   }
 
-  return { ...context, auth, firestore };
+  return context;
 };
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const auth = useAuth();
+  const firestore = useFirestore();
   const [user, setUser] = useState<User | null>(null);
   const [isUserLoading, setUserLoading] = useState(true);
 
@@ -54,7 +55,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   }, [auth]);
 
   return (
-    <UserContext.Provider value={{ user, isUserLoading }}>
+    <UserContext.Provider value={{ user, isUserLoading, firestore, auth }}>
       {children}
     </UserContext.Provider>
   );

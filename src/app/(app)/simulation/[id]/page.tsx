@@ -25,6 +25,7 @@ import {
 } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
+import { Badge } from '@/components/ui/badge';
 
 export default function SimulationPage() {
   const router = useRouter();
@@ -145,7 +146,7 @@ export default function SimulationPage() {
           <div className="lg:col-span-2 space-y-6">
             {/* Character & Scene */}
             <div className="border border-gray-200 rounded-2xl bg-gray-50 p-6 shadow-sm">
-              <div className="flex items-start gap-4">
+              <div className="flex items-center gap-4">
                 <div className="w-16 h-16 rounded-full bg-gray-200 border-2 border-white shadow-md flex items-center justify-center text-3xl">
                   {scenario.character.emoji}
                 </div>
@@ -156,17 +157,26 @@ export default function SimulationPage() {
                   <p className="text-sm text-gray-600">
                     {scenario.character.role}
                   </p>
-                  <div className="mt-4 space-y-4">
-                    <div className="flex items-start gap-2 text-sm text-gray-700 italic">
-                        <Lightbulb className="w-5 h-5 flex-shrink-0 mt-0.5 text-gray-500" />
-                        <span>{currentScene.sceneDescription}</span>
-                    </div>
-                    <p className="text-gray-800">
-                      &quot;{currentScene.characterPrompt}&quot;
-                    </p>
-                  </div>
+                   {scenario.character.trait && (
+                    <Badge variant="outline" className="mt-2 font-normal">{scenario.character.trait}</Badge>
+                  )}
                 </div>
               </div>
+            </div>
+
+            <div className='space-y-4'>
+                <div className="flex items-start gap-2 text-sm text-gray-700 italic border rounded-xl p-4 bg-gray-50">
+                    <Lightbulb className="w-5 h-5 flex-shrink-0 mt-0.5 text-gray-500" />
+                    <span>{currentScene.sceneDescription}</span>
+                </div>
+                <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-xl flex-shrink-0">
+                        {scenario.character.emoji}
+                    </div>
+                    <div className="border border-gray-200 rounded-2xl rounded-bl-none bg-gray-50 p-4 shadow-sm max-w-2xl">
+                        <p className="text-base text-gray-900">{currentScene.characterPrompt}</p>
+                    </div>
+                </div>
             </div>
 
             {/* User Response & AI Feedback */}
@@ -344,3 +354,5 @@ export default function SimulationPage() {
     </div>
   );
 }
+
+    

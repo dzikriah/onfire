@@ -14,7 +14,7 @@ import { useUser } from '@/firebase';
 import { getActivities, type Activity } from '@/lib/activity';
 import { formatDistanceToNow } from 'date-fns';
 
-type ActivityFilter = 'all' | 'chats' | 'roleplays' | 'purchases';
+type ActivityFilter = 'all' | 'roleplays' | 'purchases';
 
 export default function ActivityPage() {
   const [filter, setFilter] = useState<ActivityFilter>('all');
@@ -48,7 +48,6 @@ export default function ActivityPage() {
 
   const filteredActivities = activities.filter(activity => {
     if (filter === 'all') return true;
-    if (filter === 'chats') return activity.type === 'chat';
     if (filter === 'roleplays') return activity.type === 'roleplay';
     if (filter === 'purchases') return activity.type === 'purchase';
     return true;
@@ -56,8 +55,6 @@ export default function ActivityPage() {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'chat':
-        return <MessageSquare className="w-6 h-6 text-gray-600" />;
       case 'roleplay':
         return <Drama className="w-6 h-6 text-gray-600" />;
       case 'purchase':
@@ -117,17 +114,6 @@ export default function ActivityPage() {
             }`}
           >
             All Activity
-          </button>
-          <button
-            onClick={() => setFilter('chats')}
-            className={`flex items-center gap-2 rounded-full px-6 py-2 font-medium transition-colors ${
-              filter === 'chats'
-                ? 'bg-black text-white'
-                : 'border-2 border-gray-200 bg-white text-black hover:border-black'
-            }`}
-          >
-            <MessageSquare className="h-4 w-4" />
-            Chats
           </button>
           <button
             onClick={() => setFilter('roleplays')}
@@ -191,7 +177,7 @@ export default function ActivityPage() {
               ) : (
                 <div className="py-12 text-center">
                   <p className="text-gray-500">
-                    No activities found. Start a chat or a simulation to see
+                    No activities found. Start a simulation to see
                     your history here.
                   </p>
                 </div>

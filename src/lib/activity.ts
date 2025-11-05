@@ -15,7 +15,7 @@ import type { Firestore as AdminFirestore } from 'firebase-admin/firestore';
 export interface Activity {
   id: string;
   userId: string;
-  type: 'chat' | 'roleplay' | 'purchase';
+  type: 'roleplay' | 'purchase';
   title: string;
   description: string;
   createdAt: Timestamp;

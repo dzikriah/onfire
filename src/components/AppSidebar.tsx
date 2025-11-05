@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, BookUser, MessageSquare, User, LogOut, Menu, X, PlusCircle, Globe } from "lucide-react"
+import { Home, BookUser, User, LogOut, Menu, X, PlusCircle, Globe } from "lucide-react"
 import UserPlanBadge from "@/components/UserPlanBadge"
 import { getMockUserUsage } from "@/lib/usage-calculator"
 import { Logo } from "@/components/logo";
@@ -16,7 +16,6 @@ export default function AppSidebar() {
   const navItems = [
     { href: "/dashboard", icon: Home, label: "Home" },
     { href: "/simulation", icon: BookUser, label: "Cultural Role-Play" },
-    { href: "/chat", icon: MessageSquare, label: "Expat AI Chat" },
     { href: "/create", icon: PlusCircle, label: "Create Scenario" },
     { href: "/guides", icon: Globe, label: "Culture Guides"},
     { href: "/profile", icon: User, label: "Profile" },

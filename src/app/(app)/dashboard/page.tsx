@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  MessageSquare,
   BookUser,
   PlusCircle,
   Globe,
@@ -14,9 +13,7 @@ import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import { useUser } from '@/firebase';
 import { useEffect, useState } from 'react';
@@ -33,16 +30,6 @@ const assistants = [
     href: '/simulation',
     image:
       'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80',
-  },
-  {
-    title: 'Expat AI Consultant',
-    description:
-      'Get instant help with expat-life challenges, visa questions, and local adaptation advice.',
-    icon: <MessageSquare className="size-6 text-primary" />,
-    buttonText: 'Start Chat',
-    href: '/chat',
-    image:
-      'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&q=80',
   },
    {
     title: 'Create a Custom Scenario',

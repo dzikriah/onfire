@@ -18,25 +18,6 @@ export type AnalyzeScenarioOutput = z.infer<
   typeof AnalyzeScenarioOutputSchema
 >;
 
-export const MessageSchema = z.object({
-  role: z.enum(['user', 'model']),
-  content: z.string(),
-});
-export type Message = z.infer<typeof MessageSchema>;
-
-
-export const ConversationInputSchema = z.object({
-  history: z.array(MessageSchema).describe('The conversation history.'),
-  prompt: z.string().describe('The latest user prompt.'),
-  userId: z.string().describe("The user's unique ID."),
-});
-export type ConversationInput = z.infer<typeof ConversationInputSchema>;
-
-export const ConversationOutputSchema = z.object({
-  response: z.string().describe("The AI's response."),
-});
-export type ConversationOutput = z.infer<typeof ConversationOutputSchema>;
-
 export const AnalyzeResponseInputSchema = z.object({
   scenario: z.string().describe('The description of the cultural role-play scenario.'),
   response: z.string().describe('The user response to be analyzed.'),

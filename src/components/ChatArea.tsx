@@ -1,4 +1,3 @@
-// This is a placeholder component. We can build it out in the next steps.
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Bot, User, Loader2 } from "lucide-react";

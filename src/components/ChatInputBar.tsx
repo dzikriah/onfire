@@ -1,4 +1,3 @@
-// This is a placeholder component. We can build it out in the next steps.
 import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';

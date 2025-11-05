@@ -15,20 +15,18 @@ import {
   SidebarHeader,
   SidebarContent,
   SidebarFooter,
-  SidebarInset,
 } from "@/components/ui/sidebar";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SidebarProvider>
+    <div className="flex">
       <Sidebar
         variant="sidebar"
         collapsible="icon"
-        className="border-r border-border/40 bg-sidebar text-sidebar-foreground"
+        className="border-r border-border/40 bg-sidebar text-sidebar-foreground fixed h-full"
       >
         <SidebarHeader>
           <Link href="/dashboard" className="flex items-center gap-2">
@@ -80,10 +78,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </DropdownMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
-    </SidebarProvider>
+      <main className="flex-1 md:ml-64">{children}</main>
+    </div>
   );
 }
-
-
-    

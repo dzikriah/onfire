@@ -3,22 +3,18 @@
 
 import { useState, useEffect, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm, SubmitHandler } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import {
   Clock,
   X,
-  ArrowRight,
   Lightbulb,
   Sparkles,
   Loader2,
   AlertCircle,
+  CheckCircle,
 } from 'lucide-react';
-import { scenarios, type Scenario } from '@/lib/data';
+import { scenarios, type Scenario, type ResponseOption } from '@/lib/data';
 import { getFeedback, type FormState } from '../actions';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import {
   Card,
   CardContent,
@@ -26,41 +22,29 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-
-const FormSchema = z.object({
-  response: z
-    .string()
-    .min(10, { message: 'Response must be at least 10 characters.' }),
-});
-
-type FormValues = z.infer<typeof FormSchema>;
 
 export default function SimulationPage({ params }: { params: { id: string } }) {
   const router = useRouter();
-  const { id } = params;
+  const [id, setId] = useState<string | null>(null);
 
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [timeElapsed, setTimeElapsed] = useState(0);
-  const [userResponse, setUserResponse] = useState<string>('');
+  const [selectedOption, setSelectedOption] = useState<ResponseOption | null>(
+    null
+  );
   const [aiFeedback, setAiFeedback] = useState<FormState | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const [isPending, startTransition] = useTransition();
 
-  const form = useForm<FormValues>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: { response: '' },
-  });
+  useEffect(() => {
+    // This component is a Client Component, so we can read the param on the client.
+    setId(params.id);
+  }, [params.id]);
+
 
   useEffect(() => {
+    if (!id) return;
     const currentScenario = scenarios.find(s => s.id === id);
     if (currentScenario) {
       setScenario(currentScenario);
@@ -82,14 +66,14 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const onSubmit: SubmitHandler<FormValues> = data => {
-    if (!scenario) return;
-
-    setUserResponse(data.response);
+  const handleSubmit = () => {
+    if (!scenario || !selectedOption) return;
 
     const formData = new FormData();
-    formData.append('scenario', scenario.scenes[0].characterPrompt);
-    formData.append('response', data.response);
+    formData.append('scenario', currentScene.characterPrompt);
+    // Add the cultural note to the response to give the AI more context
+    const responseWithContext = `${selectedOption.text} (Note: ${selectedOption.culturalNote})`;
+    formData.append('response', responseWithContext);
     formData.append('culturalContext', scenario.culturalContext);
 
     startTransition(async () => {
@@ -100,8 +84,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
 
   const handleTryAnotherResponse = () => {
     setAiFeedback(null);
-    setUserResponse('');
-    form.reset();
+    setSelectedOption(null);
   };
 
   const handleExitClick = () => {
@@ -178,8 +161,8 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
                 {aiFeedback && !aiFeedback.isError ? (
                   <div className="space-y-4">
                     <div className="border rounded-lg p-4 bg-gray-50">
-                      <p className="font-semibold text-sm">Your response:</p>
-                      <p className="text-gray-700 italic">"{userResponse}"</p>
+                      <p className="font-semibold text-sm">Your chosen response:</p>
+                      <p className="text-gray-700 italic">"{selectedOption?.text}"</p>
                     </div>
                     <div className="border-primary/50 border-l-4 p-4 bg-primary/5">
                       <h3 className="font-bold flex items-center gap-2 text-primary">
@@ -197,49 +180,50 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
                       </p>
                     </div>
                      <Button onClick={handleTryAnotherResponse} variant="outline">
-                        Try a different response
+                        Choose a different response
                       </Button>
                   </div>
                 ) : (
-                  <Form {...form}>
-                    <form
-                      onSubmit={form.handleSubmit(onSubmit)}
-                      className="space-y-4"
-                    >
-                      <FormField
-                        control={form.control}
-                        name="response"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="sr-only">
-                              Your Response
-                            </FormLabel>
-                            <FormControl>
-                              <Textarea
-                                rows={5}
-                                placeholder={`Type your response to ${scenario.character.name} here...`}
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                       {aiFeedback?.isError && (
+                  <div className="space-y-4">
+                     <div className="space-y-3">
+                      {currentScene.options.map((option) => (
+                        <button
+                          key={option.id}
+                          onClick={() => setSelectedOption(option)}
+                          className={`w-full text-left border-2 rounded-xl p-4 transition-all ${
+                            selectedOption?.id === option.id
+                              ? "border-gray-900 bg-gray-50 ring-2 ring-gray-900 ring-offset-2"
+                              : "border-gray-200 bg-white hover:border-gray-400"
+                          }`}
+                        >
+                          <div className="flex items-start gap-3">
+                            <div className="mt-1 flex-shrink-0">
+                                {selectedOption?.id === option.id ? <CheckCircle className="w-5 h-5 text-gray-900" /> : <div className="w-5 h-5 rounded-full border-2 border-gray-400" />}
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-sm font-semibold text-gray-900">{option.text}</p>
+                              <p className="text-xs text-gray-600 mt-1">
+                                {option.culturalNote}
+                              </p>
+                            </div>
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                      {aiFeedback?.isError && (
                         <Alert variant="destructive">
                             <AlertCircle className="h-4 w-4" />
                             <AlertTitle>Error</AlertTitle>
                             <AlertDescription>{aiFeedback.message}</AlertDescription>
                         </Alert>
                     )}
-                      <Button type="submit" disabled={isPending}>
+                      <Button onClick={handleSubmit} disabled={isPending || !selectedOption}>
                         {isPending && (
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                         )}
                         Submit for Review
                       </Button>
-                    </form>
-                  </Form>
+                  </div>
                 )}
               </CardContent>
             </Card>
@@ -312,5 +296,3 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
     </div>
   );
 }
-
-    

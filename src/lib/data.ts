@@ -2,10 +2,7 @@
 export type ResponseOption = {
   id: string;
   text: string;
-  translation?: string;
-  culturalNote?: string;
-  isCorrect: boolean;
-  feedback: string;
+  culturalNote: string;
 };
 
 export type Scene = {
@@ -58,8 +55,24 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneDescription: 'You have just presented your final offer. The air is thick with anticipation when Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
-        characterPrompt: '...',
-        options: []
+        characterPrompt: 'Thank you for your detailed proposal. It is very comprehensive.',
+        options: [
+          {
+            id: 'A',
+            text: 'So, do we have a deal? What are your thoughts on the terms?',
+            culturalNote: 'This response is direct and presses for an immediate decision.'
+          },
+          {
+            id: 'B',
+            text: 'Thank you for your time. Please take the time you need to discuss with your team. We are available for any clarifications.',
+            culturalNote: 'This response is patient and respects the group decision-making process.'
+          },
+          {
+            id: 'C',
+            text: 'Is there something wrong with the proposal? Your silence is making me nervous.',
+            culturalNote: 'This response interprets silence negatively and shows a lack of composure.'
+          }
+        ]
       }
     ]
   },
@@ -89,7 +102,23 @@ export const scenarios: Scenario[] = [
       {
         sceneDescription: 'You are halfway through your presentation. You have just finished explaining a recent challenge where your team faced a minor production delay but managed to get back on schedule. Mr. Sato listens intently, without expression, and then asks:',
         characterPrompt: 'Thank you for the detailed explanation. What measures are you taking to prevent such a delay from happening again in the future?',
-        options: [],
+        options: [
+          {
+            id: 'A',
+            text: 'It was a minor issue and won\'t happen again. We are very confident in our process.',
+            culturalNote: 'This response can be seen as dismissive and overconfident, lacking a concrete countermeasure.'
+          },
+          {
+            id: 'B',
+            text: 'I apologize for the delay. We have identified the root cause and implemented a new checklist for our pre-production process to ensure all components are verified. We project this will prevent 99% of similar issues.',
+            culturalNote: 'This response shows accountability, provides a concrete solution (kaizen), and uses data-driven language.'
+          },
+          {
+            id: 'C',
+            text: 'That was an unexpected problem caused by another department. It was not really our fault, but we fixed it.',
+            culturalNote: 'This response deflects responsibility, which is viewed negatively. Harmony and collective ownership are important.'
+          }
+        ],
       },
     ],
   },
@@ -113,7 +142,23 @@ export const scenarios: Scenario[] = [
        {
         sceneDescription: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine. You ask to speak with him privately.',
         characterPrompt: 'Guten Tag! Yes, what is it?',
-        options: []
+        options: [
+          {
+            id: 'A',
+            text: 'Hi Klaus, how was your weekend? Look, about the project... everything is great, but maybe we can try to be a bit faster next time?',
+            culturalNote: 'This response is indirect and uses "sugar-coating", which might be perceived as unclear or insincere.'
+          },
+          {
+            id: 'B',
+            text: 'Klaus, I need to talk about the deadline. Your part was delivered a day late, which impacts the project timeline. Can you explain what happened and how we can ensure the next deadline is met?',
+            culturalNote: 'This response is direct, fact-based, and focuses on the problem and solution, which is typically appreciated.'
+          },
+          {
+            id: 'C',
+            text: 'I\'m really disappointed about the delay, Klaus. The whole team is now under pressure because of this.',
+            culturalNote: 'This response is emotionally charged and focuses on blame, which is generally not productive in this cultural context.'
+          }
+        ]
       }
     ]
   },
@@ -137,7 +182,23 @@ export const scenarios: Scenario[] = [
        {
         sceneDescription: 'As you try to start, you notice a couple of team members are having a quiet but animated side-conversation about a weekend football match. The agenda is full, and you need to get started.',
         characterPrompt: '(Chatting with a colleague) ...and then he scored in the last minute! Unbelievable!',
-        options: []
+        options: [
+          {
+            id: 'A',
+            text: 'Excuse me! We have a lot to cover, so let\'s focus on the agenda, please.',
+            culturalNote: 'This response is very direct and may come across as abrupt or rude, potentially damaging team rapport.'
+          },
+          {
+            id: 'B',
+            text: 'Sounds like an exciting match! Who scored? ... Alright everyone, glad to see the energy today! Let\'s channel that into our first agenda item.',
+            culturalNote: 'This response acknowledges the personal conversation, builds rapport, and then gently transitions back to the business agenda.'
+          },
+          {
+            id: 'C',
+            text: 'Ignore the side-conversation and start talking loudly over them to begin the meeting.',
+            culturalNote: 'This response is passive-aggressive and disrespectful, which is highly likely to offend team members.'
+          }
+        ]
       }
     ]
   },
@@ -241,5 +302,3 @@ export const progressData = {
     }
   ]
 };
-
-    

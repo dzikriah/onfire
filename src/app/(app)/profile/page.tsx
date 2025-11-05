@@ -40,10 +40,11 @@ import {
 } from "@/components/ui/dialog"
 import { useUser } from "@/firebase"
 import { getActivities, type Activity as ActivityType } from "@/lib/activity"
-import { doc, getDoc } from "firebase/firestore"
-import { formatDistanceToNow } from "date-fns"
-import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "firebase/auth"
+import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore"
+import { format, formatDistanceToNow } from "date-fns"
+import { EmailAuthProvider, reauthenticateWithCredential, updatePassword, updateProfile } from "firebase/auth"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { useToast } from "@/hooks/use-toast"
 
 type SettingsTab =
   | "profile"
@@ -55,7 +56,8 @@ type SettingsTab =
   | "help"
 
 export default function ProfilePage() {
-  const { user, firestore, auth, loading: userLoading } = useUser()
+  const { user, firestore, auth, isUserLoading } = useUser()
+  const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile")
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [showProfilePictureModal, setShowProfilePictureModal] = useState(false)
@@ -63,12 +65,14 @@ export default function ProfilePage() {
   const [recentActivities, setRecentActivities] = useState<ActivityType[]>([])
   const [activitiesLoading, setActivitiesLoading] = useState(true)
   const [isPasswordPending, startPasswordTransition] = useTransition();
+  const [isProfilePending, startProfileTransition] = useTransition();
   const [passwordStatus, setPasswordStatus] = useState<{ isError: boolean; message: string; } | null>(null);
+  const [memberSince, setMemberSince] = useState('');
 
 
   const [formData, setFormData] = useState({
-    fullName: "Sarah Johnson",
-    email: "sarah.johnson@example.com",
+    fullName: "",
+    email: "",
     targetCountry: "japan",
     educationLevel: "bachelor",
     yearsOfExperience: "3-5",
@@ -91,14 +95,34 @@ export default function ProfilePage() {
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (user) {
-        setFormData(prev => ({
-            ...prev,
-            fullName: user.displayName || 'New User',
-            email: user.email || '',
-        }));
+    if (user && firestore) {
+        const userDocRef = doc(firestore, "users", user.uid);
+        getDoc(userDocRef).then(docSnap => {
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                setFormData(prev => ({
+                    ...prev,
+                    fullName: data.fullName || user.displayName || '',
+                    email: data.email || user.email || '',
+                    targetCountry: data.targetCountry || 'japan',
+                    educationLevel: data.educationLevel || 'bachelor',
+                    yearsOfExperience: data.yearsOfExperience || '3-5',
+                    industry: data.industry || 'technology',
+                    primaryInterest: data.primaryInterest || 'both',
+                }));
+            } else {
+                 setFormData(prev => ({
+                    ...prev,
+                    fullName: user.displayName || '',
+                    email: user.email || '',
+                }));
+            }
+        });
+        if (user.metadata.creationTime) {
+            setMemberSince(format(new Date(user.metadata.creationTime), 'MMMM yyyy'));
+        }
     }
-  }, [user]);
+  }, [user, firestore]);
 
   useEffect(() => {
     const tab = searchParams.get("tab")
@@ -130,10 +154,10 @@ export default function ProfilePage() {
           console.error("Error fetching recent activities:", error)
           setActivitiesLoading(false)
         })
-    } else if (!userLoading) {
+    } else if (!isUserLoading) {
       setActivitiesLoading(false)
     }
-  }, [user, firestore, userLoading])
+  }, [user, firestore, isUserLoading])
 
   const getActivityIcon = (type: string) => {
     switch (type) {
@@ -155,6 +179,45 @@ export default function ProfilePage() {
   const handleSelectChange = (name: string, value: string) => {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
+    
+  const handleSave = () => {
+    if (!user || !firestore || !auth) return;
+
+    startProfileTransition(async () => {
+        try {
+            // Update Firebase Auth profile
+            if (user.displayName !== formData.fullName) {
+                await updateProfile(user, { displayName: formData.fullName });
+            }
+
+            // Update Firestore document
+            const userDocRef = doc(firestore, 'users', user.uid);
+            await setDoc(userDocRef, {
+                fullName: formData.fullName,
+                email: formData.email,
+                targetCountry: formData.targetCountry,
+                educationLevel: formData.educationLevel,
+                yearsOfExperience: formData.yearsOfExperience,
+                industry: formData.industry,
+                primaryInterest: formData.primaryInterest,
+                updatedAt: serverTimestamp(),
+            }, { merge: true });
+
+            toast({
+                title: 'Success!',
+                description: 'Your profile has been updated.',
+            });
+
+        } catch (error) {
+            console.error("Error updating profile:", error);
+            toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: 'Failed to update profile. Please try again.',
+            });
+        }
+    });
+  };
 
   const handleNotificationToggle = (key: keyof typeof notifications) => {
     setNotifications(prev => ({ ...prev, [key]: !prev[key] }))
@@ -370,12 +433,12 @@ export default function ProfilePage() {
                   </div>
                   <div>
                     <h2 className="text-2xl font-bold text-black">
-                      {formData.fullName}
+                      {formData.fullName || "New User"}
                     </h2>
                     <p className="text-sm text-black/70">{formData.email}</p>
-                    <p className="text-xs text-black/50 mt-1">
-                      Member since October 2025
-                    </p>
+                    {memberSince && <p className="text-xs text-black/50 mt-1">
+                        Member since {memberSince}
+                    </p>}
                   </div>
                 </div>
 
@@ -541,7 +604,8 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <Button className="mt-6 rounded-full bg-black text-white px-6 py-2 shadow-md hover:bg-gray-800 transition-colors">
+                <Button onClick={handleSave} disabled={isProfilePending} className="mt-6 rounded-full bg-black text-white px-6 py-2 shadow-md hover:bg-gray-800 transition-colors">
+                  {isProfilePending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                   Save Changes
                 </Button>
               </div>

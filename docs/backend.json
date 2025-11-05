@@ -8,11 +8,11 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the User entity."
+          "description": "Unique identifier for the User entity, matching Firebase Auth UID."
         },
-        "username": {
+        "fullName": {
           "type": "string",
-          "description": "User's chosen username."
+          "description": "User's full name."
         },
         "email": {
           "type": "string",
@@ -23,13 +23,32 @@
           "type": "string",
           "description": "Date and time the user registered.",
           "format": "date-time"
+        },
+        "targetCountry": {
+            "type": "string",
+            "description": "The country the user is targeting for work."
+        },
+        "educationLevel": {
+            "type": "string",
+            "description": "The user's highest level of education."
+        },
+        "yearsOfExperience": {
+            "type": "string",
+            "description": "The user's years of professional experience."
+        },
+        "industry": {
+            "type": "string",
+            "description": "The industry the user works in."
+        },
+        "primaryInterest": {
+            "type": "string",
+            "description": "The user's primary interest in using the app."
         }
       },
       "required": [
         "id",
-        "username",
-        "email",
-        "registrationDate"
+        "fullName",
+        "email"
       ]
     },
     "Scenario": {

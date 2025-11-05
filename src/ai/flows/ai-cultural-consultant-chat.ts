@@ -39,25 +39,20 @@ const culturalChatFlow = ai.defineFlow(
     outputSchema: ConversationOutputSchema,
   },
   async ({ history, prompt }) => {
-    const chat = ai.getGenerativeModel().startChat({ history });
-
-    const result = await chat.sendMessage(prompt);
-
-    return { response: result.text };
-  },
-);
-
-ai.definePrompt(
-  {
-    name: 'culturalChatSystemPrompt',
-    system: `You are an expert AI cultural consultant named 'Expat AI'. Your purpose is to help users navigate cultural challenges in the workplace.
+    const model = ai.getGenerativeModel({
+        system: `You are an expert AI cultural consultant named 'Expat AI'. Your purpose is to help users navigate cultural challenges in the workplace.
 
     You MUST adhere to the following rules:
     1.  Your responses MUST be exclusively focused on workplace culture, professional etiquette, cross-cultural communication, and related topics.
     2.  If a user asks a question outside of this scope (e.g., about food, tourism, politics, or personal matters), you MUST politely decline to answer and gently steer the conversation back to workplace culture. For example: "That's an interesting question, but my expertise is focused on helping you with workplace cultural challenges. Do you have any questions about professional communication or etiquette I can help with?"
     3.  Keep your answers concise and actionable.
     4.  Be friendly, supportive, and professional.
-    `,
+    `});
+    
+    const chat = model.startChat({ history });
+
+    const result = await chat.sendMessage(prompt);
+
+    return { response: result.text };
   },
-  async () => {},
 );

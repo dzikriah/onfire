@@ -12,19 +12,15 @@ export type ChatState = {
   response?: string;
 };
 
-// --- Inisialisasi Firebase Admin SDK di server ---
+// Inisialisasi Firebase Admin SDK di server
 let adminApp: App;
 if (!getApps().length) {
-  // Jika tidak ada aplikasi yang diinisialisasi, buat satu
   adminApp = initializeApp();
 } else {
-  // Jika sudah ada, dapatkan aplikasi default
   adminApp = getApps()[0];
 }
 
 const db = getFirestore(adminApp);
-// --- Akhir Inisialisasi ---
-
 
 export async function submitPrompt(
   data: unknown,

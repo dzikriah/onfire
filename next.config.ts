@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
   experimental: {
     allowedDevOrigins: ["*.cloudworkstations.dev"],
   },
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        'async_hooks': false,
+        'http2': false,
+      };
+    }
+    return config;
+  },
 };
 
 export default nextConfig;

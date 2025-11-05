@@ -13,7 +13,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      <title>CultureQuest Logo</title>
+      <title>WorkAbroadly Logo</title>
       <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10" />
       <path d="M22 12a10 10 0 0 0-10-10" />
       <path d="M2 12a10 10 0 0 1 10 10" />

@@ -7,10 +7,11 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarInset,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -21,25 +22,29 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         className="border-r border-border/40 bg-sidebar text-sidebar-foreground"
       >
         <SidebarHeader>
-          <Link href="/simulation" className="flex items-center gap-2">
-            <Logo className="size-7 text-accent" />
-            <span className="text-lg font-semibold">CultureQuest</span>
+          <Link href="/dashboard" className="flex items-center gap-2">
+            <Logo className="size-7 text-orange-500" />
+            <span className="text-lg font-semibold">WorkAbroadly</span>
           </Link>
         </SidebarHeader>
         <SidebarContent>
           <Nav />
         </SidebarContent>
-        <SidebarFooter>
-          <div className="flex items-center gap-3 p-2">
-            <Avatar className="h-9 w-9">
-              <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User Avatar" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <div className="overflow-hidden">
-              <p className="truncate font-medium">Guest User</p>
-              <p className="truncate text-sm text-muted-foreground">guest@example.com</p>
-            </div>
-          </div>
+        <SidebarFooter className="p-2 space-y-2">
+           <Card className="bg-background/10 border-border/20 text-sidebar-foreground">
+                <CardContent className="p-4 space-y-2">
+                    <div className="text-center font-semibold">Professional</div>
+                    <div className="flex justify-between text-sm">
+                        <span>Credits Used:</span>
+                        <span>110</span>
+                    </div>
+                     <div className="flex justify-between text-sm">
+                        <span>Remaining Credits:</span>
+                        <span>290</span>
+                    </div>
+                    <Button variant="outline" className="w-full h-8 mt-2 bg-transparent text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border-border/50">Manage Plan</Button>
+                </CardContent>
+            </Card>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>

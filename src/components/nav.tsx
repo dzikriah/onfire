@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BotMessageSquare,
-  Globe,
-  LayoutGrid,
-  PlusCircle,
+  BookUser,
+  Home,
+  User,
 } from "lucide-react";
 import {
   SidebarMenu,
@@ -17,24 +16,19 @@ import { cn } from "@/lib/utils";
 
 const links = [
   {
-    href: "/simulation",
-    label: "Simulation",
-    icon: <BotMessageSquare />,
-  },
-  {
     href: "/dashboard",
-    label: "Dashboard",
-    icon: <LayoutGrid />,
+    label: "Home",
+    icon: <Home />,
   },
   {
-    href: "/guides",
-    label: "Culture Guides",
-    icon: <Globe />,
+    href: "/simulation",
+    label: "Cultural Role-Play",
+    icon: <BookUser />,
   },
   {
-    href: "/create",
-    label: "Create Scenario",
-    icon: <PlusCircle />,
+    href: "/profile",
+    label: "Profile",
+    icon: <User />,
   },
 ];
 
@@ -51,7 +45,7 @@ export function Nav() {
               tooltip={link.label}
               className={cn(
                 "w-full justify-start",
-                pathname.startsWith(link.href) && "bg-accent text-accent-foreground"
+                pathname.startsWith(link.href) && "bg-sidebar-accent text-sidebar-accent-foreground"
               )}
             >
               {link.icon}

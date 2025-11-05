@@ -40,8 +40,8 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
           <Link href="/" className="flex items-center gap-2 font-bold">
-            <Logo className="h-6 w-6 text-primary" />
-            <span className="text-lg">CultureQuest</span>
+            <Logo className="h-6 w-6 text-orange-500" />
+            <span className="text-lg">WorkAbroadly</span>
           </Link>
         </div>
       </header>
@@ -56,8 +56,8 @@ export default function LandingPage() {
               WorkAbroadly is your personal AI-powered platform for mastering cross-cultural communication and boosting your Cultural Intelligence.
             </p>
             <div className="mt-8">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-                <Link href="/simulation">
+              <Button asChild size="lg">
+                <Link href="/dashboard">
                   Start Your Journey <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
@@ -94,10 +94,10 @@ export default function LandingPage() {
 
       <footer className="border-t py-6">
         <div className="container flex items-center justify-between text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} CultureQuest. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} WorkAbroadly. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <Logo className="h-5 w-5 text-muted-foreground" />
-            <span>CultureQuest</span>
+            <span>WorkAbroadly</span>
           </div>
         </div>
       </footer>

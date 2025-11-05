@@ -66,11 +66,6 @@ export const scenarios: Scenario[] = [
             id: 'B',
             text: 'Thank you for your time. Please take the time you need to discuss with your team. We are available for any clarifications.',
             culturalNote: 'This response is patient and respects the group decision-making process.'
-          },
-          {
-            id: 'C',
-            text: 'Is there something wrong with the proposal? Your silence is making me nervous.',
-            culturalNote: 'This response interprets silence negatively and shows a lack of composure.'
           }
         ]
       },
@@ -87,11 +82,6 @@ export const scenarios: Scenario[] = [
                 id: 'B',
                 text: 'I understand your concern. Could you elaborate on which parts of the timeline you see as the biggest challenge? We are open to discussing adjustments.',
                 culturalNote: 'This shows respect for his opinion and opens a collaborative dialogue.'
-            },
-            {
-                id: 'C',
-                text: 'The timeline is standard for a project of this scope. We cannot change it.',
-                culturalNote: 'This is inflexible and confrontational, which can harm the relationship.'
             }
         ]
       }
@@ -133,11 +123,6 @@ export const scenarios: Scenario[] = [
             id: 'B',
             text: 'I apologize for the delay. We have identified the root cause and implemented a new checklist for our pre-production process to ensure all components are verified. We project this will prevent 99% of similar issues.',
             culturalNote: 'This response shows accountability, provides a concrete solution (kaizen), and uses data-driven language.'
-          },
-          {
-            id: 'C',
-            text: 'That was an unexpected problem caused by another department. It was not really our fault, but we fixed it.',
-            culturalNote: 'This response deflects responsibility, which is viewed negatively. Harmony and collective ownership are important.'
           }
         ],
       },
@@ -154,11 +139,6 @@ export const scenarios: Scenario[] = [
             id: 'B',
             text: 'The forecast is based on a new marketing campaign launching next month and a recent competitor analysis showing a gap in the market. Here is the supporting data.',
             culturalNote: 'This provides a logical, data-backed rationale for the forecast, which is highly valued.'
-          },
-          {
-            id: 'C',
-            text: 'It is an ambitious goal, but we believe in setting high targets to motivate the team.',
-            culturalNote: 'This may sound like you are setting unrealistic expectations without a solid plan.'
           }
         ]
       }
@@ -194,11 +174,6 @@ export const scenarios: Scenario[] = [
             id: 'B',
             text: 'Klaus, I need to talk about the deadline. Your part was delivered a day late, which impacts the project timeline. Can you explain what happened and how we can ensure the next deadline is met?',
             culturalNote: 'This response is direct, fact-based, and focuses on the problem and solution, which is typically appreciated.'
-          },
-          {
-            id: 'C',
-            text: 'I\'m really disappointed about the delay, Klaus. The whole team is now under pressure because of this.',
-            culturalNote: 'This response is emotionally charged and focuses on blame, which is generally not productive in this cultural context.'
           }
         ]
       },
@@ -215,11 +190,6 @@ export const scenarios: Scenario[] = [
                 id: 'B',
                 text: 'Thank you for the explanation. Let\'s review the time estimates for future tasks together to ensure they are accurate. Your expertise is valuable here.',
                 culturalNote: 'This is collaborative and shows you value his professional opinion, turning a problem into a process improvement.'
-            },
-            {
-                id: 'C',
-                text: 'I\'ll see what I can do, but no promises. The deadlines are set from above.',
-                culturalNote: 'This is a non-committal response that avoids taking responsibility for project planning.'
             }
         ]
       }
@@ -255,11 +225,6 @@ export const scenarios: Scenario[] = [
             id: 'B',
             text: 'Sounds like an exciting match! Who scored? ... Alright everyone, glad to see the energy today! Let\'s channel that into our first agenda item.',
             culturalNote: 'This response acknowledges the personal conversation, builds rapport, and then gently transitions back to the business agenda.'
-          },
-          {
-            id: 'C',
-            text: 'Ignore the side-conversation and start talking loudly over them to begin the meeting.',
-            culturalNote: 'This response is passive-aggressive and disrespectful, which is highly likely to offend team members.'
           }
         ]
       },
@@ -276,11 +241,6 @@ export const scenarios: Scenario[] = [
                 id: 'B',
                 text: 'That\'s an interesting perspective, Sofia. Thank you for sharing. Tell me more about why you think that is.',
                 culturalNote: 'This embraces the interruption as a sign of engagement and encourages open discussion, showing you value her input.'
-            },
-            {
-                id: 'C',
-                text: 'Let\'s take this offline. We need to stick to the agenda for now.',
-                culturalNote: 'This shuts down the conversation and may make Sofia feel her contribution is not valued.'
             }
         ]
       }

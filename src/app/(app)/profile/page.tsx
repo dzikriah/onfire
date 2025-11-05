@@ -1,4 +1,3 @@
-
 "use client"
 
 import type React from "react"
@@ -6,7 +5,7 @@ import { useState, useEffect } from "react"
 import { Menu, Drama, MessageSquare, User, Edit, CheckCircle, Upload, X, Zap, CreditCard } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { getMockUserUsage, getCreditUsage, getRemainingUsage } from "@/lib/usage-calculator"
+import { getMockUserUsage, getCreditUsage } from "@/lib/usage-calculator"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -20,7 +19,6 @@ import {
 type SettingsTab = "profile" | "activity" | "account" | "notifications" | "privacy" | "billing" | "help"
 
 export default function ProfilePage() {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile")
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [showProfilePictureModal, setShowProfilePictureModal] = useState(false)
@@ -45,7 +43,6 @@ export default function ProfilePage() {
 
   const userUsage = getMockUserUsage()
   const creditUsage = getCreditUsage(userUsage)
-  const remainingUsage = getRemainingUsage(userUsage)
 
   const searchParams = useSearchParams()
 
@@ -87,17 +84,6 @@ export default function ProfilePage() {
         <div className="bg-white border-b border-gray-200 py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-4">
-              {!sidebarOpen && (
-                <Button
-                  onClick={() => setSidebarOpen(true)}
-                  className="hidden md:flex items-center justify-center w-10 h-10 rounded-full hover:bg-gray-100 transition-colors text-gray-900"
-                  aria-label="Open sidebar"
-                  variant="ghost"
-                  size="icon"
-                >
-                  <Menu className="w-5 h-5" />
-                </Button>
-              )}
               <div>
                 <h1 className="text-3xl font-bold text-black mb-2">Profile & Settings</h1>
                 <p className="text-base text-black/70">Manage your account and preferences</p>
@@ -634,7 +620,6 @@ export default function ProfilePage() {
                       <p className="font-medium text-black">Contact Support</p>
                       <p className="text-sm text-black/70">Get help with any issues you're facing</p>
                     </Link>
-
                     <Link
                       href="/#faq"
                       className="block w-full text-left rounded-full border-2 border-black/20 p-4 hover:border-black transition-colors"
@@ -642,7 +627,6 @@ export default function ProfilePage() {
                       <p className="font-medium text-black">FAQs</p>
                       <p className="text-sm text-black/70">Find answers to common questions</p>
                     </Link>
-
                     <Button variant="outline" className="w-full justify-start text-left rounded-full border-2 border-black/20 p-4 hover:border-black transition-colors">
                         <div>
                             <p className="font-medium text-black">Feedback</p>

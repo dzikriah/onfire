@@ -29,6 +29,18 @@
       "description": "An abstract image representing data and progress.",
       "imageUrl": "https://images.unsplash.com/photo-1531169509526-f8f1fdaa4a67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzYyMzA2OTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "data abstract"
+    },
+    {
+      "id": "scenario-5",
+      "description": "A modern office in Amsterdam with large windows.",
+      "imageUrl": "https://images.unsplash.com/photo-1584345859948-c8d1445b14e3?w=800&q=80",
+      "imageHint": "amsterdam office"
+    },
+    {
+      "id": "scenario-6",
+      "description": "A Parisian street cafe in the evening.",
+      "imageUrl": "https://images.unsplash.com/photo-1560814322-142472c04515?w=800&q=80",
+      "imageHint": "paris cafe"
     }
   ]
 }

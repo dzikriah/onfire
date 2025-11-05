@@ -430,6 +430,90 @@ export const scenarios: Scenario[] = [
       },
     ],
   },
+  {
+    id: 'communication-netherlands',
+    title: 'Direct Communication in the Netherlands',
+    image: 'scenario-5',
+    description: 'You are a senior manager from Korea leading a team in Amsterdam. During a brainstorming session, a junior Dutch team member, Lars, openly disagrees with your proposed strategy.',
+    culturalContext: 'Dutch business culture is famously egalitarian and direct. It is common for anyone, regardless of rank, to voice their opinion or critique an idea. This is seen as a constructive contribution, not a sign of disrespect. Consensus-building (polderen) is valued, but it is achieved through open debate.',
+    character: {
+      name: 'Lars',
+      role: 'Junior Developer',
+      emoji: '🙋‍♂️',
+      trait: 'Outspoken',
+    },
+    keyPhrases: [
+      {
+        phrase: 'Ik ben het daar niet mee eens.',
+        translation: 'I do not agree with that.',
+      },
+      {
+        phrase: 'Laten we het bespreken.',
+        translation: 'Let\'s discuss it.',
+      },
+    ],
+    scenes: [
+      {
+        sceneId: 1,
+        sceneDescription: 'You have just outlined your main strategy for the next quarter\'s project.',
+        characterPrompt: 'With all due respect, I don\'t think that approach will work. It has a critical flaw. We tried something similar last year and it failed because of X.',
+        options: [
+          {
+            id: 'A',
+            text: 'Thank you for your input, but the decision has been made based on senior-level discussions.',
+            culturalNote: 'This shuts down discussion and pulls rank, which can be demotivating in an egalitarian Dutch workplace.',
+          },
+          {
+            id: 'B',
+            text: 'That\'s a valid point, Lars. Thank you for bringing it up. Can you elaborate on the flaw and why the previous attempt failed? Let\'s discuss how we can avoid it this time.',
+            culturalNote: 'This embraces the direct feedback as constructive and invites open debate, aligning with the Dutch value of consensus through discussion.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'work-life-france',
+    title: 'Work-Life Balance in France',
+    image: 'scenario-6',
+    description: 'You are an American manager of a team based in Lyon, France. It\'s 7 PM on a Friday, and you send an email asking for a quick review of a document for Monday morning.',
+    culturalContext: 'France has strong legal protections and cultural norms around work-life balance. Contacting employees after work hours, especially on weekends, is often seen as an intrusion into their personal time. It can cause stress and be perceived as a lack of respect for their private lives.',
+    character: {
+      name: 'Amélie',
+      role: 'Senior Project Manager',
+      emoji: '👩‍🎨',
+      trait: 'Principled',
+    },
+    keyPhrases: [
+      {
+        phrase: 'Bon week-end',
+        translation: 'Have a good weekend.',
+      },
+      {
+        phrase: 'Ce n\'est pas urgent.',
+        translation: 'It is not urgent.',
+      },
+    ],
+    scenes: [
+      {
+        sceneId: 1,
+        sceneDescription: 'On Monday morning, you have a brief check-in with Amélie, your senior team member. She seems less enthusiastic than usual.',
+        characterPrompt: 'Bonjour. I saw your email on Friday evening. Is the matter urgent?',
+        options: [
+          {
+            id: 'A',
+            text: 'Yes, I was hoping to get a head start for the week. Did you get a chance to look at it?',
+            culturalNote: 'This confirms you expected her to work over the weekend and disregards the local work-life balance culture.',
+          },
+          {
+            id: 'B',
+            text: 'My apologies, Amélie. I sent it Friday so it would be in your inbox for Monday, but I did not expect a response over the weekend. It is not urgent. Let\'s discuss it this morning.',
+            culturalNote: 'This shows respect for her personal time, clarifies expectations, and apologizes for any misunderstanding, which helps repair the cultural misstep.',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const countryGuides = {

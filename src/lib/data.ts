@@ -56,13 +56,13 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneId: 1,
-        sceneDescription: 'After you present your final offer, Mr. Tanaka falls silent, looking thoughtfully at his team.',
+        sceneDescription: 'After you present your final offer, Mr. Tanaka falls silent for a noticeable period, looking thoughtfully at his team before turning back to you.',
         characterPrompt: 'Thank you for your detailed proposal. It is very comprehensive.',
         options: [
           {
             id: 'A',
             text: 'So, do we have a deal? What are your immediate thoughts on the terms?',
-            culturalNote: 'This response is direct and presses for an immediate decision, which can be seen as aggressive.'
+            culturalNote: 'This response is direct and presses for an immediate decision, which can be seen as aggressive in Japan.'
           },
           {
             id: 'B',
@@ -73,13 +73,13 @@ export const scenarios: Scenario[] = [
       },
       {
         sceneId: 2,
-        sceneDescription: 'Mr. Tanaka nods slightly after your patient response.',
+        sceneDescription: 'Mr. Tanaka nods slightly after your patient response. His team member whispers something to him.',
         characterPrompt: 'There is one small point of concern regarding the implementation timeline. It seems very ambitious.',
         options: [
             {
                 id: 'A',
                 text: 'We are confident we can meet it. Our team is the best in the business, and we have a track record of delivering on time.',
-                culturalNote: 'This can be perceived as overly boastful and dismissive of his valid concern.'
+                culturalNote: 'This can be perceived as overly boastful and dismissive of his valid concern, potentially causing a loss of face.'
             },
             {
                 id: 'B',
@@ -87,103 +87,127 @@ export const scenarios: Scenario[] = [
                 culturalNote: 'This shows respect for his opinion and opens a collaborative dialogue, reinforcing the partnership spirit.'
             }
         ]
-      }
-    ]
-  },
-   {
-    id: 'presentation-to-japanese-leadership',
-    title: 'Project Presentation to Japanese Leadership',
-    image: 'scenario-4',
-    description: 'You are an employee at a factory in Cikarang. You are presenting a quarterly project update to your C-level executive from the headquarters in Japan, Mr. Sato, who is visiting.',
-    culturalContext: 'When reporting to Japanese leadership, structure, humility, and respect for hierarchy are crucial. They value data-driven reports and a clear acknowledgment of both successes and challenges. Avoid making overly bold promises; instead, focus on realistic projections and countermeasures (kaizen) for any issues. Apologizing for any inconvenience, even minor ones, is a sign of respect.',
-    character: {
-      name: 'Mr. Sato',
-      role: 'C-Level Executive',
-      emoji: '👔',
-      trait: 'Detail-oriented',
-    },
-    keyPhrases: [
-      {
-        phrase: 'ご報告させていただきます。',
-        translation: 'Gohōkoku sasete itadakimasu. (I will begin my report.)',
       },
       {
-        phrase: '何かご質問はございますか？',
-        translation: 'Nani ka goshitsumon wa gozaimasu ka? (Are there any questions?)',
-      },
-       {
-        phrase: 'ご迷惑をおかけして申し訳ありません。',
-        translation: 'Gomeiwaku o okake shite mōshiwake arimasen. (I apologize for the inconvenience.)',
-      },
-    ],
-    scenes: [
-      {
-        sceneId: 1,
-        sceneDescription: 'You are about to start your presentation. Mr. Sato is sitting directly in front of you with a neutral expression.',
-        characterPrompt: 'Please begin.',
+        sceneId: 3,
+        sceneDescription: 'Your willingness to adjust is well-received. The discussion turns to after-sales support.',
+        characterPrompt: 'Your proposal mentions standard support. For a partnership of this scale, we would hope for a more dedicated channel.',
         options: [
             {
                 id: 'A',
-                text: 'Alright everyone, let\'s get started. As you can see from the agenda...',
-                culturalNote: 'This opening is very direct and may be seen as lacking deference in a formal Japanese setting.'
+                text: 'Our standard support is excellent and sufficient for all our clients. Adding a dedicated channel would significantly increase the cost.',
+                culturalNote: 'This is a rigid response that shuts down negotiation and focuses negatively on cost, rather than value.'
             },
             {
                 id: 'B',
-                text: 'Good morning, Sato-sama, and colleagues. Thank you for your valuable time. I will now begin my report.',
-                culturalNote: 'This opening is formal, respectful, and uses appropriate honorifics, setting a proper tone for the meeting.'
+                text: 'A strong partnership is our priority. Let’s define what ideal support looks like for you. We can explore creating a customized plan that fits your needs.',
+                culturalNote: 'This response is flexible and customer-centric, reinforcing the long-term relationship over short-term costs.'
             }
         ]
       },
       {
-        sceneId: 2,
-        sceneDescription: 'You have just explained a minor production delay that is now resolved.',
-        characterPrompt: 'What measures are you taking to prevent such a delay from happening again?',
+        sceneId: 4,
+        sceneDescription: 'The meeting concludes on a positive note. Mr. Tanaka walks you to the elevator.',
+        characterPrompt: 'We will discuss this internally and be in touch. Thank you again for your visit.',
         options: [
-          {
-            id: 'A',
-            text: 'It was a minor issue and it’s already resolved. We don’t expect it to happen again.',
-            culturalNote: 'This response can be seen as dismissive and overconfident, lacking a concrete countermeasure (kaizen).'
-          },
-          {
-            id: 'B',
-            text: 'I apologize for the inconvenience. We have identified the root cause and implemented a new checklist for our pre-production process to prevent similar issues.',
-            culturalNote: 'This response shows accountability, apologizes for the trouble (a sign of respect), and provides a concrete solution.'
-          }
-        ],
-      },
+            {
+                id: 'A',
+                text: 'Great. I\'ll follow up with an email tomorrow morning to get an update on your decision.',
+                culturalNote: 'This puts undue pressure on their internal consensus-building process (nemawashi) and may seem impatient.'
+            },
+            {
+                id: 'B',
+                text: 'Thank you for your hospitality. We greatly value this potential partnership and look forward to hearing from you at your convenience.',
+                culturalNote: 'This is a polite, patient closing that respects their timeline and emphasizes the relationship.'
+            }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'team-dinner-korea',
+    title: 'Team Dinner in Korea (Hoesik)',
+    image: 'scenario-3',
+    description: 'You are a new manager at a tech company in Seoul. Your team has invited you to your first "hoesik" (회식), a company-sponsored dinner and drinks gathering. The CEO, Mr. Kim, is also present.',
+    culturalContext: 'Hoesik is a critical part of Korean work culture for team bonding and building relationships. It is hierarchical; you must show respect to seniors (sunbae) and pour drinks for them. Rejecting a drink from a senior, especially the CEO, can be a serious sign of disrespect.',
+    character: {
+        name: 'Mr. Kim',
+        role: 'CEO',
+        emoji: '👨‍⚖️',
+        trait: 'Authoritative'
+    },
+    keyPhrases: [
+        { phrase: '건배 (Geonbae)', translation: 'Cheers!' },
+        { phrase: '잘 먹겠습니다 (Jal meokgesseumnida)', translation: 'I will eat well (said before a meal).' }
+    ],
+    scenes: [
       {
-        sceneId: 3,
-        sceneDescription: 'Mr. Sato considers your countermeasure.',
-        characterPrompt: 'Regarding your next quarter\'s forecast, the growth projection seems quite high. What is the basis for this optimism?',
+        sceneId: 1,
+        sceneDescription: 'You arrive at the Korean BBQ restaurant. The team is already seated. Mr. Kim, the CEO, is at the head of the table. A seat next to him is empty.',
+        characterPrompt: '(Your team lead gestures to the empty seat) "Please, have a seat here."',
         options: [
           {
             id: 'A',
-            text: 'We are sure we can achieve it. We plan to work harder and longer hours if needed to hit the target.',
-            culturalNote: 'This lacks a data-driven basis and relies on effort alone, which may not be convincing or seem well-planned.'
+            text: 'You take the empty seat next to the CEO, as offered.',
+            culturalNote: 'Taking the seat of honor next to the most senior person without being directly invited by them can be seen as presumptuous.'
           },
           {
             id: 'B',
-            text: 'The forecast is based on a new marketing campaign and competitor analysis. Here is the supporting data.',
-            culturalNote: 'This provides a logical, data-backed rationale for the forecast, which is highly valued in Japanese business culture.'
+            text: 'You politely decline, saying "Thank you, but I should sit here," and choose a seat further down the table among more junior members.',
+            culturalNote: 'This shows humility and respect for the hierarchy, which is highly valued. A senior person may then insist you sit closer.'
           }
         ]
       },
       {
-          sceneId: 4,
-          sceneDescription: 'You have reached the end of your presentation. The room is quiet.',
-          characterPrompt: 'Thank you for your report.',
-          options: [
-              {
-                  id: 'A',
-                  text: 'Great! So, are there any questions? If not, we\'re all done here.',
-                  culturalNote: 'This closing is abrupt and might be perceived as rushing the leadership.'
-              },
-              {
-                  id: 'B',
-                  text: 'Thank you for your attention. I am happy to answer any questions you may have. We appreciate your guidance.',
-                  culturalNote: 'This closing is respectful, shows openness to questions, and reinforces deference to the leadership.'
-              }
-          ]
+        sceneId: 2,
+        sceneDescription: 'The grilling begins. Mr. Kim, the CEO, picks up a piece of grilled meat with his chopsticks and places it in your bowl.',
+        characterPrompt: 'Please, try this. It’s the best cut.',
+        options: [
+            {
+                id: 'A',
+                text: 'You say "Thank you, but I can get it myself," and pass the piece back or to someone else.',
+                culturalNote: 'Rejecting food offered by a senior is a sign of disrespect. It is a gesture of goodwill and should be accepted graciously.'
+            },
+            {
+                id: 'B',
+                text: 'You bow your head slightly, say "Kamsahamnida (Thank you), I will enjoy it," and eat the piece of meat.',
+                culturalNote: 'This is the correct way to show gratitude and respect for a senior\'s gesture of care.'
+            }
+        ]
+      },
+      {
+        sceneId: 3,
+        sceneDescription: 'Mr. Kim fills a soju glass and offers it to you with both hands. You don\'t enjoy drinking alcohol.',
+        characterPrompt: 'Let’s have a drink together. Geonbae!',
+        options: [
+            {
+                id: 'A',
+                text: 'You politely say, "No thank you, I don\'t drink alcohol."',
+                culturalNote: 'Directly refusing a drink from a senior, especially the CEO, can severely damage the relationship and be seen as a major offense.'
+            },
+            {
+                id: 'B',
+                text: 'You accept the glass with both hands, turn your head slightly away from him as you sip a small amount, and then place the glass down.',
+                culturalNote: 'Accepting the drink is crucial. Receiving with two hands and turning away while drinking are key signs of respect for a senior.'
+            }
+        ]
+      },
+      {
+        sceneId: 4,
+        sceneDescription: 'Your glass is now empty. The CEO\'s glass is also nearly empty. You pick up the soju bottle.',
+        characterPrompt: '',
+        options: [
+            {
+                id: 'A',
+                text: 'You refill your own glass first, then offer to pour for the CEO.',
+                culturalNote: 'In Korea, you should never pour your own drink. You pour for others, and others pour for you. Refilling your own glass is a faux pas.'
+            },
+            {
+                id: 'B',
+                text: 'Using both hands, you pour a drink for the CEO first, then wait for someone else (likely a junior or colleague) to fill your glass.',
+                culturalNote: 'This correctly follows etiquette: pour for seniors first (using two hands), and allow others to pour for you.'
+            }
+        ]
       }
     ]
   },
@@ -224,45 +248,6 @@ export const scenarios: Scenario[] = [
             id: 'B',
             text: 'Thank you for your important question, Mr. Park. Our projections are based on local market research, which I can show you on slide 25. We are also prepared to launch a pilot program to validate these assumptions.',
             culturalNote: 'This response is respectful, addresses the question directly with data, and shows preparedness, which is highly valued.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'guanxi-china',
-    title: 'Building "Guanxi" in China',
-    image: 'scenario-2',
-    description: 'You are in Shanghai for a first meeting with a potential partner, Mr. Li. He has invited you to a long banquet dinner before any formal business discussions have taken place.',
-    culturalContext: '"Guanxi" (关系) is a core concept in Chinese business, emphasizing personal trust and a strong network. Business is often done with people you know and like. Social events like dinners are crucial for building this rapport. Rushing to business can be seen as rude and untrustworthy.',
-    character: {
-      name: 'Mr. Li',
-      role: 'Potential Partner',
-      emoji: '🍵',
-      trait: 'Hospitable',
-    },
-    keyPhrases: [
-      { phrase: '你好 (Nǐ hǎo)', translation: 'Hello.' },
-      {
-        phrase: '干杯 (Gān bēi)',
-        translation: 'Cheers! (Literally "dry cup").',
-      },
-    ],
-    scenes: [
-      {
-        sceneId: 1,
-        sceneDescription: 'During the dinner, Mr. Li asks you about your family and hobbies, showing little interest in talking about the contract terms.',
-        characterPrompt: 'So, tell me about your hometown. What is it famous for?',
-        options: [
-          {
-            id: 'A',
-            text: 'That\'s kind of you to ask, but I\'m really here to discuss our partnership. Perhaps we can review the terms now?',
-            culturalNote: 'This deflects the personal question and tries to force the business topic, which can damage the process of building "guanxi".',
-          },
-          {
-            id: 'B',
-            text: 'It\'s a beautiful place, famous for its history. I\'d be happy to share some photos. What about your hometown?',
-            culturalNote: 'This embraces the personal conversation, showing you are willing to build a relationship before talking business. This is key to building trust.',
           },
         ],
       },
@@ -368,5 +353,3 @@ export const progressData = {
     }
   ]
 };
-
-    

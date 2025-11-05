@@ -23,14 +23,14 @@ export default function AppSidebar() {
   ]
 
   const sidebarContent = (
-    <>
+    <div className="flex h-full flex-col">
       <div className="p-4 border-b border-sidebar-border">
             <Link href="/dashboard" className="flex items-center gap-2 font-bold text-lg text-sidebar-foreground">
                 <Logo className="h-6 w-6 text-orange-500" />
                 <span>WorkAbroadly</span>
             </Link>
       </div>
-      <nav className="flex-1 p-2 space-y-1">
+      <nav className="flex-1 p-2 space-y-1 overflow-y-auto">
         {navItems.map((item) => {
           const Icon = item.icon
           const isActive = pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard');
@@ -51,7 +51,7 @@ export default function AppSidebar() {
           )
         })}
       </nav>
-      <div className="p-4 border-t border-sidebar-border space-y-4">
+      <div className="mt-auto p-4 border-t border-sidebar-border space-y-4">
           <UserPlanBadge usage={userUsage} showDetails={true} />
         <Link
           href="/"
@@ -61,7 +61,7 @@ export default function AppSidebar() {
           <span>Log Out</span>
         </Link>
       </div>
-    </>
+    </div>
   );
 
   return (
@@ -77,7 +77,7 @@ export default function AppSidebar() {
 
       {/* Sidebar for desktop */}
       <aside
-        className="hidden md:flex md:fixed md:top-0 md:left-0 md:h-screen md:w-64 bg-sidebar flex-col justify-between"
+        className="hidden md:flex md:fixed md:top-0 md:left-0 md:h-screen md:w-64 bg-sidebar flex-col"
       >
         {sidebarContent}
       </aside>
@@ -87,7 +87,7 @@ export default function AppSidebar() {
         <div className="md:hidden fixed inset-0 z-30 bg-black/60" onClick={() => setIsOpen(false)} />
       )}
       <aside
-        className={`md:hidden fixed top-0 left-0 h-full z-40 bg-sidebar flex flex-col justify-between transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'} w-64`}
+        className={`md:hidden fixed top-0 left-0 h-full z-40 bg-sidebar flex flex-col transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'} w-64`}
       >
           {sidebarContent}
       </aside>

@@ -188,168 +188,6 @@ export const scenarios: Scenario[] = [
     ]
   },
   {
-    id: 'feedback-germany',
-    title: 'Giving Feedback to a German Colleague',
-    image: 'scenario-2',
-    description: 'You are managing a high-stakes project. Your German colleague, Klaus, a brilliant but very structured engineer, has delivered his part of the project one day late.',
-    culturalContext: 'German business culture values directness, punctuality, and clear, fact-based communication. Feedback is expected to be honest and objective. "Sugar-coating" or indirectness can be perceived as insincere or confusing.',
-     character: {
-        name: 'Klaus',
-        role: 'Senior Engineer',
-        emoji: '👨‍💻',
-        trait: 'Punctual'
-    },
-     keyPhrases: [
-        { phrase: 'Können wir kurz sprechen?', translation: 'Can we talk for a moment?' },
-        { phrase: 'Das ist ein wichtiger Punkt.', translation: 'That is an important point.' }
-    ],
-    scenes: [
-       {
-        sceneId: 1,
-        sceneDescription: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine.',
-        characterPrompt: 'Guten Tag! Yes, what is it?',
-        options: [
-          {
-            id: 'A',
-            text: 'Hi Klaus. About the project... everything is great, but maybe we can try to be a bit faster next time?',
-            culturalNote: 'This response is indirect and uses "sugar-coating", which might be perceived as unclear or insincere.'
-          },
-          {
-            id: 'B',
-            text: 'Klaus, I need to talk about the deadline. Your part was a day late, which impacts the timeline. Can you explain what happened?',
-            culturalNote: 'This response is direct, fact-based, and focuses on the problem, which is typically appreciated.'
-          }
-        ]
-      },
-      {
-        sceneId: 2,
-        sceneDescription: 'Klaus explains a technical issue caused the delay.',
-        characterPrompt: 'I have fixed the issue, but I believe the initial time estimate for that task was not realistic.',
-        options: [
-            {
-                id: 'A',
-                text: 'Everyone else is managing their time. We all have to stick to the schedule.',
-                culturalNote: 'This is dismissive of his valid point and may create resentment.'
-            },
-            {
-                id: 'B',
-                text: 'Thank you. Let\'s review the time estimates for future tasks together to ensure they are accurate. Your expertise is valuable.',
-                culturalNote: 'This is collaborative and shows you value his professional opinion, turning a problem into a process improvement.'
-            }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'meeting-brazil',
-    title: 'Team Meeting in Brazil',
-    image: 'scenario-3',
-    description: 'You are in São Paulo, leading your first team meeting with your new Brazilian reports. It is now 9:15 AM, and people are still arriving and chatting warmly.',
-    culturalContext: 'In Brazil, building personal relationships (pessoalidade) is often as important as the business itself. Punctuality can be more relaxed, and meetings are often lively and fluid. A successful leader is one who is both personable and can gently guide the conversation back to the agenda.',
-    character: {
-        name: 'Sofia',
-        role: 'Marketing Lead',
-        emoji: '👩‍💼',
-        trait: 'Expressive'
-    },
-    keyPhrases: [
-        { phrase: 'Tudo bem?', translation: 'How are you?' },
-        { phrase: 'Vamos começar!', translation: 'Let\'s begin!' }
-    ],
-    scenes: [
-       {
-        sceneId: 1,
-        sceneDescription: 'As you try to start, a couple of team members are having an animated side-conversation about a weekend football match.',
-        characterPrompt: '...and what a goal it was!',
-        options: [
-          {
-            id: 'A',
-            text: 'Excuse me! We have a lot to cover, so let\'s focus on the agenda, please.',
-            culturalNote: 'This response is very direct and may come across as abrupt or rude, potentially damaging team rapport.'
-          },
-          {
-            id: 'B',
-            text: 'Sounds like an exciting match! ... Alright everyone, glad to see the energy today! Let\'s channel that into our first agenda item.',
-            culturalNote: 'This response acknowledges the personal conversation, builds rapport, and then gently transitions back to business.'
-          }
-        ]
-      },
-      {
-        sceneId: 2,
-        sceneDescription: 'Sofia, the marketing lead, passionately disagrees with a point in your plan, interrupting you to make her case.',
-        characterPrompt: 'I don\'t think this will work for our customers here.',
-        options: [
-            {
-                id: 'A',
-                text: 'Sofia, please wait until I have finished. We will have a Q&A at the end.',
-                culturalNote: 'This enforces rigid turn-taking, which can be seen as stifling in a culture where interruptions signify engagement.'
-            },
-            {
-                id: 'B',
-                text: 'That\'s an interesting perspective, Sofia. Tell me more about why you think that is.',
-                culturalNote: 'This embraces the interruption as a sign of engagement and encourages open discussion, showing you value her input.'
-            }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'collaboration-india',
-    title: 'Project Collaboration with an Indian Team',
-    image: 'scenario-1',
-    description: 'You are working remotely with a team in Bangalore, India. You notice that your colleague, Priya, is hesitant to say "no" directly, even when deadlines seem unrealistic.',
-    culturalContext: 'In India, maintaining harmony and respecting hierarchy is important. A direct "no" can be seen as disrespectful. Colleagues may use phrases like "I will try" or "it will be difficult" instead of refusing a request outright. Building a friendly, personal connection can facilitate more open communication.',
-    character: {
-      name: 'Priya',
-      role: 'Software Developer',
-      emoji: '👩‍💻',
-      trait: 'Accommodating',
-    },
-    keyPhrases: [
-      { phrase: 'Namaste', translation: 'A respectful greeting.' },
-      {
-        phrase: 'Main koshish karungi/karunga',
-        translation: 'I will try.',
-      },
-    ],
-    scenes: [
-      {
-        sceneId: 1,
-        sceneDescription: 'You have just assigned Priya a task with a tight deadline. You want to confirm if it is achievable.',
-        characterPrompt: 'Yes, I will do my best.',
-        options: [
-          {
-            id: 'A',
-            text: 'Great. I\'ll expect it to be done by Friday then.',
-            culturalNote: 'This ignores the indirect cue and may put Priya under undue pressure, risking a silent failure.',
-          },
-          {
-            id: 'B',
-            text: 'Thank you, Priya. To help me plan, could you share what challenges you might face with this timeline? It will help us support you better.',
-            culturalNote: 'This provides a safe way for her to voice concerns without directly saying "no," framing it as a collaborative planning effort.',
-          },
-        ],
-      },
-      {
-        sceneId: 2,
-        sceneDescription: 'Priya admits that getting data from another department might cause delays.',
-        characterPrompt: 'It depends on the data team. Sometimes they are slow to respond.',
-        options: [
-          {
-            id: 'A',
-            text: 'Okay, you need to be more proactive in following up with them.',
-            culturalNote: 'This places the full responsibility on her and may sound like a reprimand.',
-          },
-          {
-            id: 'B',
-            text: 'I understand. Would it be helpful if I sent a follow-up email to their manager, cc\'ing you, to emphasize the priority?',
-            culturalNote: 'This offers support and uses your hierarchical position to help solve the problem, showing you are a team player.',
-          },
-        ],
-      },
-    ],
-  },
-  {
     id: 'presentation-korea',
     title: 'Presenting to Korean Executives',
     image: 'scenario-4',
@@ -392,123 +230,39 @@ export const scenarios: Scenario[] = [
     ],
   },
   {
-    id: 'dinner-france',
-    title: 'Business Dinner in France',
+    id: 'guanxi-china',
+    title: 'Building "Guanxi" in China',
     image: 'scenario-2',
-    description: 'You are at a business dinner in Paris with your French counterpart, Antoine. The conversation is lively and ranges from philosophy to food, but business has not been mentioned.',
-    culturalContext: 'In France, business relationships are built on personal connection and intellectual engagement. A business meal is considered a social event, not a direct extension of the office. Bringing up business too early can be seen as rude. The meal is an opportunity to build rapport and trust.',
+    description: 'You are in Shanghai for a first meeting with a potential partner, Mr. Li. He has invited you to a long banquet dinner before any formal business discussions have taken place.',
+    culturalContext: '"Guanxi" (关系) is a core concept in Chinese business, emphasizing personal trust and a strong network. Business is often done with people you know and like. Social events like dinners are crucial for building this rapport. Rushing to business can be seen as rude and untrustworthy.',
     character: {
-      name: 'Antoine',
+      name: 'Mr. Li',
       role: 'Potential Partner',
-      emoji: '🍷',
-      trait: 'Cultured',
+      emoji: '🍵',
+      trait: 'Hospitable',
     },
     keyPhrases: [
-      { phrase: 'Bon appétit', translation: 'Enjoy your meal.' },
+      { phrase: '你好 (Nǐ hǎo)', translation: 'Hello.' },
       {
-        phrase: 'C\'est un plaisir de vous rencontrer.',
-        translation: 'It is a pleasure to meet you.',
+        phrase: '干杯 (Gān bēi)',
+        translation: 'Cheers! (Literally "dry cup").',
       },
     ],
     scenes: [
       {
         sceneId: 1,
-        sceneDescription: 'The main course has been served, and Antoine is passionately discussing a recent art exhibition.',
-        characterPrompt: 'The use of color in that artist\'s work is simply revolutionary, don\'t you think?',
+        sceneDescription: 'During the dinner, Mr. Li asks you about your family and hobbies, showing little interest in talking about the contract terms.',
+        characterPrompt: 'So, tell me about your hometown. What is it famous for?',
         options: [
           {
             id: 'A',
-            text: 'That\'s interesting. Speaking of revolutionary, let\'s talk about the deal structure. I have some ideas that could really benefit us.',
-            culturalNote: 'This is an abrupt and clumsy transition to business, showing you are not engaged in the social aspect of the meal.',
+            text: 'That\'s kind of you to ask, but I\'m really here to discuss our partnership. Perhaps we can review the terms now?',
+            culturalNote: 'This deflects the personal question and tries to force the business topic, which can damage the process of building "guanxi".',
           },
           {
             id: 'B',
-            text: 'I\'m not an art expert, but that sounds fascinating. What did you find most striking about it? I\'d love to hear your thoughts.',
-            culturalNote: 'This shows genuine interest in the conversation, helping to build personal rapport, which is crucial for the business relationship.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'communication-netherlands',
-    title: 'Direct Communication in the Netherlands',
-    image: 'scenario-5',
-    description: 'You are a senior manager from Korea leading a team in Amsterdam. During a brainstorming session, a junior Dutch team member, Lars, openly disagrees with your proposed strategy.',
-    culturalContext: 'Dutch business culture is famously egalitarian and direct. It is common for anyone, regardless of rank, to voice their opinion or critique an idea. This is seen as a constructive contribution, not a sign of disrespect. Consensus-building (polderen) is valued, but it is achieved through open debate.',
-    character: {
-      name: 'Lars',
-      role: 'Junior Developer',
-      emoji: '🙋‍♂️',
-      trait: 'Outspoken',
-    },
-    keyPhrases: [
-      {
-        phrase: 'Ik ben het daar niet mee eens.',
-        translation: 'I do not agree with that.',
-      },
-      {
-        phrase: 'Laten we het bespreken.',
-        translation: 'Let\'s discuss it.',
-      },
-    ],
-    scenes: [
-      {
-        sceneId: 1,
-        sceneDescription: 'You have just outlined your main strategy for the next quarter\'s project.',
-        characterPrompt: 'With all due respect, I don\'t think that approach will work. It has a critical flaw. We tried something similar last year and it failed because of X.',
-        options: [
-          {
-            id: 'A',
-            text: 'Thank you for your input, but the decision has been made based on senior-level discussions.',
-            culturalNote: 'This shuts down discussion and pulls rank, which can be demotivating in an egalitarian Dutch workplace.',
-          },
-          {
-            id: 'B',
-            text: 'That\'s a valid point, Lars. Thank you for bringing it up. Can you elaborate on the flaw and why the previous attempt failed? Let\'s discuss how we can avoid it this time.',
-            culturalNote: 'This embraces the direct feedback as constructive and invites open debate, aligning with the Dutch value of consensus through discussion.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'work-life-france',
-    title: 'Work-Life Balance in France',
-    image: 'scenario-6',
-    description: 'You are an American manager of a team based in Lyon, France. It\'s 7 PM on a Friday, and you send an email asking for a quick review of a document for Monday morning.',
-    culturalContext: 'France has strong legal protections and cultural norms around work-life balance. Contacting employees after work hours, especially on weekends, is often seen as an intrusion into their personal time. It can cause stress and be perceived as a lack of respect for their private lives.',
-    character: {
-      name: 'Amélie',
-      role: 'Senior Project Manager',
-      emoji: '👩‍🎨',
-      trait: 'Principled',
-    },
-    keyPhrases: [
-      {
-        phrase: 'Bon week-end',
-        translation: 'Have a good weekend.',
-      },
-      {
-        phrase: 'Ce n\'est pas urgent.',
-        translation: 'It is not urgent.',
-      },
-    ],
-    scenes: [
-      {
-        sceneId: 1,
-        sceneDescription: 'On Monday morning, you have a brief check-in with Amélie, your senior team member. She seems less enthusiastic than usual.',
-        characterPrompt: 'Bonjour. I saw your email on Friday evening. Is the matter urgent?',
-        options: [
-          {
-            id: 'A',
-            text: 'Yes, I was hoping to get a head start for the week. Did you get a chance to look at it?',
-            culturalNote: 'This confirms you expected her to work over the weekend and disregards the local work-life balance culture.',
-          },
-          {
-            id: 'B',
-            text: 'My apologies, Amélie. I sent it Friday so it would be in your inbox for Monday, but I did not expect a response over the weekend. It is not urgent. Let\'s discuss it this morning.',
-            culturalNote: 'This shows respect for her personal time, clarifies expectations, and apologizes for any misunderstanding, which helps repair the cultural misstep.',
+            text: 'It\'s a beautiful place, famous for its history. I\'d be happy to share some photos. What about your hometown?',
+            culturalNote: 'This embraces the personal conversation, showing you are willing to build a relationship before talking business. This is key to building trust.',
           },
         ],
       },
@@ -538,45 +292,45 @@ export const countryGuides = {
       }
     ],
   },
-  germany: {
-    name: 'Germany',
+  korea: {
+    name: 'South Korea',
     etiquette: [
       {
-        title: 'Punctuality',
-        description: 'Being on time is extremely important in German business culture. Arrive a few minutes early for any appointment.',
+        title: 'Hierarchy',
+        description: 'Respect for age and seniority is paramount. Always greet the most senior person first. Use formal language and titles unless invited to be casual.',
       },
       {
-        title: 'Greetings',
-        description: 'A firm, brief handshake is the standard greeting. Maintain eye contact. Use formal titles (Herr/Frau) and last names until invited to use first names.',
+        title: 'Business Cards',
+        description: 'Similar to Japan, exchange business cards with both hands. It is a sign of respect.',
       },
       {
-        title: 'Communication',
-        description: 'Germans are typically direct and value honesty. There is a clear separation between work life and private life. Small talk is less common in business settings.',
+        title: 'Drinking Culture (Hoesik)',
+        description: 'After-work dinners and drinks (hoesik) are important for team bonding. It is respectful to accept a drink when offered by a senior, and to pour drinks for others, especially elders.',
       },
       {
-        title: 'Planning',
-        description: 'Business is well-planned and organized. Agendas are followed strictly, and decisions are made based on facts and data.',
+        title: '"Nunchi"',
+        description: 'Having good "nunchi" (눈치), or the subtle art of reading a room and understanding the mood and dynamics, is a critical social skill.',
       }
     ],
   },
-  brazil: {
-    name: 'Brazil',
+  china: {
+    name: 'China',
     etiquette: [
       {
-        title: 'Personal Relationships',
-        description: 'Building a personal relationship is key to successful business. Expect to spend time on informal conversation before discussing business matters.',
+        title: 'Guanxi (关系)',
+        description: 'Building a network of personal relationships is fundamental to doing business. Trust and rapport are often established through social activities before business is finalized.',
       },
       {
-        title: 'Punctuality',
-        description: 'While you should be punctual, your Brazilian counterparts may be late. A flexible approach to time is common, especially for social gatherings.',
+        title: 'Saving Face (面子)',
+        description: 'Causing someone to lose face, or public dignity, can be very damaging. Avoid public criticism or putting someone in an awkward position. Give compliments to give face.',
       },
       {
-        title: 'Communication Style',
-        description: 'Brazilians are expressive and often use gestures. It is common to interrupt one another, which is a sign of engagement, not rudeness. Physical touch (e.g., a tap on the arm) is common in conversation.',
+        title: 'Banquets and Toasting',
+        description: 'Business banquets are common. The host typically makes the first toast. It is polite to toast others at the table. "Gān bēi!" (cheers) means you are expected to empty your glass.',
       },
       {
-        title: 'Meetings',
-        description: 'Meetings can be lively and may not follow a strict agenda. Decisions may not be made during the meeting itself, but rather after further discussion among colleagues.',
+        title: 'Negotiation Style',
+        description: 'Negotiations can be long and detailed. Chinese negotiators are often skilled at using time and patience to their advantage. A signed contract is often seen as the beginning of a relationship, not the end of negotiation.',
       }
     ],
   },

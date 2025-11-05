@@ -185,7 +185,7 @@ export const scenarios: Scenario[] = [
               }
           ]
       }
-    ],
+    ]
   },
   {
     id: 'feedback-germany',
@@ -292,6 +292,143 @@ export const scenarios: Scenario[] = [
         ]
       }
     ]
+  },
+  {
+    id: 'collaboration-india',
+    title: 'Project Collaboration with an Indian Team',
+    image: 'scenario-1',
+    description: 'You are working remotely with a team in Bangalore, India. You notice that your colleague, Priya, is hesitant to say "no" directly, even when deadlines seem unrealistic.',
+    culturalContext: 'In India, maintaining harmony and respecting hierarchy is important. A direct "no" can be seen as disrespectful. Colleagues may use phrases like "I will try" or "it will be difficult" instead of refusing a request outright. Building a friendly, personal connection can facilitate more open communication.',
+    character: {
+      name: 'Priya',
+      role: 'Software Developer',
+      emoji: '👩‍💻',
+      trait: 'Accommodating',
+    },
+    keyPhrases: [
+      { phrase: 'Namaste', translation: 'A respectful greeting.' },
+      {
+        phrase: 'Main koshish karungi/karunga',
+        translation: 'I will try.',
+      },
+    ],
+    scenes: [
+      {
+        sceneId: 1,
+        sceneDescription: 'You have just assigned Priya a task with a tight deadline. You want to confirm if it is achievable.',
+        characterPrompt: 'Yes, I will do my best.',
+        options: [
+          {
+            id: 'A',
+            text: 'Great. I\'ll expect it to be done by Friday then.',
+            culturalNote: 'This ignores the indirect cue and may put Priya under undue pressure, risking a silent failure.',
+          },
+          {
+            id: 'B',
+            text: 'Thank you, Priya. To help me plan, could you share what challenges you might face with this timeline? It will help us support you better.',
+            culturalNote: 'This provides a safe way for her to voice concerns without directly saying "no," framing it as a collaborative planning effort.',
+          },
+        ],
+      },
+      {
+        sceneId: 2,
+        sceneDescription: 'Priya admits that getting data from another department might cause delays.',
+        characterPrompt: 'It depends on the data team. Sometimes they are slow to respond.',
+        options: [
+          {
+            id: 'A',
+            text: 'Okay, you need to be more proactive in following up with them.',
+            culturalNote: 'This places the full responsibility on her and may sound like a reprimand.',
+          },
+          {
+            id: 'B',
+            text: 'I understand. Would it be helpful if I sent a follow-up email to their manager, cc\'ing you, to emphasize the priority?',
+            culturalNote: 'This offers support and uses your hierarchical position to help solve the problem, showing you are a team player.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'presentation-korea',
+    title: 'Presenting to Korean Executives',
+    image: 'scenario-4',
+    description: 'You are presenting a new marketing strategy to a group of senior executives in Seoul. After your presentation, the most senior executive, Mr. Park, asks a very challenging question.',
+    culturalContext: 'In South Korea, respect for hierarchy and seniority is extremely important. Questions from senior leaders are not just for information; they are also a test of your preparation and respect. It is crucial to show deference, listen carefully, and respond thoughtfully, even if the question seems aggressive.',
+    character: {
+      name: 'Mr. Park',
+      role: 'Senior Vice President',
+      emoji: '👨‍⚖️',
+      trait: 'Authoritative',
+    },
+    keyPhrases: [
+      {
+        phrase: 'Annyeong haseyo',
+        translation: 'Hello (formal).',
+      },
+      {
+        phrase: 'Kamsahamnida',
+        translation: 'Thank you (formal).',
+      },
+    ],
+    scenes: [
+      {
+        sceneId: 1,
+        sceneDescription: 'Mr. Park looks at you sternly after your presentation.',
+        characterPrompt: 'Your sales projections seem overly optimistic. What evidence do you have that this will succeed in the Korean market?',
+        options: [
+          {
+            id: 'A',
+            text: 'I am confident in our numbers. We have a great team and a great product.',
+            culturalNote: 'This sounds defensive and lacks the data and deference expected. It may come across as arrogant.',
+          },
+          {
+            id: 'B',
+            text: 'Thank you for your important question, Mr. Park. Our projections are based on local market research, which I can show you on slide 25. We are also prepared to launch a pilot program to validate these assumptions.',
+            culturalNote: 'This response is respectful, addresses the question directly with data, and shows preparedness, which is highly valued.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'dinner-france',
+    title: 'Business Dinner in France',
+    image: 'scenario-2',
+    description: 'You are at a business dinner in Paris with your French counterpart, Antoine. The conversation is lively and ranges from philosophy to food, but business has not been mentioned.',
+    culturalContext: 'In France, business relationships are built on personal connection and intellectual engagement. A business meal is considered a social event, not a direct extension of the office. Bringing up business too early can be seen as rude. The meal is an opportunity to build rapport and trust.',
+    character: {
+      name: 'Antoine',
+      role: 'Potential Partner',
+      emoji: '🍷',
+      trait: 'Cultured',
+    },
+    keyPhrases: [
+      { phrase: 'Bon appétit', translation: 'Enjoy your meal.' },
+      {
+        phrase: 'C\'est un plaisir de vous rencontrer.',
+        translation: 'It is a pleasure to meet you.',
+      },
+    ],
+    scenes: [
+      {
+        sceneId: 1,
+        sceneDescription: 'The main course has been served, and Antoine is passionately discussing a recent art exhibition.',
+        characterPrompt: 'The use of color in that artist\'s work is simply revolutionary, don\'t you think?',
+        options: [
+          {
+            id: 'A',
+            text: 'That\'s interesting. Speaking of revolutionary, let\'s talk about the deal structure. I have some ideas that could really benefit us.',
+            culturalNote: 'This is an abrupt and clumsy transition to business, showing you are not engaged in the social aspect of the meal.',
+          },
+          {
+            id: 'B',
+            text: 'I\'m not an art expert, but that sounds fascinating. What did you find most striking about it? I\'d love to hear your thoughts.',
+            culturalNote: 'This shows genuine interest in the conversation, helping to build personal rapport, which is crucial for the business relationship.',
+          },
+        ],
+      },
+    ],
   },
 ];
 

@@ -537,6 +537,26 @@ export const countryGuides = {
         title: 'Personal Connections (Inmaek)',
         image: 'guide-korea-inmaek',
         description: '"Inmaek" refers to the network of personal connections that are vital for business success. These connections are often built on shared backgrounds like hometown, university (hakyeon), or military service. Business is often conducted based on these trusted relationships.',
+      },
+      {
+        title: 'Palli-Palli (빨리빨리) Culture',
+        image: 'guide-korea-palli-palli',
+        description: 'The "hurry-hurry" culture emphasizes speed and efficiency. Expect things to move quickly, from project deadlines to internet speeds. While it drives productivity, it can also create a high-pressure environment. Being fast and responsive is highly valued.',
+      },
+      {
+        title: 'Importance of Appearance',
+        image: 'guide-korea-appearance',
+        description: 'A professional and polished appearance is extremely important in the Korean business world. Dress is typically formal and conservative. How you present yourself is seen as a reflection of your respect for the company and the people you meet.',
+      },
+      {
+        title: 'The Concept of "Uri" (우리)',
+        image: 'guide-korea-uri',
+        description: 'Meaning "we" or "our," the concept of "uri" reflects the collectivist nature of Korean society. Decisions are often made with the group\'s best interest in mind, and loyalty to the "in-group" (like one\'s company or team) is paramount. Teamwork and harmony are prized over individual ambition.',
+      },
+      {
+        title: 'Gift Giving',
+        image: 'guide-korea-gift',
+        description: 'Gifts are a common way to build and maintain relationships. They should be of good quality and are always given and received with two hands. It is polite to refuse a gift once or twice before accepting. Unlike in some cultures, gifts are often opened later in private.',
       }
     ],
   },

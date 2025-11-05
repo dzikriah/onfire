@@ -57,48 +57,41 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
       {
-        sceneDescription: 'You enter the meeting room. Tanaka-san stands up and bows slightly.',
-        characterPrompt: 'Good morning. Thank you for coming today. Please, have a seat.',
-        options: [
-          {
-            id: 'jp1-1',
-            text: 'Good morning, Tanaka-san. Thank you for having me.',
-            isCorrect: true,
-            feedback: 'A polite and standard opening. Returning the greeting and thanking him is a good way to start building rapport.'
-          },
-          {
-            id: 'jp1-2',
-            text: 'Hello. Let\'s get straight to business.',
-            isCorrect: false,
-            feedback: 'This is too direct for a first meeting in Japan. Building a relationship before discussing business is crucial.'
-          },
-        ],
-      },
-      {
         sceneDescription: 'You have just presented your final offer. The air is thick with anticipation when Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
         characterPrompt: '...',
-        options: [
-          {
-            id: 'jp2-1',
-            text: 'Politely state, "I understand you need time to consider. We are here to answer any questions you may have."',
-            isCorrect: true,
-            feedback: 'Excellent choice. This shows patience and respect for their decision-making process, acknowledging the need for internal consensus without applying pressure.'
-          },
-          {
-            id: 'jp2-2',
-            text: 'Break the silence by asking directly, "So, do we have an agreement on the terms?"',
-            isCorrect: false,
-            feedback: 'This approach is too direct for this cultural context. It can be perceived as pressure and may cause your counterparts to "lose face," potentially harming the negotiation.'
-          },
-          {
-            id: 'jp2-3',
-            text: 'Start presenting additional benefits of your offer to fill the silence.',
-            isCorrect: false,
-            feedback: 'While well-intentioned, this may interrupt their thought process. It\'s better to allow them the space to deliberate as a group first.'
-          },
-        ]
+        options: []
       }
     ]
+  },
+   {
+    id: 'presentation-to-japanese-leadership',
+    title: 'Project Presentation to Japanese Leadership',
+    image: 'scenario-4',
+    description: 'You are an employee at a factory in Cikarang. You are presenting a quarterly project update to your C-level executive from the headquarters in Japan, Mr. Sato, who is visiting.',
+    culturalContext: 'When reporting to Japanese leadership, structure, humility, and respect for hierarchy are crucial. They value data-driven reports and a clear acknowledgment of both successes and challenges. Avoid making overly bold promises; instead, focus on realistic projections and countermeasures (kaizen) for any issues. Apologizing for any inconvenience, even minor ones, is a sign of respect.',
+    character: {
+      name: 'Mr. Sato',
+      role: 'C-Level Executive',
+      emoji: '👔',
+      trait: 'Detail-oriented',
+    },
+    keyPhrases: [
+      {
+        phrase: 'ご報告させていただきます。',
+        translation: 'Gohōkoku sasete itadakimasu. (I will begin my report.)',
+      },
+      {
+        phrase: '何かご質問はございますか？',
+        translation: 'Nani ka goshitsumon wa gozaimasu ka? (Are there any questions?)',
+      },
+    ],
+    scenes: [
+      {
+        sceneDescription: 'You are halfway through your presentation. You have just finished explaining a recent challenge where your team faced a minor production delay but managed to get back on schedule. Mr. Sato listens intently, without expression, and then asks:',
+        characterPrompt: 'Thank you for the detailed explanation. What measures are you taking to prevent such a delay from happening again in the future?',
+        options: [],
+      },
+    ],
   },
   {
     id: 'feedback-germany',
@@ -118,28 +111,9 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
        {
-        sceneDescription: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine.',
-        characterPrompt: 'Guten Tag! How is the project going from your perspective?',
-        options: [
-          {
-            id: 'de1-1',
-            text: 'In a private meeting, state, "Klaus, thank you for the high-quality work. However, the one-day delay has impacted our schedule. Can we discuss how to ensure future deadlines are met?"',
-            isCorrect: true,
-            feedback: 'Perfect. This feedback is direct, fact-based, and professional. It acknowledges his good work while clearly addressing the problem and seeking a solution.'
-          },
-          {
-            id: 'de1-2',
-            text: 'Ask him to coffee and say, "Klaus, I wanted to chat about the project. Generally, everything is going well, but maybe we can think about timing for next time?"',
-            isCorrect: false,
-            feedback: 'This approach is too indirect. Klaus may find it confusing and insincere. It\'s better to be clear and to the point while remaining professional.'
-          },
-          {
-            id: 'de1-3',
-            text: 'Send a team-wide email reminding everyone about the importance of deadlines, without mentioning Klaus specifically.',
-            isCorrect: false,
-            feedback: 'This is an indirect approach that avoids the issue. Klaus may not even realize the message is for him, and it could create unnecessary anxiety among other team members.'
-          }
-        ]
+        sceneDescription: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine. You ask to speak with him privately.',
+        characterPrompt: 'Guten Tag! Yes, what is it?',
+        options: []
       }
     ]
   },
@@ -161,28 +135,9 @@ export const scenarios: Scenario[] = [
     ],
     scenes: [
        {
-        sceneDescription: 'As you try to start, you notice a couple of team members are having a quiet but animated side-conversation about a weekend football match.',
+        sceneDescription: 'As you try to start, you notice a couple of team members are having a quiet but animated side-conversation about a weekend football match. The agenda is full, and you need to get started.',
         characterPrompt: '(Chatting with a colleague) ...and then he scored in the last minute! Unbelievable!',
-        options: [
-          {
-            id: 'br1-1',
-            text: 'Acknowledge the energy by saying, "Great to see everyone! Hope you all had a good weekend. Let\'s get started so we can finish on time." Then, gently guide the topic to the first agenda item.',
-            isCorrect: true,
-            feedback: 'This is an excellent approach. You build rapport by acknowledging the personal connection, while smoothly transitioning to the business at hand in a friendly and respectful manner.'
-          },
-          {
-            id: 'br1-2',
-            text: 'Immediately interrupt the side-conversation and say, "Everyone, let\'s focus. We have a lot to cover."',
-            isCorrect: false,
-            feedback: 'This could be perceived as too abrupt and authoritarian, potentially damaging the rapport you need to build with your new team.'
-          },
-          {
-            id: 'br1-3',
-            text: 'Ignore the side-conversation and start talking loudly about the agenda to talk over them.',
-            isCorrect: false,
-            feedback: 'This creates a competitive atmosphere and doesn\'t foster the collaborative, relationship-focused environment that is effective in Brazilian business culture.'
-          }
-        ]
+        options: []
       }
     ]
   },

@@ -1,178 +1,132 @@
 
-"use client"
+'use client';
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { Clock, X, ArrowRight, CheckCircle, AlertCircle, Lightbulb } from "lucide-react"
-import { scenarios, type Scenario, type ResponseOption } from "@/lib/data";
+import { useState, useEffect, useTransition } from 'react';
+import { useRouter } from 'next/navigation';
+import { useForm, SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import {
+  Clock,
+  X,
+  ArrowRight,
+  Lightbulb,
+  Sparkles,
+  Loader2,
+  AlertCircle,
+} from 'lucide-react';
+import { scenarios, type Scenario } from '@/lib/data';
+import { getFeedback, type FormState } from '../actions';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+
+const FormSchema = z.object({
+  response: z
+    .string()
+    .min(10, { message: 'Response must be at least 10 characters.' }),
+});
+
+type FormValues = z.infer<typeof FormSchema>;
 
 export default function SimulationPage({ params }: { params: { id: string } }) {
-  const router = useRouter()
+  const router = useRouter();
   const { id } = params;
 
   const [scenario, setScenario] = useState<Scenario | null>(null);
-  const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
   const [timeElapsed, setTimeElapsed] = useState(0);
-  const [messages, setMessages] = useState<{ type: "scene" | "character" | "user", content: string, translation?: string }[]>([]);
-  const [selectedResponse, setSelectedResponse] = useState<string | null>(null);
-  const [showFeedback, setShowFeedback] = useState(false);
-  const [feedback, setFeedback] = useState<{ type: "success" | "suggestion"; message: string } | null>(null);
-  const [isProcessing, setIsProcessing] = useState(false);
+  const [userResponse, setUserResponse] = useState<string>('');
+  const [aiFeedback, setAiFeedback] = useState<FormState | null>(null);
   const [showExitConfirm, setShowExitConfirm] = useState(false);
-  const [correctAnswers, setCorrectAnswers] = useState(0);
-  const [totalAnswers, setTotalAnswers] = useState(0);
+  const [isPending, startTransition] = useTransition();
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: { response: '' },
+  });
 
   useEffect(() => {
     const currentScenario = scenarios.find(s => s.id === id);
     if (currentScenario) {
       setScenario(currentScenario);
-      setMessages([
-        {
-          type: "scene",
-          content: currentScenario.scenes[0].sceneDescription,
-        },
-        {
-          type: "character",
-          content: currentScenario.scenes[0].characterPrompt,
-        },
-      ]);
     } else {
-      // Handle scenario not found, maybe redirect
       router.push('/simulation');
     }
   }, [id, router]);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeElapsed((prev) => prev + 1)
-    }, 1000)
-    return () => clearInterval(timer)
-  }, [])
+      setTimeElapsed(prev => prev + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
 
   const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60)
-    const secs = seconds % 60
-    return `${mins}:${secs.toString().padStart(2, "0")}`
-  }
-
-  const handleResponseSelect = (optionId: string) => {
-    setSelectedResponse(optionId)
-  }
-
-  const handleSubmitResponse = () => {
-    if (!scenario) return;
-    const currentOptions = scenario.scenes[currentSceneIndex].options;
-    const selected = currentOptions.find((opt) => opt.id === selectedResponse);
-    if (!selected) return
-
-    setIsProcessing(true)
-    setTotalAnswers((prev) => prev + 1)
-    let isCorrectAnswer = selected.isCorrect;
-    if (isCorrectAnswer) {
-      setCorrectAnswers((prev) => prev + 1)
-    }
-
-    setMessages((prev) => [...prev, { type: "user", content: selected.text, translation: selected.translation }])
-
-    setTimeout(() => {
-      setFeedback({
-        type: selected.isCorrect ? "success" : "suggestion",
-        message: selected.feedback,
-      })
-      setShowFeedback(true)
-      
-      // No automatic continue, user must click "Continue"
-      setIsProcessing(false);
-
-    }, 1500)
-  }
-  
-  const handleContinue = () => {
-    if (!scenario) return;
-
-    setShowFeedback(false)
-    setSelectedResponse(null)
-    setIsProcessing(false)
-
-    if (currentSceneIndex < scenario.scenes.length - 1) {
-      const nextSceneIndex = currentSceneIndex + 1;
-      setCurrentSceneIndex(nextSceneIndex);
-      setMessages((prev) => [
-        ...prev,
-        {
-          type: "scene",
-          content: scenario.scenes[nextSceneIndex].sceneDescription,
-        },
-        {
-          type: "character",
-          content: scenario.scenes[nextSceneIndex].characterPrompt,
-        },
-      ])
-    } else {
-       router.push(`/simulation/${id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`);
-    }
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
+  const onSubmit: SubmitHandler<FormValues> = data => {
+    if (!scenario) return;
 
-  const handleSkipScene = () => {
-     if (!scenario) return;
-    if (currentSceneIndex < scenario.scenes.length - 1) {
-        const nextSceneIndex = currentSceneIndex + 1;
-        setCurrentSceneIndex(nextSceneIndex);
-        setShowFeedback(false);
-        setSelectedResponse(null);
-        setIsProcessing(false);
-        setMessages((prev) => [
-            ...prev,
-            {
-            type: "scene",
-            content: scenario.scenes[nextSceneIndex].sceneDescription,
-            },
-            {
-            type: "character",
-            content: scenario.scenes[nextSceneIndex].characterPrompt,
-            },
-        ]);
-    } else {
-      router.push(`/simulation/${id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`)
-    }
-  }
+    setUserResponse(data.response);
+
+    const formData = new FormData();
+    formData.append('scenario', scenario.scenes[0].characterPrompt);
+    formData.append('response', data.response);
+    formData.append('culturalContext', scenario.culturalContext);
+
+    startTransition(async () => {
+      const result = await getFeedback(formData);
+      setAiFeedback(result);
+    });
+  };
+
+  const handleTryAnotherResponse = () => {
+    setAiFeedback(null);
+    setUserResponse('');
+    form.reset();
+  };
 
   const handleExitClick = () => {
-    setShowExitConfirm(true)
-  }
+    setShowExitConfirm(true);
+  };
 
   const handleConfirmExit = () => {
-    router.push("/simulation")
-  }
+    router.push('/simulation');
+  };
 
   if (!scenario) {
     return (
-        <div className="flex h-screen items-center justify-center">
-            <Clock className="w-8 h-8 animate-spin" />
-        </div>
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin" />
+      </div>
     );
   }
 
-  const currentScene = scenario.scenes[currentSceneIndex];
-  const responseOptions = currentScene.options;
-  const totalScenes = scenario.scenes.length;
+  const currentScene = scenario.scenes[0];
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
       <div className="fixed top-0 left-0 right-0 bg-white border-b border-gray-200 shadow-sm p-4 z-50">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
-          <div className="flex-1">
-            <div className="text-sm text-gray-600 mb-1">
-              Scene {currentSceneIndex + 1} of {totalScenes}
-            </div>
-            <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-black rounded-full transition-all duration-300"
-                style={{ width: `${((currentSceneIndex + 1) / totalScenes) * 100}%` }}
-              />
-            </div>
-          </div>
+          <h2 className="font-semibold text-lg">{scenario.title}</h2>
           <div className="ml-6 flex items-center gap-4">
             <span className="text-sm text-gray-900 flex items-center gap-2">
               <Clock className="w-4 h-4" />
@@ -189,219 +143,154 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
         </div>
       </div>
 
-      <div className="flex-1 pt-28 pb-36">
-        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-4 gap-6">
-          <div className="lg:col-span-3 space-y-6">
+      <div className="flex-1 pt-24 pb-12">
+        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-6">
+            {/* Character & Scene */}
             <div className="border border-gray-200 rounded-2xl bg-gray-50 p-6 shadow-sm">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full bg-gray-200 border-2 border-white shadow-md flex items-center justify-center text-2xl">
+              <div className="flex items-start gap-4">
+                <div className="w-16 h-16 rounded-full bg-gray-200 border-2 border-white shadow-md flex items-center justify-center text-3xl">
                   {scenario.character.emoji}
                 </div>
-                <div>
-                  <h3 className="text-lg font-bold text-gray-900">{scenario.character.name}</h3>
-                  <p className="text-sm text-gray-600">{scenario.character.role}</p>
-                  <span className="inline-block mt-1 text-xs bg-white rounded-full px-3 py-1 border border-gray-200">
-                    {scenario.character.trait}
-                  </span>
+                <div className="flex-1">
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {scenario.character.name}
+                  </h3>
+                  <p className="text-sm text-gray-600">
+                    {scenario.character.role}
+                  </p>
+                  <p className="mt-4 text-gray-800">
+                    {currentScene.characterPrompt}
+                  </p>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-4">
-              {messages.map((message, index) => (
-                <div key={index}>
-                  {message.type === "scene" && (
-                    <div className="border border-gray-200 rounded-xl bg-gray-50 p-4">
-                      <div className="flex items-start gap-2">
-                        <Lightbulb className="w-5 h-5 text-gray-600 flex-shrink-0 mt-0.5" />
-                        <p className="text-sm text-gray-700 italic">{message.content}</p>
-                      </div>
+            {/* User Response & AI Feedback */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Your Response</CardTitle>
+                <CardDescription>
+                  How do you respond to {scenario.character.name}?
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {aiFeedback && !aiFeedback.isError ? (
+                  <div className="space-y-4">
+                    <div className="border rounded-lg p-4 bg-gray-50">
+                      <p className="font-semibold text-sm">Your response:</p>
+                      <p className="text-gray-700 italic">"{userResponse}"</p>
                     </div>
-                  )}
-                  {message.type === "character" && (
-                    <div className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-xl flex-shrink-0">
-                        {scenario.character.emoji}
-                      </div>
-                      <div className="border border-gray-200 rounded-2xl rounded-bl-sm bg-gray-50 p-4 shadow-sm max-w-2xl">
-                        <p className="text-base text-gray-900">{message.content}</p>
-                      </div>
-                    </div>
-                  )}
-                  {message.type === "user" && (
-                    <div className="flex items-start gap-3 justify-end">
-                      <div className="border border-black rounded-2xl rounded-br-sm bg-black p-4 shadow-sm max-w-2xl">
-                        <p className="text-base text-white">{message.content}</p>
-                        {message.translation && (
-                          <p className="text-xs text-gray-300 italic mt-1">{message.translation}</p>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {isProcessing && !showFeedback && (
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-xl flex-shrink-0">
-                    {scenario.character.emoji}
-                  </div>
-                  <div className="border border-gray-200 rounded-2xl rounded-bl-sm bg-gray-50 p-4 shadow-sm">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className="w-2 h-2 bg-gray-600 rounded-full animate-bounce"
-                        style={{ animationDelay: "0ms" }}
-                      ></div>
-                      <div
-                        className="w-2 h-2 bg-gray-600 rounded-full animate-bounce"
-                        style={{ animationDelay: "150ms" }}
-                      ></div>
-                      <div
-                        className="w-2 h-2 bg-gray-600 rounded-full animate-bounce"
-                        style={{ animationDelay: "300ms" }}
-                      ></div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {!showFeedback && !isProcessing && (
-                <div className="pt-4">
-                  <h3 className="text-sm font-medium text-gray-900 mb-3">Your Response:</h3>
-                  <div className="space-y-3">
-                    {responseOptions.map((option) => (
-                      <button
-                        key={option.id}
-                        onClick={() => handleResponseSelect(option.id)}
-                        className={`w-full text-left border-2 rounded-xl p-4 transition-all ${
-                          selectedResponse === option.id
-                            ? "border-gray-900 bg-gray-50"
-                            : "border-gray-200 bg-white hover:border-gray-400 hover:shadow-md"
-                        }`}
-                      >
-                        <div className="flex items-start gap-3">
-                           <input
-                            type="radio"
-                            id={option.id}
-                            name="response"
-                            value={option.id}
-                            checked={selectedResponse === option.id}
-                            onChange={() => handleResponseSelect(option.id)}
-                            className="mt-1"
-                          />
-                          <div className="flex-1">
-                            <p className="text-sm text-gray-900">{option.text}</p>
-                            {option.translation && (
-                              <p className="text-xs text-gray-600 italic mt-1">{option.translation}</p>
-                            )}
-                            {option.culturalNote && (
-                              <p className="text-xs text-gray-600 mt-1 flex items-center gap-1">
-                                <AlertCircle className="w-3 h-3" />
-                                {option.culturalNote}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                  <div className="text-center mt-6">
-                    <button
-                      onClick={handleSubmitResponse}
-                      disabled={!selectedResponse}
-                      className="rounded-full bg-black text-white px-8 py-3 shadow-md hover:bg-gray-800 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors text-base font-medium"
-                    >
-                      Submit
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {showFeedback && feedback && (
-                <div
-                  className={`border-2 rounded-2xl p-6 ${
-                    feedback.type === "success" ? "bg-gray-50 border-gray-900" : "bg-gray-50 border-gray-400"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    {feedback.type === "success" ? (
-                      <CheckCircle className="w-6 h-6 text-gray-900 flex-shrink-0" />
-                    ) : (
-                      <Lightbulb className="w-6 h-6 text-gray-700 flex-shrink-0" />
-                    )}
-                    <div>
-                      <h4 className="font-bold text-gray-900 mb-2">
-                        {feedback.type === "success" ? "Great job!" : "Consider this..."}
+                    <div className="border-primary/50 border-l-4 p-4 bg-primary/5">
+                      <h3 className="font-bold flex items-center gap-2 text-primary">
+                        <Sparkles className="h-5 w-5" />
+                        AI Insight
+                      </h3>
+                      <p className="text-sm text-gray-800 mt-2">
+                        {aiFeedback.feedback}
+                      </p>
+                      <h4 className="font-semibold mt-4 text-gray-900">
+                        Suggestions:
                       </h4>
-                      <p className="text-sm text-gray-700">{feedback.message}</p>
+                      <p className="text-sm text-gray-800 mt-1">
+                        {aiFeedback.suggestions}
+                      </p>
                     </div>
+                     <Button onClick={handleTryAnotherResponse} variant="outline">
+                        Try a different response
+                      </Button>
                   </div>
-                </div>
-              )}
-            </div>
+                ) : (
+                  <Form {...form}>
+                    <form
+                      onSubmit={form.handleSubmit(onSubmit)}
+                      className="space-y-4"
+                    >
+                      <FormField
+                        control={form.control}
+                        name="response"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="sr-only">
+                              Your Response
+                            </FormLabel>
+                            <FormControl>
+                              <Textarea
+                                rows={5}
+                                placeholder={`Type your response to ${scenario.character.name} here...`}
+                                {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                       {aiFeedback?.isError && (
+                        <Alert variant="destructive">
+                            <AlertCircle className="h-4 w-4" />
+                            <AlertTitle>Error</AlertTitle>
+                            <AlertDescription>{aiFeedback.message}</AlertDescription>
+                        </Alert>
+                    )}
+                      <Button type="submit" disabled={isPending}>
+                        {isPending && (
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        )}
+                        Submit for Review
+                      </Button>
+                    </form>
+                  </Form>
+                )}
+              </CardContent>
+            </Card>
           </div>
 
-          <div className="hidden lg:block space-y-4">
-            <div className="border border-gray-200 rounded-xl bg-white shadow-sm p-4">
-              <div className="flex items-center gap-2 mb-3">
-                <Lightbulb className="w-5 h-5 text-gray-900" />
-                <h4 className="text-sm font-bold text-gray-900">Cultural Note</h4>
-              </div>
-              <p className="text-xs text-gray-600 leading-relaxed">
-                {scenario.culturalContext}
-              </p>
-            </div>
+          {/* Sidebar */}
+          <div className="space-y-4">
+            <Card>
+              <CardHeader className="flex flex-row items-center gap-2">
+                <Lightbulb className="w-5 h-5 text-primary" />
+                <CardTitle className="text-lg">Cultural Context</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  {scenario.culturalContext}
+                </p>
+              </CardContent>
+            </Card>
 
             {scenario.keyPhrases && scenario.keyPhrases.length > 0 && (
-                <div className="border border-gray-200 rounded-xl bg-white shadow-sm p-4">
-                <h4 className="text-sm font-bold text-gray-900 mb-3">Key Phrases</h4>
-                <div className="space-y-2 text-xs text-gray-600">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-lg">Key Phrases</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
                   {scenario.keyPhrases.map(phrase => (
-                    <div key={phrase.phrase}>
-                      <strong className="text-gray-900">{phrase.phrase}</strong>
-                      <br />
-                      {phrase.translation}
+                    <div key={phrase.phrase} className="text-sm">
+                      <p className="font-semibold text-foreground">
+                        {phrase.phrase}
+                      </p>
+                      <p className="text-muted-foreground italic">
+                        {phrase.translation}
+                      </p>
                     </div>
                   ))}
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             )}
-            
-            <div className="border border-gray-200 rounded-xl bg-white shadow-sm p-4">
-              <div className="space-y-2 text-xs">
-                <div className="text-gray-900 font-semibold">Correct responses: {correctAnswers}/{totalScenes}</div>
-                <div className="text-gray-600">Scenes completed: {currentSceneIndex}/{totalScenes}</div>
-              </div>
-            </div>
           </div>
-        </div>
-      </div>
-
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-6 shadow-lg z-50">
-        <div className="max-w-6xl mx-auto flex justify-between items-center">
-          <button
-            onClick={handleSkipScene}
-            className="rounded-full bg-white border-2 border-gray-900 text-gray-900 px-6 py-2.5 hover:bg-gray-50 transition-colors text-sm font-medium"
-          >
-            Skip Scene
-          </button>
-          <button
-            onClick={handleContinue}
-            disabled={!showFeedback}
-            className="rounded-full bg-black text-white px-6 py-2.5 hover:bg-gray-800 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed transition-colors flex items-center gap-2 text-sm font-medium shadow-md"
-          >
-            Continue
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
 
       {showExitConfirm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl">
-            <h3 className="text-xl font-bold text-gray-900 mb-3">Exit Practice?</h3>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">
+              Exit Practice?
+            </h3>
             <p className="text-gray-600 mb-6">
-              Are you sure you want to stop the practice? Your progress will not be saved.
+              Are you sure you want to stop the practice? Your progress will not
+              be saved.
             </p>
             <div className="flex gap-3">
               <button
@@ -421,7 +310,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
         </div>
       )}
     </div>
-  )
+  );
 }
 
     

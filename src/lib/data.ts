@@ -450,27 +450,37 @@ export const scenarios: Scenario[] = [
 export const countryGuides = {
   japan: {
     name: 'Japan',
+    image: 'guide-japan',
     etiquette: [
       {
-        title: 'Bowing',
-        description: 'Bowing is the traditional greeting. The depth of the bow depends on the status of the person you are greeting. A simple nod of the head is acceptable for foreigners.',
+        title: 'Bowing (Ojigi)',
+        description: 'Bowing is the traditional greeting and a sign of respect. The depth and duration of the bow depend on the status of the person you are greeting. A simple nod of the head is often sufficient for foreigners in casual situations, but a deeper bow is expected in formal business settings.',
       },
       {
         title: 'Business Cards (Meishi)',
-        description: 'Exchanging business cards is a formal ritual. Receive a card with both hands, study it carefully, and place it on the table in front of you. Never write on it or put it in your back pocket.',
+        description: 'Exchanging business cards is a formal ritual. Present your card with both hands, facing towards the recipient. Receive a card with both hands, study it carefully as a sign of respect, and place it on the table in front of you during the meeting. Never write on it or put it in your back pocket.',
       },
       {
-        title: 'Gift Giving',
-        description: 'Gift-giving is a central part of Japanese business culture. The presentation (wrapping) is as important as the gift itself. Gifts are often given at the end of a meeting.',
+        title: 'Gift Giving (Omiyage)',
+        description: 'Gift-giving is a central part of Japanese business culture, symbolizing appreciation and the desire to build a relationship. The presentation (wrapping) is as important as the gift itself. It is polite to present the gift with both hands and downplay its value by saying something like, "This is just a small token."',
+      },
+      {
+        title: 'Punctuality',
+        description: 'Being on time is crucial. Arriving 5-10 minutes early for a business meeting is standard practice. Being late is considered a serious sign of disrespect.',
       },
       {
         title: 'Communication Style',
-        description: 'Communication is often indirect. "No" is rarely said directly. Instead, phrases like "it is difficult" or "we will consider it" are used. Silence is a normal part of conversation and used for contemplation.',
+        description: 'Communication is often indirect and high-context. "No" is rarely said directly. Instead, phrases like "it is difficult" (muzukashii) or "we will consider it" (kentou shimasu) are used to signal disagreement or refusal. Silence is a normal part of conversation and is used for thoughtful consideration.',
+      },
+      {
+        title: 'Hierarchy and Seating (Kamiza/Shimoza)',
+        description: 'Understanding hierarchy is key. In meeting rooms or at dinners, the seat of honor (kamiza) is furthest from the door, reserved for the most senior person. The most junior person sits closest to the door (shimoza).',
       }
     ],
   },
   korea: {
     name: 'South Korea',
+    image: 'guide-korea',
     etiquette: [
       {
         title: 'Hierarchy',
@@ -492,6 +502,7 @@ export const countryGuides = {
   },
   china: {
     name: 'China',
+    image: 'guide-china',
     etiquette: [
       {
         title: 'Guanxi (关系)',

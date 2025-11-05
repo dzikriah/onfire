@@ -65,6 +65,24 @@
       "description": "A person presenting a wrapped gift to another person in a business setting.",
       "imageUrl": "https://images.unsplash.com/photo-1581452683979-99a910a30006?w=800&q=80",
       "imageHint": "gift giving"
+    },
+    {
+      "id": "guide-japan",
+      "description": "A serene Japanese temple or garden.",
+      "imageUrl": "https://images.unsplash.com/photo-1526481280643-3b940a2b58c6?w=800&q=80",
+      "imageHint": "japan temple"
+    },
+    {
+      "id": "guide-korea",
+      "description": "A modern cityscape of Seoul at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1534274988757-a28bf1a57c17?w=800&q=80",
+      "imageHint": "seoul cityscape"
+    },
+    {
+      "id": "guide-china",
+      "description": "Traditional Chinese architecture like the Great Wall or a temple.",
+      "imageUrl": "https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=800&q=80",
+      "imageHint": "china architecture"
     }
   ]
 }

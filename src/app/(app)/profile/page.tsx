@@ -1,3 +1,4 @@
+
 "use client"
 
 import type React from "react"
@@ -22,7 +23,6 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { getMockUserUsage, getCreditUsage } from "@/lib/usage-calculator"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -45,6 +45,7 @@ import { format, formatDistanceToNow } from "date-fns"
 import { EmailAuthProvider, reauthenticateWithCredential, updatePassword, updateProfile } from "firebase/auth"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { useToast } from "@/hooks/use-toast"
+import UserPlanBadge from "@/components/UserPlanBadge"
 
 type SettingsTab =
   | "profile"
@@ -81,6 +82,9 @@ export default function ProfilePage() {
     currentPassword: "",
     newPassword: "",
     confirmPassword: "",
+    planType: 'Professional',
+    totalCredits: 400,
+    usedCredits: 0,
   })
   const [notifications, setNotifications] = useState({
     email: true,
@@ -88,9 +92,6 @@ export default function ProfilePage() {
     weeklyReports: true,
     newFeatures: true,
   })
-
-  const userUsage = getMockUserUsage()
-  const creditUsage = getCreditUsage(userUsage)
 
   const searchParams = useSearchParams()
 
@@ -109,6 +110,9 @@ export default function ProfilePage() {
                     yearsOfExperience: data.yearsOfExperience || '3-5',
                     industry: data.industry || 'technology',
                     primaryInterest: data.primaryInterest || 'both',
+                    planType: data.planType || 'Professional',
+                    totalCredits: data.totalCredits || 400,
+                    usedCredits: data.usedCredits || 0,
                 }));
             } else {
                  setFormData(prev => ({
@@ -158,6 +162,14 @@ export default function ProfilePage() {
       setActivitiesLoading(false)
     }
   }, [user, firestore, isUserLoading])
+  
+  const creditsRemaining = formData.totalCredits - formData.usedCredits;
+  const userUsage = {
+    totalCredits: formData.totalCredits,
+    usedCredits: formData.usedCredits,
+    remainingCredits: creditsRemaining > 0 ? creditsRemaining : 0,
+  };
+
 
   const getActivityIcon = (type: string) => {
     switch (type) {
@@ -922,13 +934,13 @@ export default function ProfilePage() {
                     <div className="flex items-center justify-between mb-6">
                       <div>
                         <h4 className="text-3xl font-bold mb-2">
-                          {creditUsage.creditsRemaining}
+                          {userUsage.remainingCredits}
                         </h4>
                         <p className="text-white/70">Credits Remaining</p>
                       </div>
                       <div className="text-right">
                         <div className="text-2xl font-bold">
-                          {creditUsage.creditsUsed}
+                          {userUsage.usedCredits}
                         </div>
                         <p className="text-white/70 text-sm">Credits Used</p>
                       </div>
@@ -938,12 +950,7 @@ export default function ProfilePage() {
                         className="bg-white rounded-full h-2 transition-all"
                         style={{
                           width: `${
-                            (creditUsage.creditsUsed /
-                              (typeof creditUsage.creditsRemaining === "number"
-                                ? creditUsage.creditsUsed +
-                                  creditUsage.creditsRemaining
-                                : 400)) *
-                            100
+                            (userUsage.usedCredits / userUsage.totalCredits) * 100
                           }%`,
                         }}
                       />
@@ -956,7 +963,7 @@ export default function ProfilePage() {
                       <div className="flex justify-between items-center">
                         <span className="text-gray-600">Plan Type</span>
                         <span className="font-medium text-black">
-                          Professional
+                          {formData.planType}
                         </span>
                       </div>
                       <div className="flex justify-between items-center">
@@ -966,7 +973,7 @@ export default function ProfilePage() {
                       <div className="flex justify-between items-center">
                         <span className="text-gray-600">Total Credits</span>
                         <span className="font-medium text-black">
-                          400 credits
+                          {formData.totalCredits} credits
                         </span>
                       </div>
                     </div>

@@ -52,6 +52,10 @@ export default function OnboardingPage() {
         const userDocRef = doc(firestore, "users", user.uid)
         await setDoc(userDocRef, {
             ...formData,
+            // Set default plan and credits for a new user
+            planType: "Professional",
+            totalCredits: 400,
+            usedCredits: 0,
         }, { merge: true })
 
         toast({
@@ -252,5 +256,4 @@ export default function OnboardingPage() {
     </div>
   )
 }
-
     

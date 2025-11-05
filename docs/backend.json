@@ -25,24 +25,36 @@
           "format": "date-time"
         },
         "targetCountry": {
-            "type": "string",
-            "description": "The country the user is targeting for work."
+          "type": "string",
+          "description": "The country the user is targeting for work."
         },
         "educationLevel": {
-            "type": "string",
-            "description": "The user's highest level of education."
+          "type": "string",
+          "description": "The user's highest level of education."
         },
         "yearsOfExperience": {
-            "type": "string",
-            "description": "The user's years of professional experience."
+          "type": "string",
+          "description": "The user's years of professional experience."
         },
         "industry": {
-            "type": "string",
-            "description": "The industry the user works in."
+          "type": "string",
+          "description": "The industry the user works in."
         },
         "primaryInterest": {
-            "type": "string",
-            "description": "The user's primary interest in using the app."
+          "type": "string",
+          "description": "The user's primary interest in using the app."
+        },
+        "planType": {
+          "type": "string",
+          "description": "The user's current subscription plan (e.g., 'Professional')."
+        },
+        "totalCredits": {
+          "type": "number",
+          "description": "The total number of credits available to the user."
+        },
+        "usedCredits": {
+          "type": "number",
+          "description": "The number of credits the user has used."
         }
       },
       "required": [

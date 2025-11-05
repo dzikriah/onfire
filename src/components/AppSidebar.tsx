@@ -1,17 +1,44 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home, BookUser, User, LogOut, Menu, X, PlusCircle, Globe, MessageSquare } from "lucide-react"
 import UserPlanBadge from "@/components/UserPlanBadge"
-import { getMockUserUsage } from "@/lib/usage-calculator"
 import { Logo } from "@/components/logo";
+import { useUser } from "@/firebase"
+import { doc, getDoc } from "firebase/firestore"
 
 export default function AppSidebar() {
   const pathname = usePathname()
-  const userUsage = getMockUserUsage()
-  const [isOpen, setIsOpen] = useState(false) 
+  const [isOpen, setIsOpen] = useState(false)
+  const { user, firestore } = useUser();
+  const [usage, setUsage] = useState({
+    totalCredits: 0,
+    usedCredits: 0,
+    remainingCredits: 0,
+  });
+  const [planType, setPlanType] = useState('...');
+
+
+  useEffect(() => {
+    if (user && firestore) {
+      const userDocRef = doc(firestore, "users", user.uid);
+      const unsubscribe = getDoc(userDocRef).then(docSnap => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          const totalCredits = data.totalCredits || 0;
+          const usedCredits = data.usedCredits || 0;
+          setUsage({
+            totalCredits,
+            usedCredits,
+            remainingCredits: totalCredits - usedCredits,
+          });
+          setPlanType(data.planType || 'Free');
+        }
+      });
+    }
+  }, [user, firestore]);
 
   const navItems = [
     { href: "/dashboard", icon: Home, label: "Home" },
@@ -52,7 +79,7 @@ export default function AppSidebar() {
         })}
       </nav>
       <div className="mt-auto p-4 border-t border-sidebar-border space-y-4">
-          <UserPlanBadge usage={userUsage} showDetails={true} />
+          <UserPlanBadge usage={usage} planType={planType} showDetails={true} />
         <Link
           href="/"
           className="flex items-center gap-3 rounded-md p-2 font-medium transition-colors hover:bg-red-500/10 text-red-500"

@@ -83,7 +83,9 @@ export default function SimulationPage() {
     const currentScene = scenario.scenes[currentSceneIndex];
 
     const formData = new FormData();
-    formData.append('scenario', currentScene.characterPrompt);
+    // Pass the scene description and character prompt together as the scenario context
+    formData.append('scenario', `${currentScene.sceneDescription} Your counterpart says: "${currentScene.characterPrompt}"`);
+
     // Add the cultural note to the response to give the AI more context
     const responseWithContext = `${selectedOption.text} (Cultural Note: This response is ${selectedOption.culturalNote})`;
     formData.append('response', responseWithContext);
@@ -154,9 +156,15 @@ export default function SimulationPage() {
                   <p className="text-sm text-gray-600">
                     {scenario.character.role}
                   </p>
-                  <p className="mt-4 text-gray-800">
-                    {currentScene.characterPrompt}
-                  </p>
+                  <div className="mt-4 space-y-4">
+                    <div className="flex items-start gap-2 text-sm text-gray-700 italic">
+                        <Lightbulb className="w-5 h-5 flex-shrink-0 mt-0.5 text-gray-500" />
+                        <span>{currentScene.sceneDescription}</span>
+                    </div>
+                    <p className="text-gray-800">
+                      &quot;{currentScene.characterPrompt}&quot;
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

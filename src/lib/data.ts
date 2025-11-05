@@ -7,6 +7,7 @@ export type ResponseOption = {
 
 export type Scene = {
   sceneId: number;
+  sceneDescription: string;
   characterPrompt: string;
   options: ResponseOption[];
 };
@@ -55,7 +56,8 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneId: 1,
-        characterPrompt: 'After you present your final offer, Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
+        sceneDescription: 'After you present your final offer, Mr. Tanaka falls silent, looking thoughtfully at his team.',
+        characterPrompt: 'Thank you for your detailed proposal. It is very comprehensive.',
         options: [
           {
             id: 'A',
@@ -71,7 +73,8 @@ export const scenarios: Scenario[] = [
       },
       {
         sceneId: 2,
-        characterPrompt: 'Mr. Tanaka nods slightly. He then says, "There is one small point of concern regarding the implementation timeline. It seems very ambitious."',
+        sceneDescription: 'Mr. Tanaka nods slightly after your patient response.',
+        characterPrompt: 'There is one small point of concern regarding the implementation timeline. It seems very ambitious.',
         options: [
             {
                 id: 'A',
@@ -116,7 +119,8 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneId: 1,
-        characterPrompt: 'You are about to start your presentation. Mr. Sato is sitting directly in front of you with a neutral expression. How do you begin?',
+        sceneDescription: 'You are about to start your presentation. Mr. Sato is sitting directly in front of you with a neutral expression.',
+        characterPrompt: 'Please begin.',
         options: [
             {
                 id: 'A',
@@ -132,7 +136,8 @@ export const scenarios: Scenario[] = [
       },
       {
         sceneId: 2,
-        characterPrompt: 'You have just explained a minor production delay that is now resolved. Mr. Sato asks: "What measures are you taking to prevent such a delay from happening again?"',
+        sceneDescription: 'You have just explained a minor production delay that is now resolved.',
+        characterPrompt: 'What measures are you taking to prevent such a delay from happening again?',
         options: [
           {
             id: 'A',
@@ -148,7 +153,8 @@ export const scenarios: Scenario[] = [
       },
       {
         sceneId: 3,
-        characterPrompt: 'Mr. Sato considers your countermeasure. He then asks, "Regarding your next quarter\'s forecast, the growth projection seems quite high. What is the basis for this optimism?"',
+        sceneDescription: 'Mr. Sato considers your countermeasure.',
+        characterPrompt: 'Regarding your next quarter\'s forecast, the growth projection seems quite high. What is the basis for this optimism?',
         options: [
           {
             id: 'A',
@@ -164,7 +170,8 @@ export const scenarios: Scenario[] = [
       },
       {
           sceneId: 4,
-          characterPrompt: 'You have reached the end of your presentation. Mr. Sato gives a slight nod and says, "Thank you for your report." The room is quiet. What is your closing statement?',
+          sceneDescription: 'You have reached the end of your presentation. The room is quiet.',
+          characterPrompt: 'Thank you for your report.',
           options: [
               {
                   id: 'A',
@@ -199,7 +206,8 @@ export const scenarios: Scenario[] = [
     scenes: [
        {
         sceneId: 1,
-        characterPrompt: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine and ask to speak with him. He responds, "Guten Tag! Yes, what is it?"',
+        sceneDescription: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine.',
+        characterPrompt: 'Guten Tag! Yes, what is it?',
         options: [
           {
             id: 'A',
@@ -215,7 +223,8 @@ export const scenarios: Scenario[] = [
       },
       {
         sceneId: 2,
-        characterPrompt: 'Klaus explains a technical issue caused the delay. He then says, "I have fixed the issue, but I believe the initial time estimate for that task was not realistic."',
+        sceneDescription: 'Klaus explains a technical issue caused the delay.',
+        characterPrompt: 'I have fixed the issue, but I believe the initial time estimate for that task was not realistic.',
         options: [
             {
                 id: 'A',
@@ -250,7 +259,8 @@ export const scenarios: Scenario[] = [
     scenes: [
        {
         sceneId: 1,
-        characterPrompt: 'As you try to start, a couple of team members are having an animated side-conversation about a weekend football match. You need to get the meeting started.',
+        sceneDescription: 'As you try to start, a couple of team members are having an animated side-conversation about a weekend football match.',
+        characterPrompt: '...and what a goal it was!',
         options: [
           {
             id: 'A',
@@ -266,7 +276,8 @@ export const scenarios: Scenario[] = [
       },
       {
         sceneId: 2,
-        characterPrompt: 'Sofia, the marketing lead, passionately disagrees with a point in your plan, interrupting you to make her case. "I don\'t think this will work for our customers here," she says.',
+        sceneDescription: 'Sofia, the marketing lead, passionately disagrees with a point in your plan, interrupting you to make her case.',
+        characterPrompt: 'I don\'t think this will work for our customers here.',
         options: [
             {
                 id: 'A',

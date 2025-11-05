@@ -197,6 +197,24 @@
       "description": "An older, senior executive leading a team meeting.",
       "imageUrl": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80",
       "imageHint": "senior executive"
+    },
+    {
+      "id": "guide-japan-chopsticks",
+      "description": "A pair of chopsticks on a hashioki rest.",
+      "imageUrl": "https://images.unsplash.com/photo-1547288679-1f795904a43b?w=800&q=80",
+      "imageHint": "chopstick rest"
+    },
+    {
+      "id": "guide-japan-drinking",
+      "description": "A person pouring sake into a small cup.",
+      "imageUrl": "https://images.unsplash.com/photo-1553655030-9b3483b8b1a3?w=800&q=80",
+      "imageHint": "pouring sake"
+    },
+    {
+      "id": "guide-japan-shoes",
+      "description": "Shoes neatly placed in a genkan (entrance area).",
+      "imageUrl": "https://images.unsplash.com/photo-1598463133649-577884153097?w=800&q=80",
+      "imageHint": "shoes entrance"
     }
   ]
 }

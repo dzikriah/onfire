@@ -418,7 +418,7 @@ export const scenarios: Scenario[] = [
     title: 'Gift Giving with a Japanese Client',
     image: 'scenario-10',
     description: 'At the end of a successful series of meetings in Osaka, you want to present a gift to your main client, Mr. Yoshida, to show appreciation.',
-    culturalContext: 'In Japan, gift-giving is an important ritual. The presentation and thoughtfulness are more important than the cost. A gift should be presented with two hands and a slight bow, often at the end of a visit. It is also polite to downplay the gift\'s significance.',
+    culturalContext: 'In Japan, gift-giving is an important ritual. The presentation and thoughtfulness are more important than the cost. A gift should be presented with two hands and a slight bow, often at the end of a visit. It is polite to downplay the gift\'s significance.',
     character: {
         name: 'Mr. Yoshida',
         role: 'Client Executive',
@@ -486,6 +486,21 @@ export const countryGuides = {
         title: 'Consensus Building (Nemawashi)',
         image: 'guide-japan-nemawashi',
         description: '"Nemawashi" is the informal process of laying the groundwork and building consensus before a formal decision is made. Important decisions are rarely made in a meeting itself; the meeting is for the formal announcement. Discuss proposals one-on-one with key stakeholders beforehand to gain their support.',
+      },
+      {
+        title: 'Chopstick Etiquette (Ohashi)',
+        image: 'guide-japan-chopsticks',
+        description: 'There are many rules for using chopsticks. Never stick them upright in a bowl of rice, as this resembles a funeral rite. Do not pass food from your chopsticks to another person\'s chopsticks. Rest them on a chopstick rest (hashioki) when not in use.',
+      },
+      {
+        title: 'Drinking Etiquette (Nomikai)',
+        image: 'guide-japan-drinking',
+        description: 'At social gatherings, it is customary to pour drinks for others but not for yourself. Pay attention to your superiors\' glasses and refill them when they are getting empty. When someone pours for you, it is polite to hold your glass with both hands.',
+      },
+      {
+        title: 'Removing Shoes (Genkan)',
+        image: 'guide-japan-shoes',
+        description: 'It is customary to remove your shoes at the entrance (genkan) of a home, traditional restaurant, or temple. You will often be provided with slippers to wear inside. There may be separate slippers for use in the restroom.',
       }
     ],
   },

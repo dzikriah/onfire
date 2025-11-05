@@ -483,20 +483,24 @@ export const countryGuides = {
     image: 'guide-korea',
     etiquette: [
       {
-        title: 'Hierarchy',
-        description: 'Respect for age and seniority is paramount. Always greet the most senior person first. Use formal language and titles unless invited to be casual.',
+        title: 'Hierarchy and Respect for Elders (Jeong)',
+        description: 'Respect for age and seniority is paramount. This concept, tied to "jeong" (a deep, emotional connection), dictates social interactions. Always greet the most senior person first. Use formal language and titles (like -nim) unless specifically invited to be casual. This hierarchy extends to all aspects of business, including who speaks first in meetings.',
       },
       {
-        title: 'Business Cards',
-        description: 'Similar to Japan, exchange business cards with both hands. It is a sign of respect.',
+        title: 'Business Cards (Myeongham)',
+        description: 'Similar to Japan, the exchange of business cards (myeongham) is a formal ritual. Present and receive cards with both hands. Take a moment to read the card carefully, acknowledging their name and title, before placing it on the table. This shows respect for their position.',
       },
       {
         title: 'Drinking Culture (Hoesik)',
-        description: 'After-work dinners and drinks (hoesik) are important for team bonding. It is respectful to accept a drink when offered by a senior, and to pour drinks for others, especially elders.',
+        description: 'After-work dinners and drinks (hoesik) are crucial for team bonding and are often considered an extension of the workday. It is extremely important to accept a drink when offered by a senior. When drinking, turn your head to the side as a sign of respect. Never pour your own drink; always pour for others, starting with the most senior, and allow others to pour for you.',
       },
       {
-        title: '"Nunchi"',
-        description: 'Having good "nunchi" (눈치), or the subtle art of reading a room and understanding the mood and dynamics, is a critical social skill.',
+        title: 'Nunchi (눈치)',
+        description: 'Having good "nunchi," or the subtle art of "reading the air," is a critical social skill. It involves being aware of the mood and dynamics of a group, understanding unspoken cues, and anticipating others\' needs to maintain harmony. It\'s about emotional intelligence and situational awareness.',
+      },
+      {
+        title: 'Kibun (기분)',
+        description: 'This refers to one\'s mood or state of mind. Maintaining a positive "kibun" for everyone in a group is important. Avoid causing someone to "lose face" or feel embarrassed, as this will damage their kibun and negatively impact the relationship and group harmony.',
       }
     ],
   },
@@ -506,19 +510,23 @@ export const countryGuides = {
     etiquette: [
       {
         title: 'Guanxi (关系)',
-        description: 'Building a network of personal relationships is fundamental to doing business. Trust and rapport are often established through social activities before business is finalized.',
+        description: 'Building a network of personal relationships and mutual obligation is fundamental to doing business. Trust and rapport are often established through social activities like dinners and banquets before business is finalized. Guanxi is a long-term investment.',
       },
       {
-        title: 'Saving Face (面子)',
-        description: 'Causing someone to lose face, or public dignity, can be very damaging. Avoid public criticism or putting someone in an awkward position. Give compliments to give face.',
+        title: 'Saving Face (面子, Mianzi)',
+        description: 'Causing someone to lose face—their public dignity, reputation, and prestige—can be very damaging. Avoid public criticism, showing excessive emotion, or putting someone in an awkward position. Give compliments and show respect to give face. It is a social currency.',
       },
       {
         title: 'Banquets and Toasting',
-        description: 'Business banquets are common. The host typically makes the first toast. It is polite to toast others at the table. "Gān bēi!" (cheers) means you are expected to empty your glass.',
+        description: 'Business banquets are common and follow a specific protocol. The host gives the first toast. You should reciprocate by toasting your host later. When toasting someone of higher status, hold your glass lower than theirs. "Gān bēi!" (cheers) means you are expected to empty your glass.',
       },
       {
         title: 'Negotiation Style',
-        description: 'Negotiations can be long and detailed. Chinese negotiators are often skilled at using time and patience to their advantage. A signed contract is often seen as the beginning of a relationship, not the end of negotiation.',
+        description: 'Negotiations can be long, detailed, and non-linear. Chinese negotiators are often skilled at using time and patience to their advantage, and may revisit points already agreed upon. A signed contract is often seen as the beginning of a relationship that can be adapted, not the final word.',
+      },
+      {
+        title: 'Gift Giving',
+        description: 'Gifts are given to show respect and build guanxi. The gift should be of good quality, but not overly expensive to avoid any appearance of bribery. Refusing a gift several times before accepting is a common act of politeness. Gifts are generally not opened in front of the giver.',
       }
     ],
   },

@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { countryGuides } from "@/lib/data";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { PageHeader } from "@/components/page-header";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -10,9 +12,23 @@ export default function CountryGuidePage({ params }: { params: { country: string
   if (!guide) {
     notFound();
   }
+  
+  const image = PlaceHolderImages.find(img => img.id === guide.image);
 
   return (
     <div className="flex flex-1 flex-col">
+       {image && (
+        <div className="relative h-64 w-full">
+            <Image
+                src={image.imageUrl}
+                alt={guide.name}
+                fill
+                className="object-cover"
+                data-ai-hint={image.imageHint}
+            />
+             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        </div>
+      )}
       <PageHeader 
         title={`${guide.name} Culture Guide`}
         subtitle={`Key etiquette and communication styles for ${guide.name}.`}

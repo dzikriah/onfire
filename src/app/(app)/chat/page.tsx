@@ -10,7 +10,9 @@ import ChatInputBar from "@/components/ChatInputBar"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { submitPrompt, type ChatState } from './actions'
-import { useUser } from "@/firebase"
+import { useUser } from "@/firebase/auth/use-user"
+import type { Message as AIMessage } from '@/ai/schemas'
+
 
 export interface Message {
   id: string
@@ -52,12 +54,12 @@ export default function AIExpatChatPage() {
       timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
     }
 
-    const newMessages = [...messages, newMessage]
-    setMessages(newMessages)
+    const updatedMessages = [...messages, newMessage]
+    setMessages(updatedMessages)
     setIsTyping(true)
     setError(null);
 
-    const historyForAI = newMessages.slice(0, -1).map(msg => ({
+    const historyForAI: AIMessage[] = updatedMessages.slice(0, -1).map(msg => ({
         role: msg.role,
         content: msg.content
     }));
@@ -78,10 +80,10 @@ export default function AIExpatChatPage() {
             timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
         }
         setMessages((prev) => [...prev, errorMessage])
-    } else {
+    } else if (result.response) {
         const aiMessage: Message = {
             id: (Date.now() + 1).toString(),
-            content: result.response!,
+            content: result.response,
             role: "model",
             timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
         }

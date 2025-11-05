@@ -11,7 +11,7 @@ import {
 import {
   AnalyzeScenarioInputSchema,
   type AnalyzeScenarioInput,
-} from '@/ai/flows/ai-cultural-consultant-scenario-analysis';
+} from '@/ai/schemas';
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import {

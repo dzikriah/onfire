@@ -2,10 +2,10 @@
 
 import {
   analyzeCreatedScenario,
-  AnalyzeScenarioInputSchema,
-  AnalyzeScenarioInput,
-  AnalyzeScenarioOutput,
 } from '@/ai/flows/ai-cultural-consultant-scenario-analysis';
+import type { AnalyzeScenarioInput, AnalyzeScenarioOutput } from '@/ai/schemas';
+import { AnalyzeScenarioInputSchema } from '@/ai/schemas';
+
 
 export type AIResponseState = {
   isError: boolean;

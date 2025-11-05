@@ -1,7 +1,10 @@
-"use server";
+'use server';
 
-import { aiCulturalConsultantPersonalizedRecommendations, PersonalizedRecommendationsInput } from "@/ai/flows/ai-cultural-consultant-personalized-recommendations";
-import { progressData } from "@/lib/data";
+import {
+  aiCulturalConsultantPersonalizedRecommendations,
+} from '@/ai/flows/ai-cultural-consultant-personalized-recommendations';
+import type { PersonalizedRecommendationsInput } from '@/ai/schemas';
+import { progressData } from '@/lib/data';
 
 export type RecommendationState = {
   message: string;

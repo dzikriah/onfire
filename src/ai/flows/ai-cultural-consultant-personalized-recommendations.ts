@@ -9,25 +9,12 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const PersonalizedRecommendationsInputSchema = z.object({
-  userHistory: z
-    .array(z.object({
-      scenarioId: z.string(),
-      score: z.number().min(0).max(100).describe('The user\'s score in the scenario (0-100).'),
-      responses: z.record(z.string(), z.string()).describe('The user\'s responses in the scenario.'),
-    }))
-    .describe('The user\'s history of interactions with different scenarios.'),
-  desiredCulturalContext: z.string().optional().describe('The cultural context the user wants to improve in.'),
-});
-export type PersonalizedRecommendationsInput = z.infer<typeof PersonalizedRecommendationsInputSchema>;
-
-const PersonalizedRecommendationsOutputSchema = z.object({
-  recommendations: z.array(z.string()).describe('Personalized recommendations for improving cultural intelligence.'),
-  summary: z.string().describe('A summary of the user\'s strengths and weaknesses.'),
-});
-export type PersonalizedRecommendationsOutput = z.infer<typeof PersonalizedRecommendationsOutputSchema>;
+import {
+  PersonalizedRecommendationsInputSchema,
+  PersonalizedRecommendationsOutputSchema,
+  type PersonalizedRecommendationsInput,
+  type PersonalizedRecommendationsOutput,
+} from '@/ai/schemas';
 
 export async function aiCulturalConsultantPersonalizedRecommendations(
   input: PersonalizedRecommendationsInput

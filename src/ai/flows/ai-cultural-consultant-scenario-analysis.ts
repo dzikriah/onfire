@@ -8,25 +8,12 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-export const AnalyzeScenarioInputSchema = z.object({
-  title: z.string().describe('The title of the scenario.'),
-  description: z.string().describe('The description of the scenario.'),
-  question: z.string().describe('The core question or decision the user must make.'),
-  culturalContext: z.string().describe('The cultural context of the scenario.'),
-});
-export type AnalyzeScenarioInput = z.infer<typeof AnalyzeScenarioInputSchema>;
-
-export const AnalyzeScenarioOutputSchema = z.object({
-  feedback: z.string().describe('Constructive feedback on the scenario design.'),
-  suggestions: z
-    .array(z.string())
-    .describe('Specific suggestions for improving the scenario.'),
-});
-export type AnalyzeScenarioOutput = z.infer<
-  typeof AnalyzeScenarioOutputSchema
->;
+import {
+  AnalyzeScenarioInputSchema,
+  AnalyzeScenarioOutputSchema,
+  type AnalyzeScenarioInput,
+  type AnalyzeScenarioOutput,
+} from '@/ai/schemas';
 
 export async function analyzeCreatedScenario(
   input: AnalyzeScenarioInput

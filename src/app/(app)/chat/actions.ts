@@ -1,24 +1,10 @@
 'use server';
 
-import { z } from 'zod';
 import { continueConversation } from '@/ai/flows/ai-cultural-consultant-chat';
 import { logActivity } from '@/lib/activity';
 import { initializeApp, getApps } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
-
-const MessageSchema = z.object({
-  role: z.enum(['user', 'model']),
-  content: z.string(),
-});
-
-const ConversationInputSchema = z.object({
-  history: z.array(MessageSchema).describe('The conversation history.'),
-  prompt: z.string().describe('The latest user prompt.'),
-  userId: z.string(),
-});
-
-export type ConversationInput = z.infer<typeof ConversationInputSchema>;
-
+import { ConversationInputSchema, type ConversationInput } from '@/ai/schemas';
 
 export type ChatState = {
   isError: boolean;

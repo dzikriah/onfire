@@ -2,9 +2,9 @@
 
 import {
   analyzeResponse,
-  AnalyzeResponseInput,
 } from '@/ai/flows/ai-cultural-consultant-feedback';
 import { z } from 'zod';
+import type { AnalyzeResponseInput } from '@/ai/schemas';
 
 const FormSchema = z.object({
   scenario: z.string(),
@@ -56,5 +56,3 @@ export async function getFeedback(data: unknown): Promise<FormState> {
     };
   }
 }
-
-    

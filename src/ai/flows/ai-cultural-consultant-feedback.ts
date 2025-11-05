@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview Provides feedback on user responses in cultural role-play simulations.
@@ -9,20 +8,12 @@
  */
 
 import {ai} from '@/ai/genkit';
-import {z} from 'genkit';
-
-const AnalyzeResponseInputSchema = z.object({
-  scenario: z.string().describe('The description of the cultural role-play scenario.'),
-  response: z.string().describe('The user response to be analyzed.'),
-  culturalContext: z.string().describe('The relevant cultural context for the scenario.'),
-});
-export type AnalyzeResponseInput = z.infer<typeof AnalyzeResponseInputSchema>;
-
-const AnalyzeResponseOutputSchema = z.object({
-  feedback: z.string().describe('A concise, to-the-point analysis of why the chosen response is or isn\'t effective in the given cultural context. Explain the cultural reasoning directly.'),
-  suggestions: z.array(z.string()).describe('A list of specific, actionable suggestions for improving communication in similar scenarios. Each suggestion should be a clear, practical tip.'),
-});
-export type AnalyzeResponseOutput = z.infer<typeof AnalyzeResponseOutputSchema>;
+import {
+  AnalyzeResponseInputSchema,
+  AnalyzeResponseOutputSchema,
+  type AnalyzeResponseInput,
+  type AnalyzeResponseOutput,
+} from '@/ai/schemas';
 
 export async function analyzeResponse(input: AnalyzeResponseInput): Promise<AnalyzeResponseOutput> {
   return analyzeResponseFlow(input);

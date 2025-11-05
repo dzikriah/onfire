@@ -8,24 +8,12 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-
-const MessageSchema = z.object({
-  role: z.enum(['user', 'model']),
-  content: z.string(),
-});
-
-export type ConversationInput = z.infer<typeof ConversationInputSchema>;
-const ConversationInputSchema = z.object({
-  history: z.array(MessageSchema).describe('The conversation history.'),
-  prompt: z.string().describe('The latest user prompt.'),
-});
-
-export type ConversationOutput = z.infer<typeof ConversationOutputSchema>;
-const ConversationOutputSchema = z.object({
-  response: z.string().describe("The AI's response."),
-});
-
+import {
+  ConversationInputSchema,
+  ConversationOutputSchema,
+  type ConversationInput,
+  type ConversationOutput,
+} from '@/ai/schemas';
 
 export async function continueConversation(
   input: ConversationInput,

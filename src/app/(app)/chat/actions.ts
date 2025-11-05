@@ -2,8 +2,7 @@
 
 import { continueConversation } from '@/ai/flows/ai-cultural-consultant-chat';
 import { logActivity } from '@/lib/activity';
-import { initializeApp, getApps } from 'firebase-admin/app';
-import { getFirestore } from 'firebase-admin/firestore';
+import { initializeFirebase } from '@/firebase';
 import { ConversationInputSchema, type ConversationInput } from '@/ai/schemas';
 
 export type ChatState = {
@@ -12,11 +11,7 @@ export type ChatState = {
   response?: string;
 };
 
-if (getApps().length === 0) {
-  initializeApp();
-}
-const db = getFirestore();
-
+const { firestore: db } = initializeFirebase();
 
 export async function submitPrompt(
   data: unknown,
@@ -30,11 +25,12 @@ export async function submitPrompt(
     };
   }
   try {
-    const { prompt, userId, history } = validatedFields.data;
+    // The schema now expects `userId`, which we'll pull from the validated data.
+    const { prompt, history, userId } = validatedFields.data;
 
     // Log the activity
     logActivity(db, {
-      userId: userId,
+      userId: userId, // Pass the userId from the validated data
       type: 'chat',
       title: 'Started a new Expat AI Chat',
       description: `User prompt: "${prompt.substring(0, 50)}..."`,

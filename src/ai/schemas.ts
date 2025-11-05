@@ -26,6 +26,7 @@ const MessageSchema = z.object({
 export const ConversationInputSchema = z.object({
   history: z.array(MessageSchema).describe('The conversation history.'),
   prompt: z.string().describe('The latest user prompt.'),
+  userId: z.string().describe("The user's unique ID."),
 });
 export type ConversationInput = z.infer<typeof ConversationInputSchema>;
 

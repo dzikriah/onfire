@@ -55,7 +55,7 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneId: 1,
-        characterPrompt: 'After weeks of preparation, you have just presented your final offer for a multi-million dollar partnership. The success of your company\'s expansion hinges on this deal. The room is quiet. Mr. Tanaka looks at your proposal, then glances at his team members who offer subtle, unreadable nods. He then turns back to you and says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, his expression calm and unreadable.',
+        characterPrompt: 'After you present your final offer, Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
         options: [
           {
             id: 'A',
@@ -64,14 +64,14 @@ export const scenarios: Scenario[] = [
           },
           {
             id: 'B',
-            text: 'Thank you for your time. Please take the time you need to discuss this with your team. We are available for any clarifications.',
+            text: 'Thank you. Please take the time you need to discuss this with your team. We are available for any clarifications.',
             culturalNote: 'This response is patient and respects the Japanese group decision-making process (nemawashi).'
           }
         ]
       },
       {
         sceneId: 2,
-        characterPrompt: 'Mr. Tanaka nods slightly in response to your patience. He then says, "There is one small point of concern regarding the implementation timeline. It seems very ambitious."',
+        characterPrompt: 'Mr. Tanaka nods slightly. He then says, "There is one small point of concern regarding the implementation timeline. It seems very ambitious."',
         options: [
             {
                 id: 'A',
@@ -80,7 +80,7 @@ export const scenarios: Scenario[] = [
             },
             {
                 id: 'B',
-                text: 'I understand your concern. Could you elaborate on which parts of the timeline you see as the biggest challenge? We are open to discussing adjustments to ensure a smooth start.',
+                text: 'I understand your concern. Could you elaborate on which parts of the timeline you see as the biggest challenge? We are open to discussing adjustments.',
                 culturalNote: 'This shows respect for his opinion and opens a collaborative dialogue, reinforcing the partnership spirit.'
             }
         ]
@@ -116,7 +116,7 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneId: 1,
-        characterPrompt: 'You are about to start your presentation. The room is silent, and all eyes are on you. Mr. Sato is sitting directly in front of you, with a neutral expression. How do you begin?',
+        characterPrompt: 'You are about to start your presentation. Mr. Sato is sitting directly in front of you with a neutral expression. How do you begin?',
         options: [
             {
                 id: 'A',
@@ -125,23 +125,23 @@ export const scenarios: Scenario[] = [
             },
             {
                 id: 'B',
-                text: 'Good morning, Sato-sama, and esteemed colleagues. Thank you for your valuable time. I will now begin my report on the quarterly project status.',
+                text: 'Good morning, Sato-sama, and colleagues. Thank you for your valuable time. I will now begin my report.',
                 culturalNote: 'This opening is formal, respectful, and uses appropriate honorifics, setting a proper tone for the meeting.'
             }
         ]
       },
       {
         sceneId: 2,
-        characterPrompt: 'You are halfway through your presentation. You have just finished explaining a recent challenge where your team faced a minor production delay but managed to get back on schedule. Mr. Sato listens intently, without expression, and then asks: "Thank you for the detailed explanation. What measures are you taking to prevent such a delay from happening again in the future?"',
+        characterPrompt: 'You have just explained a minor production delay that is now resolved. Mr. Sato asks: "What measures are you taking to prevent such a delay from happening again?"',
         options: [
           {
             id: 'A',
-            text: 'It was a minor issue and it’s already resolved. We are very confident in our process and don’t expect it to happen again.',
+            text: 'It was a minor issue and it’s already resolved. We don’t expect it to happen again.',
             culturalNote: 'This response can be seen as dismissive and overconfident, lacking a concrete countermeasure (kaizen).'
           },
           {
             id: 'B',
-            text: 'I sincerely apologize for the inconvenience caused by the delay. We have identified the root cause and implemented a new checklist for our pre-production process. We project this will prevent similar issues.',
+            text: 'I apologize for the inconvenience. We have identified the root cause and implemented a new checklist for our pre-production process to prevent similar issues.',
             culturalNote: 'This response shows accountability, apologizes for the trouble (a sign of respect), and provides a concrete solution.'
           }
         ],
@@ -157,14 +157,14 @@ export const scenarios: Scenario[] = [
           },
           {
             id: 'B',
-            text: 'The forecast is based on a new marketing campaign launching next month and recent competitor analysis. Here is the supporting data for that projection.',
+            text: 'The forecast is based on a new marketing campaign and competitor analysis. Here is the supporting data.',
             culturalNote: 'This provides a logical, data-backed rationale for the forecast, which is highly valued in Japanese business culture.'
           }
         ]
       },
       {
           sceneId: 4,
-          characterPrompt: 'You have reached the end of your presentation. Mr. Sato gives a slight nod. "Thank you for your report," he says. The room is quiet. What is your closing statement?',
+          characterPrompt: 'You have reached the end of your presentation. Mr. Sato gives a slight nod and says, "Thank you for your report." The room is quiet. What is your closing statement?',
           options: [
               {
                   id: 'A',
@@ -173,7 +173,7 @@ export const scenarios: Scenario[] = [
               },
               {
                   id: 'B',
-                  text: 'Thank you for your attention. I am happy to answer any questions you may have now or at a later time. We appreciate your guidance.',
+                  text: 'Thank you for your attention. I am happy to answer any questions you may have. We appreciate your guidance.',
                   culturalNote: 'This closing is respectful, shows openness to questions, and reinforces deference to the leadership.'
               }
           ]
@@ -199,23 +199,23 @@ export const scenarios: Scenario[] = [
     scenes: [
        {
         sceneId: 1,
-        characterPrompt: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine and ask to speak with him privately. He responds, "Guten Tag! Yes, what is it?"',
+        characterPrompt: 'You need to talk to Klaus about the missed deadline. You see him by the coffee machine and ask to speak with him. He responds, "Guten Tag! Yes, what is it?"',
         options: [
           {
             id: 'A',
-            text: 'Hi Klaus, how was your weekend? Look, about the project... everything is great, but maybe we can try to be a bit faster next time?',
+            text: 'Hi Klaus. About the project... everything is great, but maybe we can try to be a bit faster next time?',
             culturalNote: 'This response is indirect and uses "sugar-coating", which might be perceived as unclear or insincere.'
           },
           {
             id: 'B',
-            text: 'Klaus, I need to talk about the deadline. Your part was delivered a day late, which impacts the project timeline. Can you explain what happened and how we can ensure the next deadline is met?',
-            culturalNote: 'This response is direct, fact-based, and focuses on the problem and solution, which is typically appreciated.'
+            text: 'Klaus, I need to talk about the deadline. Your part was a day late, which impacts the timeline. Can you explain what happened?',
+            culturalNote: 'This response is direct, fact-based, and focuses on the problem, which is typically appreciated.'
           }
         ]
       },
       {
         sceneId: 2,
-        characterPrompt: 'Klaus considers your direct feedback. He explains a technical issue that caused the delay. He then says, "I have fixed the issue, but I believe the initial time estimate for that task was not realistic."',
+        characterPrompt: 'Klaus explains a technical issue caused the delay. He then says, "I have fixed the issue, but I believe the initial time estimate for that task was not realistic."',
         options: [
             {
                 id: 'A',
@@ -224,7 +224,7 @@ export const scenarios: Scenario[] = [
             },
             {
                 id: 'B',
-                text: 'Thank you for the explanation. Let\'s review the time estimates for future tasks together to ensure they are accurate. Your expertise is valuable here.',
+                text: 'Thank you. Let\'s review the time estimates for future tasks together to ensure they are accurate. Your expertise is valuable.',
                 culturalNote: 'This is collaborative and shows you value his professional opinion, turning a problem into a process improvement.'
             }
         ]
@@ -250,7 +250,7 @@ export const scenarios: Scenario[] = [
     scenes: [
        {
         sceneId: 1,
-        characterPrompt: 'As you try to start, you notice a couple of team members are having a quiet but animated side-conversation about a weekend football match. The agenda is full, and you need to get started. One of them says, "...and then he scored in the last minute! Unbelievable!"',
+        characterPrompt: 'As you try to start, a couple of team members are having an animated side-conversation about a weekend football match. You need to get the meeting started.',
         options: [
           {
             id: 'A',
@@ -259,23 +259,23 @@ export const scenarios: Scenario[] = [
           },
           {
             id: 'B',
-            text: 'Sounds like an exciting match! Who scored? ... Alright everyone, glad to see the energy today! Let\'s channel that into our first agenda item.',
-            culturalNote: 'This response acknowledges the personal conversation, builds rapport, and then gently transitions back to the business agenda.'
+            text: 'Sounds like an exciting match! ... Alright everyone, glad to see the energy today! Let\'s channel that into our first agenda item.',
+            culturalNote: 'This response acknowledges the personal conversation, builds rapport, and then gently transitions back to business.'
           }
         ]
       },
       {
         sceneId: 2,
-        characterPrompt: 'The team settles down, and you begin the first agenda item. Sofia, the marketing lead, passionately disagrees with a point in your plan, interrupting you to make her case. "I don\'t think this will work for our customers here," she says emphatically.',
+        characterPrompt: 'Sofia, the marketing lead, passionately disagrees with a point in your plan, interrupting you to make her case. "I don\'t think this will work for our customers here," she says.',
         options: [
             {
                 id: 'A',
-                text: 'Sofia, please wait until I have finished speaking. We will have a Q&A at the end.',
+                text: 'Sofia, please wait until I have finished. We will have a Q&A at the end.',
                 culturalNote: 'This enforces rigid turn-taking, which can be seen as stifling in a culture where interruptions signify engagement.'
             },
             {
                 id: 'B',
-                text: 'That\'s an interesting perspective, Sofia. Thank you for sharing. Tell me more about why you think that is.',
+                text: 'That\'s an interesting perspective, Sofia. Tell me more about why you think that is.',
                 culturalNote: 'This embraces the interruption as a sign of engagement and encourages open discussion, showing you value her input.'
             }
         ]

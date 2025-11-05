@@ -24,6 +24,7 @@ export const UserContext = createContext<UserState>({
 
 export const useUser = () => {
   const auth = useAuth();
+  // firestore is no longer part of the context, but can be retrieved from useFirestore
   const firestore = useFirestore();
   const context = useContext(UserContext);
 
@@ -31,6 +32,7 @@ export const useUser = () => {
     throw new Error('useUser must be used within a UserProvider.');
   }
 
+  // The hook now returns the user state, plus the auth and firestore instances
   return { ...context, auth, firestore };
 };
 
@@ -44,9 +46,22 @@ export function UserProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
+
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        setUser(user);
+        setLoading(false);
+      } else {
+        // If no user is logged in, sign them in anonymously.
+        try {
+          const userCredential = await signInAnonymously(auth);
+          setUser(userCredential.user);
+        } catch (error) {
+          console.error("Anonymous sign-in failed:", error);
+        } finally {
+          setLoading(false);
+        }
+      }
     });
 
     return () => unsubscribe();

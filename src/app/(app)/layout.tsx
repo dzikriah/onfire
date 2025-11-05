@@ -1,4 +1,13 @@
+
 import { Nav } from "@/components/nav";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   SidebarProvider,
@@ -31,23 +40,50 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Nav />
         </SidebarContent>
         <SidebarFooter className="p-2 space-y-2">
-           <Card className="bg-background/10 border-border/20 text-sidebar-foreground">
-                <CardContent className="p-4 space-y-2">
-                    <div className="text-center font-semibold">Professional</div>
-                    <div className="flex justify-between text-sm">
-                        <span>Credits Used:</span>
-                        <span>110</span>
+           <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="w-full justify-start gap-2 px-2 h-11">
+                     <Avatar className="h-8 w-8">
+                        <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User" />
+                        <AvatarFallback>SJ</AvatarFallback>
+                    </Avatar>
+                    <div className="text-left">
+                        <p className="text-sm font-medium leading-none">Sarah Johnson</p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                            Professional
+                        </p>
                     </div>
-                     <div className="flex justify-between text-sm">
-                        <span>Remaining Credits:</span>
-                        <span>290</span>
-                    </div>
-                    <Button variant="outline" className="w-full h-8 mt-2 bg-transparent text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground border-border/50">Manage Plan</Button>
-                </CardContent>
-            </Card>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56 mb-2" align="start" forceMount>
+            <DropdownMenuLabel className="font-normal">
+                <div className="flex flex-col space-y-1">
+                <p className="text-sm font-medium leading-none">Sarah Johnson</p>
+                <p className="text-xs leading-none text-muted-foreground">
+                    s.johnson@example.com
+                </p>
+                </div>
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <Link href="/profile">
+                <DropdownMenuItem>Profile</DropdownMenuItem>
+            </Link>
+            <Link href="/profile?tab=billing">
+                <DropdownMenuItem>Billing</DropdownMenuItem>
+            </Link>
+            <Link href="/profile?tab=account">
+                 <DropdownMenuItem>Settings</DropdownMenuItem>
+            </Link>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Log out</DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>
   );
 }
+
+
+    

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -6,7 +7,6 @@ import {
   BookUser,
   Home,
   MessageSquare,
-  User,
 } from "lucide-react";
 import {
   SidebarMenu,
@@ -31,11 +31,6 @@ const links = [
     label: "Expat AI Chat",
     icon: <MessageSquare />,
   },
-  {
-    href: "/profile",
-    label: "Profile",
-    icon: <User />,
-  },
 ];
 
 export function Nav() {
@@ -47,11 +42,11 @@ export function Nav() {
         <SidebarMenuItem key={link.href}>
           <Link href={link.href} className="w-full">
             <SidebarMenuButton
-              isActive={pathname.startsWith(link.href)}
+              isActive={pathname.startsWith(link.href) && (link.href !== '/dashboard' || pathname === '/dashboard')}
               tooltip={link.label}
               className={cn(
                 "w-full justify-start",
-                pathname.startsWith(link.href) && "bg-sidebar-accent text-sidebar-accent-foreground"
+                pathname.startsWith(link.href) && (link.href !== '/dashboard' || pathname === '/dashboard') && "bg-sidebar-accent text-sidebar-accent-foreground"
               )}
             >
               {link.icon}
@@ -63,3 +58,6 @@ export function Nav() {
     </SidebarMenu>
   );
 }
+
+
+    

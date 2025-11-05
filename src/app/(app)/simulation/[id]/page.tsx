@@ -1,8 +1,8 @@
-
 'use client';
 
 import { useState, useEffect, useTransition } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import {
   Clock,
   X,
@@ -28,7 +28,6 @@ import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 
 export default function SimulationPage() {
-  const router = useRouter();
   const params = useParams();
   
   // Component State
@@ -46,10 +45,8 @@ export default function SimulationPage() {
     const currentScenario = scenarios.find(s => s.id === scenarioId);
     if (currentScenario) {
       setScenario(currentScenario);
-    } else {
-      router.push('/simulation');
     }
-  }, [params.id, router]);
+  }, [params.id]);
 
   // Timer for the simulation duration
   useEffect(() => {
@@ -72,9 +69,6 @@ export default function SimulationPage() {
       setCurrentSceneIndex(prevIndex => prevIndex + 1);
       setAiFeedback(null);
       setSelectedOption(null);
-    } else {
-      // End of scenario, navigate to a results page or back to the list
-      router.push('/simulation');
     }
   };
 
@@ -83,27 +77,20 @@ export default function SimulationPage() {
 
     const currentScene = scenario.scenes[currentSceneIndex];
 
-    const formData = new FormData();
-    // Pass the scene description and character prompt together as the scenario context
-    formData.append('scenario', `${currentScene.sceneDescription} Your counterpart says: "${currentScene.characterPrompt}"`);
-
-    // Add the cultural note to the response to give the AI more context
-    const responseWithContext = `${selectedOption.text} (Cultural Note: This response is ${selectedOption.culturalNote})`;
-    formData.append('response', responseWithContext);
-    formData.append('culturalContext', scenario.culturalContext);
+    const data = {
+      scenario: `${currentScene.sceneDescription} Your counterpart says: "${currentScene.characterPrompt}"`,
+      response: `${selectedOption.text} (Cultural Note: This response is ${selectedOption.culturalNote})`,
+      culturalContext: scenario.culturalContext
+    };
 
     startTransition(async () => {
-      const result = await getFeedback(formData);
+      const result = await getFeedback(data);
       setAiFeedback(result);
     });
   };
 
   const handleExitClick = () => {
     setShowExitConfirm(true);
-  };
-
-  const handleConfirmExit = () => {
-    router.push('/simulation');
   };
 
   if (!scenario) {
@@ -224,9 +211,9 @@ export default function SimulationPage() {
                         )}
                     </div>
                      <Button onClick={handleNextScene}>
-                        {isLastScene ? 'Finish Simulation' : 'Continue to Next Scene'}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
+                       {isLastScene ? <Link href="/simulation">Finish Simulation</Link> : 'Continue to Next Scene'}
+                       <ArrowRight className="ml-2 h-4 w-4" />
+                     </Button>
                   </div>
                 ) : (
                   // Response Selection View
@@ -315,7 +302,7 @@ export default function SimulationPage() {
                 <CardContent>
                    <p className="text-sm text-muted-foreground">Scene {currentSceneIndex + 1} of {scenario.scenes.length}</p>
                     <div className="w-full bg-gray-200 rounded-full h-2.5 mt-2">
-                        <div className="bg-primary h-2.5 rounded-full" style={{ width: `${((currentSceneIndex + 1) / scenario.scenes.length) * 100}%` }}></div>
+                        <div className="bg-primary h-2.5 rounded-full" style={{ width: `${((currentSceneIndex + (aiFeedback ? 1: 0)) / scenario.scenes.length) * 100}%` }}></div>
                     </div>
                 </CardContent>
             </Card>
@@ -341,12 +328,13 @@ export default function SimulationPage() {
               >
                 Continue Practice
               </button>
-              <button
-                onClick={handleConfirmExit}
-                className="flex-1 rounded-full bg-black text-white px-6 py-3 hover:bg-gray-800 transition-colors font-medium"
-              >
-                Exit
-              </button>
+              <Link href="/simulation" className="flex-1">
+                <button
+                  className="w-full rounded-full bg-black text-white px-6 py-3 hover:bg-gray-800 transition-colors font-medium"
+                >
+                  Exit
+                </button>
+              </Link>
             </div>
           </div>
         </div>

@@ -1,4 +1,3 @@
-
 'use server';
 
 import {
@@ -22,15 +21,10 @@ export type FormState = {
   isError: boolean;
 };
 
-export async function getFeedback(formData: FormData): Promise<FormState> {
-  const validatedFields = FormSchema.safeParse({
-    scenario: formData.get('scenario'),
-    response: formData.get('response'),
-    culturalContext: formData.get('culturalContext'),
-  });
+export async function getFeedback(data: unknown): Promise<FormState> {
+  const validatedFields = FormSchema.safeParse(data);
 
   if (!validatedFields.success) {
-    // Joining all issues to provide more comprehensive error feedback
     const errorMessage = validatedFields.error.issues
       .map(issue => issue.message)
       .join(', ');
@@ -62,3 +56,5 @@ export async function getFeedback(formData: FormData): Promise<FormState> {
     };
   }
 }
+
+    

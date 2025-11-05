@@ -9,20 +9,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {logActivity} from '@/lib/activity';
-import {getFirestore} from 'firebase-admin/firestore';
-import {initializeApp, getApps, cert} from 'firebase-admin/app';
-
-const serviceAccount = process.env.FIREBASE_SERVICE_ACCOUNT
-  ? JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)
-  : undefined;
-
-if (getApps().length === 0) {
-  initializeApp({
-    credential: serviceAccount ? cert(serviceAccount) : undefined,
-  });
-}
-const db = getFirestore();
 
 export const MessageSchema = z.object({
   role: z.enum(['user', 'model']),
@@ -75,13 +61,13 @@ const culturalConsultantChatFlow = ai.defineFlow(
 
     const responseText = llmResponse.text;
 
-    // Log the interaction as a user activity
-    await logActivity(db, {
-      userId: userId,
-      type: 'chat',
-      title: 'Chat with Expat AI',
-      description: `User asked: "${prompt.substring(0, 50)}..."`,
-    });
+    // TODO: Re-enable activity logging with a valid server-side Firestore instance
+    // await logActivity(db, {
+    //   userId: userId,
+    //   type: 'chat',
+    //   title: 'Chat with Expat AI',
+    //   description: `User asked: "${prompt.substring(0, 50)}..."`,
+    // });
 
     return responseText;
   }

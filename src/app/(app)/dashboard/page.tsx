@@ -5,11 +5,10 @@ import Image from 'next/image';
 import {
   MessageSquare,
   BookUser,
-  Clock,
-  User,
+  PlusCircle,
+  Globe,
   MessageCircle,
 } from 'lucide-react';
-import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -40,6 +39,26 @@ const assistants = [
     image:
       'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&q=80',
   },
+   {
+    title: 'Create a Custom Scenario',
+    description:
+      'Design your own cultural challenges to practice or share with your team.',
+    icon: <PlusCircle className="size-6 text-primary" />,
+    buttonText: 'Create Scenario',
+    href: '/create',
+    image:
+      'https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80',
+  },
+  {
+    title: 'Explore Culture Guides',
+    description:
+      'Browse our database of cultural tips and etiquette for various countries.',
+    icon: <Globe className="size-6 text-primary" />,
+    buttonText: 'View Guides',
+    href: '/guides',
+    image:
+      'https://images.unsplash.com/photo-1528642474498-1af0c17fd8c3?w=800&q=80',
+  },
 ];
 
 const recentActivity = [
@@ -59,13 +78,12 @@ const recentActivity = [
 
 export default function DashboardPage() {
   return (
-    <div className="flex flex-1 flex-col">
-      <PageHeader title="Home" />
-      <div className="flex-1 overflow-auto p-4 md:p-6">
-        <div className="mx-auto max-w-6xl space-y-8">
+     <div className="flex flex-1 flex-col p-4 md:p-6">
+        <div className="mx-auto max-w-6xl w-full space-y-8">
           <div>
-            <p className="mb-4 text-lg text-muted-foreground">
-              Welcome back! Choose your AI assistant
+             <h1 className="text-3xl font-bold mb-2">Welcome back!</h1>
+            <p className="mb-6 text-lg text-muted-foreground">
+              What would you like to do today?
             </p>
             <div className="grid gap-6 md:grid-cols-2">
               {assistants.map(assistant => (
@@ -83,9 +101,9 @@ export default function DashboardPage() {
                       />
                     </div>
                     <div className="p-6">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                         {assistant.icon}
                         <h3 className="text-xl font-bold">{assistant.title}</h3>
-                        {assistant.icon}
                       </div>
                       <p className="mt-2 text-muted-foreground">
                         {assistant.description}
@@ -127,6 +145,5 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
-    </div>
   );
 }

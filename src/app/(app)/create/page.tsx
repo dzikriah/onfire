@@ -75,7 +75,10 @@ export default function CreateScenarioPage() {
   return (
     <>
       <div className="flex flex-1 flex-col">
-        <PageHeader title="Create a Custom Scenario" />
+        <PageHeader 
+          title="Create a Custom Scenario"
+          subtitle="Design your own cultural challenges to practice or share with your team."
+        />
         <div className="flex-1 overflow-auto p-4 md:p-6">
           <div className="mx-auto max-w-4xl">
             <Card>

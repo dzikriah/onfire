@@ -15,7 +15,10 @@ export default function SimulationPage() {
   
   return (
     <div className="flex flex-1 flex-col">
-      <PageHeader title="Cultural Simulations" />
+      <PageHeader 
+        title="Cultural Simulations"
+        subtitle="Select a scenario to begin your cultural intelligence training."
+      />
       <div className="flex-1 overflow-auto p-4 md:p-6">
         <div className="mx-auto max-w-4xl space-y-6">
             <Card>

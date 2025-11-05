@@ -7,7 +7,10 @@ import { ArrowRight } from "lucide-react";
 export default function GuidesPage() {
   return (
     <div className="flex flex-1 flex-col">
-      <PageHeader title="Culture Guides" />
+      <PageHeader 
+        title="Culture Guides"
+        subtitle="Explore our database of cultural information and etiquette guidelines."
+      />
       <div className="flex-1 overflow-auto p-4 md:p-6">
         <div className="mx-auto max-w-6xl">
             <p className="mb-6 text-lg text-muted-foreground">

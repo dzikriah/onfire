@@ -1,50 +1,66 @@
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+"use client";
 
-type PageHeaderProps = {
+import Link from "next/link";
+import { Menu, User } from "lucide-react";
+
+interface PageHeaderProps {
   title: string;
-};
+  subtitle?: string;
+  breadcrumb?: string;
+  showProfile?: boolean;
+  sidebarOpen?: boolean;
+  onMenuClick?: () => void;
+}
 
-export function PageHeader({ title }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  subtitle,
+  breadcrumb,
+  showProfile = false,
+  sidebarOpen,
+  onMenuClick,
+}: PageHeaderProps) {
   return (
-    <div className="flex items-center gap-4 p-4 pb-0 md:p-6 md:pb-0">
-      <SidebarTrigger className="md:hidden" />
-      <h1 className="flex-1 text-2xl font-bold tracking-tight">{title}</h1>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-            <Avatar className="h-9 w-9">
-              <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="@shadcn" />
-              <AvatarFallback>SJ</AvatarFallback>
-            </Avatar>
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-56" align="end" forceMount>
-          <DropdownMenuLabel className="font-normal">
-            <div className="flex flex-col space-y-1">
-              <p className="text-sm font-medium leading-none">Sarah Johnson</p>
-              <p className="text-xs leading-none text-muted-foreground">
-                Professional Member
-              </p>
+    <div className="border-b bg-card p-4 md:p-6">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          {onMenuClick && !sidebarOpen && (
+            <button
+              onClick={onMenuClick}
+              className="hidden md:flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-secondary"
+              aria-label="Open sidebar"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          )}
+          <div>
+            {breadcrumb && (
+              <div className="mb-2 text-xs text-muted-foreground">
+                {breadcrumb}
+              </div>
+            )}
+            <h1 className="text-2xl font-bold">{title}</h1>
+            {subtitle && (
+              <p className="text-muted-foreground">{subtitle}</p>
+            )}
+          </div>
+        </div>
+        {showProfile && (
+          <Link href="/profile">
+            <div className="flex cursor-pointer items-center gap-3 transition-opacity hover:opacity-80">
+              <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-secondary">
+                <User className="h-6 w-6 text-foreground" />
+              </div>
+              <div className="text-foreground">
+                <div className="font-semibold">Sarah Johnson</div>
+                <div className="text-xs text-muted-foreground">
+                  Professional Member
+                </div>
+              </div>
             </div>
-          </DropdownMenuLabel>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>Profile</DropdownMenuItem>
-          <DropdownMenuItem>Billing</DropdownMenuItem>
-          <DropdownMenuItem>Settings</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem>Log out</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

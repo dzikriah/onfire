@@ -13,7 +13,10 @@ export default function CountryGuidePage({ params }: { params: { country: string
 
   return (
     <div className="flex flex-1 flex-col">
-      <PageHeader title={`${guide.name} Culture Guide`} />
+      <PageHeader 
+        title={`${guide.name} Culture Guide`}
+        subtitle={`Key etiquette and communication styles for ${guide.name}.`}
+      />
       <div className="flex-1 overflow-auto p-4 md:p-6">
         <div className="mx-auto max-w-4xl space-y-6">
             <Card>

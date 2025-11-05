@@ -37,6 +37,18 @@
       "imageHint": "feedback meeting"
     },
     {
+      "id": "scenario-7",
+      "description": "A group of colleagues at a Japanese drinking party (nomikai).",
+      "imageUrl": "https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=800&q=80",
+      "imageHint": "drinking party"
+    },
+    {
+      "id": "scenario-8",
+      "description": "A stressed employee in an office, representing a mistake at work.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80",
+      "imageHint": "work mistake"
+    },
+    {
       "id": "dashboard-hero",
       "description": "An abstract image representing data and progress.",
       "imageUrl": "https://images.unsplash.com/photo-1531169509526-f8f1fdaa4a67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXRhJTIwYWJzdHJhY3R8ZW58MHx8fHwxNzYyMzA2OTkxfDA&ixlib=rb-4.1.0&q=80&w=1080",

@@ -316,6 +316,70 @@ export const scenarios: Scenario[] = [
             ]
         }
     ]
+  },
+  {
+    id: 'nomikai-japan',
+    title: 'A Japanese Drinking Party (Nomikai)',
+    image: 'scenario-7',
+    description: 'You are at a "nomikai" (drinking party) with your Japanese colleagues and your manager, Mr. Suzuki. These events are crucial for team bonding.',
+    culturalContext: 'Nomikai are important for building informal relationships. Etiquette is key: always pour drinks for others, especially seniors, and never for yourself. The seating arrangement is also important, with the most senior person (shacho or bucho) at the seat of honor (kamiza).',
+    character: {
+        name: 'Mr. Suzuki',
+        role: 'Department Manager (Bucho)',
+        emoji: '🍻',
+        trait: 'Sociable'
+    },
+    scenes: [
+        {
+            sceneId: 1,
+            sceneDescription: 'You notice your manager\'s beer glass is nearly empty. The table is lively with conversation.',
+            characterPrompt: '',
+            options: [
+                {
+                    id: 'A',
+                    text: 'You continue your conversation, assuming he will refill his own glass or ask someone.',
+                    culturalNote: 'It is considered impolite to let a senior\'s glass remain empty. A junior member is expected to be attentive and offer to refill it.'
+                },
+                {
+                    id: 'B',
+                    text: 'You pick up the beer bottle, approach your manager, and ask, "Suzuki-bucho, may I pour you another drink?"',
+                    culturalNote: 'This is the correct and respectful action. It shows attentiveness and respect for your superior\'s status.'
+                }
+            ]
+        }
+    ]
+  },
+  {
+    id: 'mistake-handling-korea',
+    title: 'Handling a Mistake in Korea',
+    image: 'scenario-8',
+    description: 'You made a significant error in a financial report that was just sent to the client. Your team leader, Ms. Park, has called an urgent team meeting.',
+    culturalContext: 'In Korean work culture, taking responsibility is important, but it\'s often done in the context of the team. Blaming others is heavily frowned upon. A sincere apology and a focus on a solution, rather than excuses, are expected.',
+    character: {
+        name: 'Ms. Park',
+        role: 'Team Leader',
+        emoji: '👩‍💼',
+        trait: 'Demanding'
+    },
+    scenes: [
+        {
+            sceneId: 1,
+            sceneDescription: 'Ms. Park enters the meeting room, looking very serious. She holds up a copy of the report.',
+            characterPrompt: 'There is a major error in this report that was sent to our most important client. Who is responsible for this section?',
+            options: [
+                {
+                    id: 'A',
+                    text: 'You immediately say, "It was my fault. I apologize. I will fix it right away."',
+                    culturalNote: 'Taking immediate and full responsibility is highly valued. This shows sincerity and a commitment to resolving the issue.'
+                },
+                {
+                    id: 'B',
+                    text: 'You explain, "While I wrote that section, the data I received from the other team was incorrect."',
+                    culturalNote: 'Shifting blame, even if partially true, is seen as making excuses and avoiding responsibility. It can damage team harmony.'
+                }
+            ]
+        }
+    ]
   }
 ];
 

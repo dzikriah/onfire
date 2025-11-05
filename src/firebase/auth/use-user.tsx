@@ -1,6 +1,6 @@
 'use client';
 
-import { Auth, onAuthStateChanged, User } from 'firebase/auth';
+import { Auth, onAuthStateChanged, User, signInAnonymously } from 'firebase/auth';
 import {
   createContext,
   ReactNode,
@@ -40,8 +40,16 @@ export function UserProvider({ children }: { children: ReactNode }) {
       return;
     }
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
+      if (user) {
+        setUser(user);
+        setLoading(false);
+      } else {
+        // If no user, sign in anonymously
+        signInAnonymously(auth).catch((error) => {
+          console.error("Anonymous sign-in failed:", error);
+          setLoading(false);
+        });
+      }
     });
 
     return () => unsubscribe();

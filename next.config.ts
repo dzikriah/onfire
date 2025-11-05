@@ -33,22 +33,16 @@ const nextConfig: NextConfig = {
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {
+      // This is the correct way to tell webpack to ignore a module on the client side.
       config.resolve.fallback = {
         ...config.resolve.fallback,
         async_hooks: false,
-      }
+      };
     }
-    return config
+    return config;
   },
   experimental: {
     allowedDevOrigins: ["*.cloudworkstations.dev"],
-  },
-  turbo: {
-    resolve: {
-      fallback: {
-        async_hooks: false,
-      },
-    },
   },
 };
 

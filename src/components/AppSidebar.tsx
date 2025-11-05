@@ -54,7 +54,7 @@ export default function AppSidebar() {
       <div className="p-4 border-t border-sidebar-border space-y-4">
           <UserPlanBadge usage={userUsage} showDetails={true} />
         <Link
-          href="/logout"
+          href="/"
           className="flex items-center gap-3 rounded-md p-2 font-medium transition-colors hover:bg-red-500/10 text-red-500"
         >
           <LogOut className="w-5 h-5" />

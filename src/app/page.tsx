@@ -19,9 +19,9 @@ export default function LandingPage() {
 
   const faqs = [
     {
-      question: "What is CultureQuest?",
+      question: "What is WorkAbroadly?",
       answer:
-        "CultureQuest is a Cultural Role-Play Platform & Expat AI Consultant that helps global talent enhance their careers without getting overwhelmed by cross-cultural barriers. We provide personalized guidance through interactive AI coaching and cultural role-play scenarios.",
+        "WorkAbroadly is a Cultural Role-Play Platform & Expat AI Consultant that helps global talent enhance their careers without getting overwhelmed by cross-cultural barriers. We provide personalized guidance through interactive AI coaching and cultural role-play scenarios.",
     },
     {
       question: "How does the Cultural Role-Play work?",
@@ -36,7 +36,7 @@ export default function LandingPage() {
     {
       question: "Do I need any prior experience?",
       answer:
-        "No prior experience is needed! CultureQuest is designed for everyone from complete beginners to experienced professionals. Our platform adapts to your level and provides guidance tailored to your background and goals.",
+        "No prior experience is needed! WorkAbroadly is designed for everyone from complete beginners to experienced professionals. Our platform adapts to your level and provides guidance tailored to your background and goals.",
     },
   ]
 
@@ -68,7 +68,7 @@ export default function LandingPage() {
           {/* Left: Text Content */}
           <div className="flex flex-col justify-center">
             <h1 className="text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              Your Cultural Role-Play Platform & AI Cultural Consultant
+              Your Cultural Role-Play Platform & Expat AI Consultant
             </h1>
             <p className="text-2xl text-gray-700 mb-4 font-semibold">Speak the Culture, Win at Work</p>
             <p className="text-lg text-gray-600 mb-10 leading-relaxed">
@@ -123,7 +123,7 @@ export default function LandingPage() {
           <div className="relative">
             <Image
               src="https://picsum.photos/seed/office/1200/800"
-              alt="About CultureQuest"
+              alt="About WorkAbroadly"
               width={1200}
               height={800}
               className="rounded-2xl shadow-xl w-full"
@@ -135,7 +135,7 @@ export default function LandingPage() {
               About the Company
             </div>
             <p className="text-lg text-gray-700 leading-relaxed mb-8 text-justify">
-              CultureQuest is a cutting-edge Cultural Role-Play Platform & AI Cultural Consultant that provides innovative
+              WorkAbroadly is a cutting-edge Cultural Role-Play Platform & Expat AI Consultant that provides innovative
               solutions for businesses and individuals. Founded in 2024, we are committed to helping global talent
               navigate cross-cultural challenges through our customized and effective technology solutions.
             </p>
@@ -288,5 +288,3 @@ export default function LandingPage() {
     </div>
   )
 }
-
-    

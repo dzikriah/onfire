@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-2">
             <Link href="/" className="flex items-center gap-2 mb-4">
                 <Logo className="h-8 w-8 text-primary" />
-                <span className="text-xl font-bold text-gray-900">CultureQuest</span>
+                <span className="text-xl font-bold text-gray-900">WorkAbroadly</span>
             </Link>
             <p className="text-gray-600 text-sm max-w-xs">
               Mastering cross-cultural communication for the global workplace.
@@ -58,11 +58,9 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t pt-8 text-center text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} CultureQuest. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} WorkAbroadly. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
   )
 }
-
-    

@@ -38,7 +38,7 @@ export function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <Logo className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-bold text-gray-900">CultureQuest</span>
+            <span className="text-2xl font-bold text-gray-900">WorkAbroadly</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -108,5 +108,3 @@ export function Navbar() {
     </header>
   )
 }
-
-    

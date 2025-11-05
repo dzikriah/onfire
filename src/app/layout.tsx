@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'CultureQuest',
+  title: 'WorkAbroadly',
   description: 'Your Cultural-Intelligence Role-Play Platform',
 };
 
@@ -27,5 +27,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-    

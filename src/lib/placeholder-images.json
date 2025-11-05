@@ -215,6 +215,12 @@
       "description": "Shoes neatly placed in a genkan (entrance area).",
       "imageUrl": "https://images.unsplash.com/photo-1598463133649-577884153097?w=800&q=80",
       "imageHint": "shoes entrance"
+    },
+    {
+      "id": "guide-japan-honne-tatemae",
+      "description": "A Japanese mask, symbolizing the difference between public and private self.",
+      "imageUrl": "https://images.unsplash.com/photo-1586788221873-502d99784338?w=800&q=80",
+      "imageHint": "japanese mask"
     }
   ]
 }

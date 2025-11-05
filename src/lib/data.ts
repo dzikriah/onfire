@@ -498,9 +498,9 @@ export const countryGuides = {
         description: 'At social gatherings, it is customary to pour drinks for others but not for yourself. Pay attention to your superiors\' glasses and refill them when they are getting empty. When someone pours for you, it is polite to hold your glass with both hands.',
       },
       {
-        title: 'Removing Shoes (Genkan)',
-        image: 'guide-japan-shoes',
-        description: 'It is customary to remove your shoes at the entrance (genkan) of a home, traditional restaurant, or temple. You will often be provided with slippers to wear inside. There may be separate slippers for use in the restroom.',
+        title: 'Honne and Tatemae (Private vs. Public Self)',
+        image: 'guide-japan-honne-tatemae',
+        description: 'This refers to the contrast between a person\'s true feelings (honne) and the public face they present (tatemae). In business, people may agree publicly to maintain harmony, while their true opinion is more complex. Understanding this duality is key to interpreting communication accurately.',
       }
     ],
   },

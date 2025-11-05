@@ -35,37 +35,32 @@ export default function CountryGuidePage({ params }: { params: { country: string
         subtitle={`Key etiquette and communication styles for ${guide.name}.`}
       />
       <div className="flex-1 overflow-auto p-4 md:p-6">
-        <div className="mx-auto max-w-4xl space-y-6">
+        <div className="mx-auto max-w-6xl space-y-6">
             <Card>
                 <CardHeader>
                     <CardTitle className="text-2xl">Key Etiquette & Communication Styles</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                    {guide.etiquette.map((item: any, index: number) => {
+                <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {guide.etiquette.map((item: any) => {
                        const itemImage = PlaceHolderImages.find(img => img.id === item.image);
                        return (
-                        <div key={item.title}>
-                           <Card className="overflow-hidden">
-                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                {itemImage && (
-                                    <div className="relative h-48 md:h-full">
-                                        <Image
-                                            src={itemImage.imageUrl}
-                                            alt={item.title}
-                                            fill
-                                            className="object-cover"
-                                            data-ai-hint={itemImage.imageHint}
-                                        />
-                                    </div>
-                                )}
-                                <div className="p-6 md:col-span-2">
-                                    <h3 className="font-semibold text-lg">{item.title}</h3>
-                                    <p className="text-muted-foreground mt-2">{item.description}</p>
+                        <Card key={item.title} className="overflow-hidden flex flex-col">
+                            {itemImage && (
+                                <div className="relative h-48 w-full">
+                                    <Image
+                                        src={itemImage.imageUrl}
+                                        alt={item.title}
+                                        fill
+                                        className="object-cover"
+                                        data-ai-hint={itemImage.imageHint}
+                                    />
                                 </div>
-                             </div>
-                           </Card>
-                           {index < guide.etiquette.length - 1 && <Separator className="my-6"/>}
-                        </div>
+                            )}
+                            <div className="p-6 flex flex-col flex-grow">
+                                <h3 className="font-semibold text-lg">{item.title}</h3>
+                                <p className="text-muted-foreground mt-2 text-sm">{item.description}</p>
+                            </div>
+                        </Card>
                        )
                     })}
                 </CardContent>

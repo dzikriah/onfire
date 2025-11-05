@@ -1,159 +1,174 @@
-'use client';
 
-import { useState, useRef, useEffect, useTransition } from 'react';
-import { Bot, Loader2, Send, User, AlertCircle } from 'lucide-react';
-import { submitPrompt } from './actions';
-import { PageHeader } from '@/components/page-header';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { cn } from '@/lib/utils';
+"use client"
 
-type Message = {
-  role: 'user' | 'model';
-  content: string;
-};
+import { useState } from "react"
+import { MessageSquare, Menu, X, Globe } from "lucide-react"
+import ChatSidebar from "@/components/ChatSidebar"
+import ChatArea from "@/components/ChatArea"
+import ChatInputBar from "@/components/ChatInputBar"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Button } from "@/components/ui/button"
+import { submitPrompt, type ChatState } from './actions'
 
-export default function ChatPage() {
+export interface Message {
+  id: string
+  content: string
+  role: "user" | "model"
+  timestamp: string
+}
+
+const languages = [
+  { code: "en", name: "English", flag: "🇬🇧" },
+  { code: "id", name: "Indonesia", flag: "🇮🇩" },
+  { code: "ja", name: "Japan", flag: "🇯🇵" },
+  { code: "ko", name: "Korea", flag: "🇰🇷" },
+]
+
+export default function AIExpatChatPage() {
   const [messages, setMessages] = useState<Message[]>([
-    {
-      role: 'model',
-      content:
-        'Hello! I am Expat AI, your personal cultural consultant. How can I help you today with your workplace challenges?',
-    },
-  ]);
-  const [input, setInput] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [isPending, startTransition] = useTransition();
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    // Scroll to the bottom when messages change
-    if (scrollAreaRef.current) {
-        const viewport = scrollAreaRef.current.querySelector('div');
-        if (viewport) {
-            viewport.scrollTop = viewport.scrollHeight;
-        }
+      {
+        id: '1',
+        content: 'Hello! I am Expat AI, your personal cultural consultant. How can I help you today with your workplace challenges?',
+        role: 'model',
+        timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
     }
-  }, [messages]);
+  ])
+  const [isTyping, setIsTyping] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  const [currentRole, setCurrentRole] = useState<string>("default")
+  const [selectedLanguage, setSelectedLanguage] = useState("en")
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!input.trim()) return;
+  const handleSendMessage = async (content: string) => {
+    if (!content.trim()) return;
 
-    const newMessages: Message[] = [...messages, { role: 'user', content: input }];
-    setMessages(newMessages);
-    setInput('');
+    const newMessage: Message = {
+      id: Date.now().toString(),
+      content,
+      role: "user",
+      timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
+    }
+
+    const newMessages = [...messages, newMessage]
+    setMessages(newMessages)
+    setIsTyping(true)
     setError(null);
 
-    startTransition(async () => {
-      const result = await submitPrompt({
-        history: messages,
-        prompt: input,
-      });
+    const historyForAI = newMessages.slice(0, -1).map(msg => ({
+        role: msg.role,
+        content: msg.content
+    }));
 
-      if (result.isError) {
-        setError(result.errorMessage || 'An unknown error occurred.');
-        // Revert user message on error
-        setMessages(messages); 
-      } else {
-        setMessages([
-          ...newMessages,
-          { role: 'model', content: result.response! },
-        ]);
-      }
+    const result: ChatState = await submitPrompt({
+        history: historyForAI,
+        prompt: content,
     });
-  };
+
+
+    if (result.isError) {
+        setError(result.errorMessage || 'An unknown error occurred.');
+        const errorMessage: Message = {
+            id: (Date.now() + 1).toString(),
+            content: result.errorMessage || "An unknown error occurred. Please try again.",
+            role: "model",
+            timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
+        }
+        setMessages((prev) => [...prev, errorMessage])
+    } else {
+        const aiMessage: Message = {
+            id: (Date.now() + 1).toString(),
+            content: result.response!,
+            role: "model",
+            timestamp: new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
+        }
+        setMessages((prev) => [...prev, aiMessage])
+    }
+    setIsTyping(false)
+  }
+
+  const currentLanguage = languages.find((lang) => lang.code === selectedLanguage) || languages[0]
 
   return (
-    <div className="flex h-[calc(100vh-theme(spacing.12))] flex-col">
-      <PageHeader title="Expat AI Consultant" />
-      <div className="flex-1 overflow-hidden p-4 md:p-6">
-        <div className="mx-auto flex h-full max-w-4xl flex-col rounded-xl border bg-card">
-          <ScrollArea className="flex-1" ref={scrollAreaRef}>
-            <div className="p-6 space-y-6">
-              {messages.map((message, index) => (
-                <div
-                  key={index}
-                  className={cn(
-                    'flex items-start gap-4',
-                    message.role === 'user' ? 'justify-end' : ''
-                  )}
-                >
-                  {message.role === 'model' && (
-                    <Avatar className="h-8 w-8 border">
-                      <AvatarFallback>
-                        <Bot className="h-5 w-5" />
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
-                  <div
-                    className={cn(
-                      'max-w-md rounded-2xl p-4 text-sm',
-                      message.role === 'user'
-                        ? 'rounded-br-none bg-primary text-primary-foreground'
-                        : 'rounded-bl-none bg-secondary text-secondary-foreground'
-                    )}
-                  >
-                    <p>{message.content}</p>
-                  </div>
-                  {message.role === 'user' && (
-                    <Avatar className="h-8 w-8 border">
-                      <AvatarFallback>
-                        <User className="h-5 w-5" />
-                      </AvatarFallback>
-                    </Avatar>
-                  )}
-                </div>
-              ))}
-              {isPending && (
-                <div className="flex items-start gap-4">
-                  <Avatar className="h-8 w-8 border">
-                    <AvatarFallback>
-                      <Bot className="h-5 w-5" />
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="max-w-md rounded-2xl p-4 text-sm bg-secondary">
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  </div>
-                </div>
-              )}
-            </div>
-          </ScrollArea>
-          <div className="border-t bg-card p-4">
-            <form
-              onSubmit={handleSubmit}
-              className="relative mx-auto max-w-4xl"
+    <div className="flex h-[calc(100vh-theme(spacing.12))]">
+        <ChatSidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} onRoleChange={setCurrentRole} />
+        <div className="flex-1 flex flex-col bg-card">
+          {/* Mobile header */}
+          <div className="lg:hidden border-b p-4 flex items-center gap-3">
+            <button
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              className="p-2 hover:bg-secondary rounded-lg transition-colors"
             >
-              <Input
-                value={input}
-                onChange={e => setInput(e.target.value)}
-                placeholder="Ask about workplace culture, etiquette, or communication..."
-                className="pr-12"
-                disabled={isPending}
-              />
-              <Button
-                type="submit"
-                size="icon"
-                className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
-                disabled={isPending || !input.trim()}
-              >
-                <Send className="h-4 w-4" />
-                <span className="sr-only">Send</span>
-              </Button>
-            </form>
-             {error && (
-                <Alert variant="destructive" className="mt-4">
-                    <AlertCircle className="h-4 w-4" />
-                    <AlertTitle>Error</AlertTitle>
-                    <AlertDescription>{error}</AlertDescription>
-                </Alert>
-            )}
+              {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+            <MessageSquare className="w-5 h-5" />
+            <h1 className="text-base font-semibold flex-1">Expat AI Consultant</h1>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-2 rounded-full">
+                  <Globe className="w-4 h-4" />
+                  <span className="text-lg">{currentLanguage.flag}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                {languages.map((lang) => (
+                  <DropdownMenuItem
+                    key={lang.code}
+                    onClick={() => setSelectedLanguage(lang.code)}
+                    className={`cursor-pointer ${selectedLanguage === lang.code ? "bg-accent" : ""}`}
+                  >
+                    <span className="text-lg mr-2">{lang.flag}</span>
+                    <span>{lang.name}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
+
+          {/* Desktop header with Menu button to reopen sidebar when closed */}
+          <div className="hidden lg:flex border-b bg-card p-4 items-center justify-between">
+            <div className="flex items-center gap-3">
+              {!isSidebarOpen && (
+                <button
+                  onClick={() => setIsSidebarOpen(true)}
+                  className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-secondary transition-colors"
+                  aria-label="Open sidebar"
+                >
+                  <Menu className="w-5 h-5" />
+                </button>
+              )}
+               <div className="flex items-center gap-2">
+                <MessageSquare className="w-5 h-5" />
+                <h1 className="text-lg font-semibold">Expat AI Consultant</h1>
+               </div>
+            </div>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm" className="gap-2 rounded-full">
+                  <Globe className="w-4 h-4" />
+                  <span className="text-lg">{currentLanguage.flag}</span>
+                  <span className="hidden sm:inline">{currentLanguage.name}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-48">
+                {languages.map((lang) => (
+                  <DropdownMenuItem
+                    key={lang.code}
+                    onClick={() => setSelectedLanguage(lang.code)}
+                    className={`cursor-pointer ${selectedLanguage === lang.code ? "bg-accent" : ""}`}
+                  >
+                    <span className="text-lg mr-2">{lang.flag}</span>
+                    <span>{lang.name}</span>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          <ChatArea messages={messages} isTyping={isTyping} />
+          <ChatInputBar onSendMessage={handleSendMessage} disabled={isTyping} currentRole={currentRole} />
         </div>
       </div>
-    </div>
-  );
+  )
 }

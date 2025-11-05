@@ -35,8 +35,8 @@ const assistants = [
     description:
       'Get instant help with expat-life challenges, visa questions, and local adaptation advice.',
     icon: <MessageSquare className="size-6 text-primary" />,
-    buttonText: 'Subscribe now',
-    href: '#',
+    buttonText: 'Start Chat',
+    href: '/chat',
     image:
       'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&q=80',
   },

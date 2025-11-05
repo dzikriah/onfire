@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   BookUser,
   Home,
+  MessageSquare,
   User,
 } from "lucide-react";
 import {
@@ -24,6 +25,11 @@ const links = [
     href: "/simulation",
     label: "Cultural Role-Play",
     icon: <BookUser />,
+  },
+   {
+    href: "/chat",
+    label: "Expat AI Chat",
+    icon: <MessageSquare />,
   },
   {
     href: "/profile",

@@ -69,10 +69,13 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
   const handleSubmit = () => {
     if (!scenario || !selectedOption) return;
 
+    // Use currentScene from the scenario state
+    const currentScene = scenario.scenes[0];
+
     const formData = new FormData();
     formData.append('scenario', currentScene.characterPrompt);
     // Add the cultural note to the response to give the AI more context
-    const responseWithContext = `${selectedOption.text} (Note: ${selectedOption.culturalNote})`;
+    const responseWithContext = `${selectedOption.text} (Note: This response is ${selectedOption.culturalNote})`;
     formData.append('response', responseWithContext);
     formData.append('culturalContext', scenario.culturalContext);
 

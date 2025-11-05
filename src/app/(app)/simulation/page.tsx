@@ -1,52 +1,50 @@
 "use client";
 
-import { useState, useTransition, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { useFormState, useFormStatus } from "react-dom";
-import { AlertCircle, CheckCircle2, Lightbulb, Loader2 } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 
-import { scenarios } from "@/lib/data";
+import { scenarios, type Scenario, type ScenarioOption } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { getFeedback, type FormState } from "./actions";
 import { PageHeader } from "@/components/page-header";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Separator } from "@/components/ui/separator";
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending}>
-      {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-      Submit Response
-    </Button>
-  );
-}
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { cn } from "@/lib/utils";
 
 export default function SimulationPage() {
-  const [currentScenario, setCurrentScenario] = useState(scenarios[0]);
+  const [currentScenario, setCurrentScenario] = useState<Scenario>(scenarios[0]);
+  const [selectedOption, setSelectedOption] = useState<ScenarioOption | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const feedbackRef = useRef<HTMLDivElement>(null);
 
-  const initialState: FormState = { message: "", isError: false };
-  const [state, dispatch] = useFormState(getFeedback, initialState);
-  const [isPending, startTransition] = useTransition();
-
   useEffect(() => {
-    if (state.feedback || state.isError) {
-        feedbackRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (submitted) {
+      feedbackRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [state]);
+  }, [submitted]);
 
   const handleScenarioChange = (scenarioId: string) => {
     const newScenario = scenarios.find(s => s.id === scenarioId);
     if (newScenario) {
       setCurrentScenario(newScenario);
-      // Reset form state when scenario changes
-      // This is a bit of a hack to reset the form state
-      dispatch({ message: "", isError: false });
+      setSelectedOption(null);
+      setSubmitted(false);
+    }
+  };
+
+  const handleOptionChange = (value: string) => {
+    if (submitted) return;
+    const option = currentScenario.options.find(o => o.text === value);
+    setSelectedOption(option || null);
+  }
+
+  const handleSubmit = () => {
+    if (selectedOption) {
+      setSubmitted(true);
     }
   };
 
@@ -61,15 +59,15 @@ export default function SimulationPage() {
             <CardHeader>
               <div className="flex justify-between items-start">
                 <div>
-                    <CardTitle className="text-2xl">{currentScenario.title}</CardTitle>
-                    <CardDescription className="mt-2">Select a scenario to begin the simulation.</CardDescription>
+                  <CardTitle className="text-2xl">{currentScenario.title}</CardTitle>
+                  <CardDescription className="mt-2">Select a scenario to begin the simulation.</CardDescription>
                 </div>
                 <div className="flex gap-2">
-                    {scenarios.map(s => (
-                        <Button key={s.id} variant={currentScenario.id === s.id ? 'default' : 'outline'} size="sm" onClick={() => handleScenarioChange(s.id)}>
-                            {s.title.split(' ')[2]}
-                        </Button>
-                    ))}
+                  {scenarios.map(s => (
+                    <Button key={s.id} variant={currentScenario.id === s.id ? 'default' : 'outline'} size="sm" onClick={() => handleScenarioChange(s.id)}>
+                      {s.title.split(' ')[2]}
+                    </Button>
+                  ))}
                 </div>
               </div>
             </CardHeader>
@@ -89,73 +87,69 @@ export default function SimulationPage() {
               <p className="mt-4 font-semibold">{currentScenario.question}</p>
             </CardContent>
           </Card>
-          
-          <form
-            action={(formData) => {
-              startTransition(() => dispatch(formData));
-            }}
-          >
-            <Card>
-              <CardHeader>
-                <CardTitle>Your Response</CardTitle>
-                <CardDescription>
-                  Describe how you would respond in this situation. Be as detailed as possible.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <input type="hidden" name="scenario" value={currentScenario.description} />
-                <input type="hidden" name="culturalContext" value={currentScenario.culturalContext} />
-                <div className="grid w-full gap-2">
-                  <Label htmlFor="response" className="sr-only">Your Response</Label>
-                  <Textarea
-                    id="response"
-                    name="response"
-                    placeholder="Type your response here..."
-                    rows={5}
-                    required
-                  />
-                </div>
-              </CardContent>
-              <CardFooter>
-                <SubmitButton />
-              </CardFooter>
-            </Card>
-          </form>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Your Response</CardTitle>
+              <CardDescription>
+                Choose the best response for this situation.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <RadioGroup
+                value={selectedOption?.text}
+                onValueChange={handleOptionChange}
+                className="grid gap-4"
+                disabled={submitted}
+              >
+                {currentScenario.options.map((option, index) => {
+                  const isSelected = selectedOption?.text === option.text;
+                  const isCorrect = option.isCorrect;
+                  return (
+                    <Label
+                      key={index}
+                      className={cn(
+                        "flex items-center gap-4 rounded-lg border p-4 cursor-pointer transition-all",
+                        submitted && isCorrect && "border-green-500 bg-green-500/10",
+                        submitted && !isCorrect && isSelected && "border-red-500 bg-red-500/10",
+                        !submitted && "hover:bg-accent hover:text-accent-foreground",
+                        submitted ? "cursor-not-allowed" : ""
+                      )}
+                    >
+                      <RadioGroupItem value={option.text} id={`option-${index}`} className="shrink-0" />
+                      <span className="flex-1 text-sm">{option.text}</span>
+                      {submitted && isSelected && (isCorrect ? <CheckCircle2 className="text-green-500" /> : <XCircle className="text-red-500" />) }
+                    </Label>
+                  )
+                })}
+              </RadioGroup>
+            </CardContent>
+            <CardFooter>
+              <Button onClick={handleSubmit} disabled={!selectedOption || submitted}>
+                Submit Response
+              </Button>
+            </CardFooter>
+          </Card>
 
           <div ref={feedbackRef}>
-            {isPending && (
-                <div className="flex items-center justify-center rounded-lg border bg-card p-8">
-                    <Loader2 className="mr-4 h-8 w-8 animate-spin text-primary" />
-                    <p className="text-lg text-muted-foreground">Analyzing your response...</p>
-                </div>
-            )}
-            {state.isError && !isPending && (
-              <Alert variant="destructive">
-                <AlertCircle className="h-4 w-4" />
-                <AlertTitle>Error</AlertTitle>
-                <AlertDescription>{state.message}</AlertDescription>
-              </Alert>
-            )}
-            {state.feedback && !isPending && (
-              <Card className="bg-secondary">
+            {submitted && selectedOption && (
+              <Card className={cn(
+                  "bg-secondary",
+                  selectedOption.isCorrect ? "border-green-500" : "border-red-500"
+              )}>
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-primary">
-                    <CheckCircle2 />
-                    AI Feedback Received
+                  <CardTitle className={cn(
+                      "flex items-center gap-2",
+                      selectedOption.isCorrect ? "text-green-600" : "text-red-600"
+                  )}>
+                    {selectedOption.isCorrect ? <CheckCircle2 /> : <XCircle />}
+                    {selectedOption.isCorrect ? "Correct!" : "Incorrect"}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div>
-                    <h3 className="font-semibold text-lg mb-2">Feedback on your response:</h3>
-                    <p className="text-muted-foreground leading-relaxed">{state.feedback}</p>
-                  </div>
-                  <Separator />
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2 flex items-center gap-2">
-                        <Lightbulb className="text-accent"/>
-                        Suggestions for Improvement:
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed">{state.suggestions}</p>
+                    <h3 className="font-semibold text-lg mb-2">Feedback:</h3>
+                    <p className="text-muted-foreground leading-relaxed">{selectedOption.feedback}</p>
                   </div>
                 </CardContent>
               </Card>

@@ -3,6 +3,9 @@
 import { analyzeResponse, AnalyzeResponseInput } from "@/ai/flows/ai-cultural-consultant-feedback";
 import { z } from "zod";
 
+// This file is no longer used for the multiple-choice simulation,
+// but is kept in case free-form responses are re-introduced.
+
 const FormSchema = z.object({
   scenario: z.string(),
   response: z.string().min(10, { message: "Response must be at least 10 characters." }),

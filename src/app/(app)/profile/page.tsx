@@ -17,6 +17,7 @@ import {
   FileText,
   Shield,
   Loader2,
+  Activity,
 } from "lucide-react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
@@ -37,8 +38,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { useUser } from "@/firebase"
-import { getActivities } from "@/lib/activity"
+import { getActivities, type Activity as ActivityType } from "@/lib/activity"
 import { doc, getDoc } from "firebase/firestore"
+import { formatDistanceToNow } from "date-fns"
+
 
 type SettingsTab =
   | "profile"
@@ -50,11 +53,14 @@ type SettingsTab =
   | "help"
 
 export default function ProfilePage() {
-  const { user, firestore } = useUser()
+  const { user, firestore, loading: userLoading } = useUser()
   const [activeTab, setActiveTab] = useState<SettingsTab>("profile")
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
   const [showProfilePictureModal, setShowProfilePictureModal] = useState(false)
   const [isDownloading, setIsDownloading] = useState(false)
+  const [recentActivities, setRecentActivities] = useState<ActivityType[]>([])
+  const [activitiesLoading, setActivitiesLoading] = useState(true)
+
   const [formData, setFormData] = useState({
     fullName: "Sarah Johnson",
     email: "sarah.johnson@example.com",
@@ -97,6 +103,36 @@ export default function ProfilePage() {
     }
   }, [searchParams])
 
+  useEffect(() => {
+    if (user && firestore) {
+      setActivitiesLoading(true)
+      getActivities(firestore, user.uid)
+        .then(userActivities => {
+          setRecentActivities(userActivities.slice(0, 4)) // Get latest 4 activities
+          setActivitiesLoading(false)
+        })
+        .catch(error => {
+          console.error("Error fetching recent activities:", error)
+          setActivitiesLoading(false)
+        })
+    } else if (!userLoading) {
+      setActivitiesLoading(false)
+    }
+  }, [user, firestore, userLoading])
+
+  const getActivityIcon = (type: string) => {
+    switch (type) {
+      case "chat":
+        return <MessageSquare className="w-5 h-5 text-gray-900" />
+      case "roleplay":
+        return <Drama className="w-5 h-5 text-gray-900" />
+      case "purchase":
+        return <CreditCard className="w-5 h-5 text-gray-900" />
+      default:
+        return <Activity className="w-5 h-5 text-gray-900" />
+    }
+  }
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }))
   }
@@ -138,7 +174,11 @@ export default function ProfilePage() {
 
       const dataToDownload = {
         profile: userProfile,
-        activities: userActivities,
+        activities: userActivities.map(act => ({
+          ...act,
+          // Convert Firestore Timestamp to a serializable string
+          createdAt: act.createdAt.toDate().toISOString(),
+        })),
       }
 
       const jsonString = JSON.stringify(dataToDownload, null, 2)
@@ -469,63 +509,33 @@ export default function ProfilePage() {
                     View All
                   </Link>
                 </div>
-                <div className="space-y-4">
-                  <div className="bg-white rounded-xl shadow-md p-6 flex items-center gap-4 border border-gray-200">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                      <Drama className="w-5 h-5 text-gray-900" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-gray-800 font-medium">
-                        Completed Japanese Business Meeting scenario
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        2 hours ago • Role-Play Practice
-                      </p>
-                    </div>
+                 {activitiesLoading ? (
+                  <div className="flex justify-center items-center py-12">
+                    <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
                   </div>
-
-                  <div className="bg-white rounded-xl shadow-md p-6 flex items-center gap-4 border border-gray-200">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5 text-gray-900" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-gray-800 font-medium">
-                        Asked about visa renewal process
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        5 hours ago • Expat AI Chat
-                      </p>
-                    </div>
+                ) : (
+                  <div className="space-y-4">
+                    {recentActivities.length > 0 ? (
+                      recentActivities.map(activity => (
+                        <div key={activity.id} className="bg-white rounded-xl shadow-md p-6 flex items-center gap-4 border border-gray-200">
+                          <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
+                            {getActivityIcon(activity.type)}
+                          </div>
+                          <div className="flex-1">
+                            <p className="text-gray-800 font-medium">{activity.title}</p>
+                            <p className="text-xs text-gray-500">
+                               {formatDistanceToNow(activity.createdAt.toDate(), { addSuffix: true })} • {activity.type.charAt(0).toUpperCase() + activity.type.slice(1)}
+                            </p>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                       <div className="text-center py-12">
+                        <p className="text-gray-500">No recent activities found.</p>
+                      </div>
+                    )}
                   </div>
-
-                  <div className="bg-white rounded-xl shadow-md p-6 flex items-center gap-4 border border-gray-200">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                      <Drama className="w-5 h-5 text-gray-900" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-gray-800 font-medium">
-                        Completed Korean Restaurant Ordering scenario
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        1 day ago • Role-Play Practice
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-xl shadow-md p-6 flex items-center gap-4 border border-gray-200">
-                    <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5 text-gray-900" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-gray-800 font-medium">
-                        Discussed housing options in Tokyo
-                      </p>
-                      <p className="text-xs text-gray-500">
-                        2 days ago • Expat AI Chat
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                )}
               </div>
             )}
 
@@ -1046,3 +1056,5 @@ export default function ProfilePage() {
     </div>
   )
 }
+
+    

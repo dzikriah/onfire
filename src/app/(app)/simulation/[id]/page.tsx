@@ -8,6 +8,7 @@ import { scenarios, type Scenario, type ResponseOption } from "@/lib/data";
 
 export default function SimulationPage({ params }: { params: { id: string } }) {
   const router = useRouter()
+  const { id } = params;
 
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [currentSceneIndex, setCurrentSceneIndex] = useState(0);
@@ -22,7 +23,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
   const [totalAnswers, setTotalAnswers] = useState(0);
 
   useEffect(() => {
-    const currentScenario = scenarios.find(s => s.id === params.id);
+    const currentScenario = scenarios.find(s => s.id === id);
     if (currentScenario) {
       setScenario(currentScenario);
       setMessages([
@@ -39,7 +40,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
       // Handle scenario not found, maybe redirect
       router.push('/simulation');
     }
-  }, [params.id, router]);
+  }, [id, router]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -108,7 +109,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
         },
       ])
     } else {
-       router.push(`/simulation/${params.id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`);
+       router.push(`/simulation/${id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`);
     }
   };
 
@@ -133,7 +134,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
             },
         ]);
     } else {
-      router.push(`/simulation/${params.id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`)
+      router.push(`/simulation/${id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`)
     }
   }
 

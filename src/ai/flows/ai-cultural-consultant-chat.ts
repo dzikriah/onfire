@@ -35,7 +35,7 @@ const culturalConsultantChatFlow = ai.defineFlow(
     const llmResponse = await ai.generate({
       prompt: prompt,
       history: chatHistory,
-      model: 'googleai/gemini-2.5-flash',
+      model: 'googleai/gemini-1.5-flash-latest',
       config: {
         // Optional: Adjust safety settings if needed
       },
@@ -51,14 +51,6 @@ const culturalConsultantChatFlow = ai.defineFlow(
     });
 
     const responseText = llmResponse.text;
-
-    // TODO: Re-enable activity logging with a valid server-side Firestore instance
-    // await logActivity(db, {
-    //   userId: userId,
-    //   type: 'chat',
-    //   title: 'Chat with Expat AI',
-    //   description: `User asked: "${prompt.substring(0, 50)}..."`,
-    // });
 
     return responseText;
   }

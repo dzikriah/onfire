@@ -55,17 +55,17 @@ export const scenarios: Scenario[] = [
     scenes: [
       {
         sceneId: 1,
-        characterPrompt: 'You have just presented your final offer. The air is thick with anticipation when Mr. Tanaka simply says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, looking at his team.',
+        characterPrompt: 'After weeks of preparation, you have just presented your final offer for a multi-million dollar partnership. The success of your company\'s expansion hinges on this deal. The room is quiet. Mr. Tanaka looks at your proposal, then glances at his team members who offer subtle, unreadable nods. He then turns back to you and says, "Thank you for your detailed proposal. It is very comprehensive." He then falls silent, his expression calm and unreadable.',
         options: [
           {
             id: 'A',
-            text: 'So, do we have a deal? What are your thoughts on the terms?',
-            culturalNote: 'This response is direct and presses for an immediate decision.'
+            text: 'So, do we have a deal? What are your immediate thoughts on the terms?',
+            culturalNote: 'This response is direct and presses for an immediate decision, which can be seen as aggressive.'
           },
           {
             id: 'B',
-            text: 'Thank you for your time. Please take the time you need to discuss with your team. We are available for any clarifications.',
-            culturalNote: 'This response is patient and respects the group decision-making process.'
+            text: 'Thank you for your time. Please take the time you need to discuss this with your team. We are available for any clarifications.',
+            culturalNote: 'This response is patient and respects the Japanese group decision-making process (nemawashi).'
           }
         ]
       },
@@ -75,13 +75,13 @@ export const scenarios: Scenario[] = [
         options: [
             {
                 id: 'A',
-                text: 'We are confident we can meet it. Our team is the best in the business.',
-                culturalNote: 'This can be perceived as overly boastful and dismissive of his concern.'
+                text: 'We are confident we can meet it. Our team is the best in the business, and we have a track record of delivering on time.',
+                culturalNote: 'This can be perceived as overly boastful and dismissive of his valid concern.'
             },
             {
                 id: 'B',
-                text: 'I understand your concern. Could you elaborate on which parts of the timeline you see as the biggest challenge? We are open to discussing adjustments.',
-                culturalNote: 'This shows respect for his opinion and opens a collaborative dialogue.'
+                text: 'I understand your concern. Could you elaborate on which parts of the timeline you see as the biggest challenge? We are open to discussing adjustments to ensure a smooth start.',
+                culturalNote: 'This shows respect for his opinion and opens a collaborative dialogue, reinforcing the partnership spirit.'
             }
         ]
       }

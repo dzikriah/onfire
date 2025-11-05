@@ -1,6 +1,6 @@
 'use client';
 
-import { Auth, onAuthStateChanged, User, signInAnonymously } from 'firebase/auth';
+import { Auth, onAuthStateChanged, User } from 'firebase/auth';
 import {
   createContext,
   ReactNode,
@@ -14,17 +14,16 @@ import { Firestore } from 'firebase/firestore';
 
 export type UserState = {
   user: User | null;
-  loading: boolean;
+  isUserLoading: boolean;
 };
 
 export const UserContext = createContext<UserState>({
   user: null,
-  loading: true,
+  isUserLoading: true,
 });
 
 export const useUser = () => {
   const auth = useAuth();
-  // firestore is no longer part of the context, but can be retrieved from useFirestore
   const firestore = useFirestore();
   const context = useContext(UserContext);
 
@@ -32,43 +31,30 @@ export const useUser = () => {
     throw new Error('useUser must be used within a UserProvider.');
   }
 
-  // The hook now returns the user state, plus the auth and firestore instances
   return { ...context, auth, firestore };
 };
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const auth = useAuth();
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [isUserLoading, setUserLoading] = useState(true);
 
   useEffect(() => {
     if (!auth) {
-      setLoading(false);
+      setUserLoading(false);
       return;
     }
 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        setUser(user);
-        setLoading(false);
-      } else {
-        // If no user is logged in, sign them in anonymously.
-        try {
-          const userCredential = await signInAnonymously(auth);
-          setUser(userCredential.user);
-        } catch (error) {
-          console.error("Anonymous sign-in failed:", error);
-        } finally {
-          setLoading(false);
-        }
-      }
+      setUser(user);
+      setUserLoading(false);
     });
 
     return () => unsubscribe();
   }, [auth]);
 
   return (
-    <UserContext.Provider value={{ user, loading }}>
+    <UserContext.Provider value={{ user, isUserLoading }}>
       {children}
     </UserContext.Provider>
   );

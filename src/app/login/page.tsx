@@ -4,29 +4,86 @@ import type React from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Footer } from "@/components/Footer"
 import { Navbar } from "@/components/Navbar"
+import { useAuth, useUser } from "@/firebase"
+import { useRouter } from "next/navigation"
+import { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, AuthErrorCodes } from "firebase/auth"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { AlertCircle, Loader2 } from "lucide-react"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const auth = useAuth()
+  const { user, isUserLoading } = useUser()
+  const router = useRouter()
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault()
-    window.location.href = "/home"
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push("/dashboard")
+    }
+  }, [user, isUserLoading, router])
+
+  const getFriendlyErrorMessage = (errorCode: string) => {
+    switch (errorCode) {
+      case AuthErrorCodes.INVALID_LOGIN_CREDENTIALS:
+        return "Invalid email or password. Please try again."
+      case AuthErrorCodes.USER_DELETED:
+        return "This user account has been deleted."
+      case AuthErrorCodes.TOO_MANY_ATTEMPTS_TRY_LATER:
+        return "Access to this account has been temporarily disabled due to many failed login attempts. You can immediately restore it by resetting your password or you can try again later."
+      default:
+        return "An unexpected error occurred. Please try again."
+    }
   }
 
-  const handleGoogleLogin = () => {
-    window.location.href = "/home"
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!auth) return
+    setLoading(true)
+    setError(null)
+    try {
+      await signInWithEmailAndPassword(auth, email, password)
+      router.push("/dashboard")
+    } catch (err: any) {
+      setError(getFriendlyErrorMessage(err.code))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleGoogleLogin = async () => {
+    if (!auth) return
+    setLoading(true)
+    setError(null)
+    const provider = new GoogleAuthProvider()
+    try {
+      await signInWithPopup(auth, provider)
+      router.push("/dashboard")
+    } catch (err: any) {
+      if (err.code !== AuthErrorCodes.POPUP_CLOSED_BY_USER) {
+        setError(getFriendlyErrorMessage(err.code))
+      }
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleDemoLogin = () => {
     setEmail("demo@workabroadly.com")
     setPassword("demo123")
-    setTimeout(() => {
-      window.location.href = "/home"
-    }, 500)
+  }
+
+  if (isUserLoading || user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-white">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
   }
 
   return (
@@ -66,6 +123,15 @@ export default function LoginPage() {
                 <h1 className="text-4xl font-bold text-gray-900 mb-3">Welcome Back</h1>
                 <p className="text-gray-600">Sign in to continue your journey</p>
               </div>
+
+               {error && (
+                <Alert variant="destructive" className="mb-6">
+                  <AlertCircle className="h-4 w-4" />
+                  <AlertTitle>Login Failed</AlertTitle>
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
+
 
               <div className="mb-6 p-4 bg-gray-100 border border-gray-300 rounded-full">
                 <div className="flex items-start gap-3">
@@ -108,6 +174,7 @@ export default function LoginPage() {
                     placeholder="Enter your Email here"
                     required
                     className="rounded-full py-6 px-6 bg-gray-100 border-none text-black placeholder:text-black/50"
+                    disabled={loading}
                   />
                 </div>
 
@@ -123,13 +190,16 @@ export default function LoginPage() {
                     placeholder="Enter your Password here"
                     required
                     className="rounded-full py-6 px-6 bg-gray-100 border-none text-black placeholder:text-black/50"
+                    disabled={loading}
                   />
                 </div>
 
                 <Button
                   type="submit"
                   className="w-full bg-black text-white rounded-full py-6 text-lg font-semibold hover:bg-gray-800 transition-all mt-8"
+                  disabled={loading}
                 >
+                  {loading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
                   Log In
                 </Button>
               </form>
@@ -150,6 +220,7 @@ export default function LoginPage() {
               <Button
                 onClick={handleGoogleLogin}
                 className="w-full bg-white text-black rounded-full py-6 flex items-center justify-center gap-3 border-2 border-black/20 hover:bg-black/5 transition-all font-medium"
+                disabled={loading}
               >
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path

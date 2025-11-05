@@ -8,6 +8,7 @@ import {
   PlusCircle,
   Globe,
   MessageCircle,
+  Activity,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,6 +18,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { useUser } from '@/firebase';
+import { useEffect, useState } from 'react';
+import { getActivities, type Activity as ActivityType } from '@/lib/activity';
+import { formatDistanceToNow } from 'date-fns';
 
 const assistants = [
   {
@@ -61,27 +66,36 @@ const assistants = [
   },
 ];
 
-const recentActivity = [
-  {
-    icon: <BookUser className="size-5 text-muted-foreground" />,
-    text: 'Completed Japanese Business Meeting scenario',
-    time: '2 hours ago',
-    subtext: 'Role-Play Practice',
-  },
-  {
-    icon: <MessageCircle className="size-5 text-muted-foreground" />,
-    text: 'Asked about visa renewal process',
-    time: '5 hours ago',
-    subtext: 'Expat AI Chat',
-  },
-];
 
 export default function DashboardPage() {
+  const { user, firestore } = useUser();
+  const [recentActivity, setRecentActivity] = useState<ActivityType[]>([]);
+
+  useEffect(() => {
+    if (user && firestore) {
+      getActivities(firestore, user.uid).then(activities => {
+        setRecentActivity(activities.slice(0, 2));
+      });
+    }
+  }, [user, firestore]);
+
+  const getActivityIcon = (type: string) => {
+    switch (type) {
+      case 'chat':
+        return <MessageCircle className="size-5 text-muted-foreground" />;
+      case 'roleplay':
+        return <BookUser className="size-5 text-muted-foreground" />;
+      default:
+        return <Activity className="size-5 text-muted-foreground" />;
+    }
+  };
+
+
   return (
      <div className="flex flex-1 flex-col p-4 md:p-6">
-        <div className="mx-auto max-w-6xl w-full space-y-8">
+        <div className="mx-auto w-full max-w-6xl space-y-8">
           <div>
-             <h1 className="text-3xl font-bold mb-2">Welcome back!</h1>
+             <h1 className="mb-2 text-3xl font-bold">Welcome back!</h1>
             <p className="mb-6 text-lg text-muted-foreground">
               What would you like to do today?
             </p>
@@ -122,24 +136,26 @@ export default function DashboardPage() {
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-xl font-bold">Recent Activity</h3>
               <Button variant="link" asChild>
-                <Link href="#">View All</Link>
+                <Link href="/activity">View All</Link>
               </Button>
             </div>
             <Card>
               <CardContent className="space-y-6 p-6">
-                {recentActivity.map((activity, index) => (
+                 {recentActivity.length > 0 ? recentActivity.map((activity, index) => (
                   <div key={index} className="flex items-start gap-4">
-                    <div className="mt-1">{activity.icon}</div>
+                    <div className="mt-1">{getActivityIcon(activity.type)}</div>
                     <div className="flex-1">
-                      <p className="font-medium">{activity.text}</p>
+                      <p className="font-medium">{activity.title}</p>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <p>{activity.time}</p>
+                        <p>{formatDistanceToNow(activity.createdAt.toDate(), { addSuffix: true })}</p>
                         <span>&bull;</span>
-                        <p>{activity.subtext}</p>
+                        <p>{activity.type.charAt(0).toUpperCase() + activity.type.slice(1)}</p>
                       </div>
                     </div>
                   </div>
-                ))}
+                )) : (
+                  <p className="text-sm text-muted-foreground">No recent activity.</p>
+                )}
               </CardContent>
             </Card>
           </div>

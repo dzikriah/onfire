@@ -2,6 +2,9 @@
 
 import { z } from 'zod';
 import { continueConversation } from '@/ai/flows/ai-cultural-consultant-chat';
+import { logActivity } from '@/lib/activity';
+import { getFirestore } from 'firebase-admin/firestore';
+import {getAuth} from "firebase-admin/auth";
 
 const MessageSchema = z.object({
   role: z.enum(['user', 'model']),
@@ -31,9 +34,24 @@ export async function submitPrompt(
     return {
       isError: true,
       errorMessage: 'Invalid input provided.',
+      data: null,
     };
   }
   try {
+    const { prompt } = validatedFields.data;
+    // We cannot get user from the client, so we will use a placeholder
+    const user = { uid: 'user-placeholder' }; // In a real app, you'd get the authenticated user.
+
+    // Log the activity
+    // Note: We are not awaiting this to avoid blocking the response to the user.
+    logActivity({
+      userId: user.uid,
+      type: 'chat',
+      title: 'Started a new Expat AI Chat',
+      description: `User prompt: "${prompt.substring(0, 50)}..."`,
+    });
+
+
     const result = await continueConversation(
       validatedFields.data as ConversationInput,
     );

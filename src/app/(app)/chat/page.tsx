@@ -9,6 +9,9 @@ import ChatInputBar from "@/components/ChatInputBar"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { submitPrompt, type ChatState } from './actions'
+import { useUser } from "@/firebase"
+import { logActivity } from "@/lib/activity"
+
 
 export interface Message {
   id: string
@@ -25,6 +28,7 @@ const languages = [
 ]
 
 export default function AIExpatChatPage() {
+  const { user, firestore } = useUser();
   const [messages, setMessages] = useState<Message[]>([
       {
         id: '1',
@@ -40,7 +44,7 @@ export default function AIExpatChatPage() {
   const [error, setError] = useState<string | null>(null);
 
   const handleSendMessage = async (content: string) => {
-    if (!content.trim()) return;
+    if (!content.trim() || !user || !firestore) return;
 
     const newMessage: Message = {
       id: Date.now().toString(),
@@ -53,6 +57,14 @@ export default function AIExpatChatPage() {
     setMessages(newMessages)
     setIsTyping(true)
     setError(null);
+
+    // Log user activity (fire-and-forget)
+    logActivity(firestore, {
+        userId: user.uid,
+        type: 'chat',
+        title: 'Expat AI Chat Message Sent',
+        description: `User prompt: "${content.substring(0, 100)}${content.length > 100 ? '...' : ''}"`
+    });
 
     const historyForAI = newMessages.slice(0, -1).map(msg => ({
         role: msg.role,
@@ -167,7 +179,7 @@ export default function AIExpatChatPage() {
           </div>
 
           <ChatArea messages={messages} isTyping={isTyping} />
-          <ChatInputBar onSendMessage={handleSendMessage} disabled={isTyping} currentRole={currentRole} />
+          <ChatInputBar onSendMessage={handleSendMessage} disabled={isTyping || !user} currentRole={currentRole} />
         </div>
       </div>
   )

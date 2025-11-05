@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
@@ -65,7 +66,8 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
 
     setIsProcessing(true)
     setTotalAnswers((prev) => prev + 1)
-    if (selected.isCorrect) {
+    let isCorrectAnswer = selected.isCorrect;
+    if (isCorrectAnswer) {
       setCorrectAnswers((prev) => prev + 1)
     }
 
@@ -77,14 +79,9 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
         message: selected.feedback,
       })
       setShowFeedback(true)
-
-      setTimeout(() => {
-        if (currentSceneIndex < scenario.scenes.length - 1) {
-            // Wait for feedback display before moving to next scene
-        } else {
-          router.push(`/simulation/${params.id}/results?correct=${correctAnswers + (selected.isCorrect ? 1 : 0)}&total=${totalAnswers}`)
-        }
-      }, 2000); // Shorter delay to show feedback before enabling continue
+      
+      // No automatic continue, user must click "Continue"
+      setIsProcessing(false);
 
     }, 1500)
   }
@@ -111,7 +108,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
         },
       ])
     } else {
-       router.push(`/simulation/${params.id}/results?correct=${correctAnswers}&total=${totalAnswers}`);
+       router.push(`/simulation/${params.id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`);
     }
   };
 
@@ -136,7 +133,7 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
             },
         ]);
     } else {
-      router.push(`/simulation/${params.id}/results?correct=${correctAnswers}&total=${totalAnswers}`)
+      router.push(`/simulation/${params.id}/results?correct=${correctAnswers}&total=${scenario.scenes.length}`)
     }
   }
 
@@ -425,3 +422,5 @@ export default function SimulationPage({ params }: { params: { id: string } }) {
     </div>
   )
 }
+
+    

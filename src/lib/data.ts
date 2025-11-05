@@ -1,3 +1,4 @@
+
 export type ResponseOption = {
   id: string;
   text: string;
@@ -151,7 +152,7 @@ export const scenarios: Scenario[] = [
     character: {
         name: 'Sofia',
         role: 'Marketing Lead',
-        emoji: '👩‍巴西',
+        emoji: '👩‍💼',
         trait: 'Expressive'
     },
     keyPhrases: [
@@ -285,3 +286,5 @@ export const progressData = {
     }
   ]
 };
+
+    

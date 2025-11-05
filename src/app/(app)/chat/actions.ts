@@ -1,10 +1,19 @@
 'use server';
 
-import {
-  continueConversation,
-  ConversationInputSchema,
-  type ConversationInput,
-} from '@/ai/flows/ai-cultural-consultant-chat';
+import { z } from 'zod';
+import { continueConversation } from '@/ai/flows/ai-cultural-consultant-chat';
+
+const MessageSchema = z.object({
+  role: z.enum(['user', 'model']),
+  content: z.string(),
+});
+
+export const ConversationInputSchema = z.object({
+  history: z.array(MessageSchema).describe('The conversation history.'),
+  prompt: z.string().describe('The latest user prompt.'),
+});
+export type ConversationInput = z.infer<typeof ConversationInputSchema>;
+
 
 export type ChatState = {
   isError: boolean;

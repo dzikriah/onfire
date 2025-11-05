@@ -2,7 +2,14 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, ArrowLeft, MessageSquare, Drama, CreditCard, Loader2 } from 'lucide-react';
+import {
+  Menu,
+  ArrowLeft,
+  MessageSquare,
+  Drama,
+  CreditCard,
+  Loader2,
+} from 'lucide-react';
 import { useUser } from '@/firebase';
 import { getActivities, type Activity } from '@/lib/activity';
 import { formatDistanceToNow } from 'date-fns';
@@ -13,9 +20,15 @@ export default function ActivityPage() {
   const [filter, setFilter] = useState<ActivityFilter>('all');
   const [activities, setActivities] = useState<Activity[]>([]);
   const [loading, setLoading] = useState(true);
-  const { user, firestore } = useUser();
+  const { user, loading: userLoading, firestore } = useUser();
 
   useEffect(() => {
+    // If the user is still being authenticated, do nothing yet.
+    if (userLoading) {
+      return;
+    }
+
+    // If authentication is done and there's a user, fetch activities.
     if (user && firestore) {
       setLoading(true);
       getActivities(firestore, user.uid)
@@ -27,8 +40,11 @@ export default function ActivityPage() {
           console.error('Error fetching activities:', error);
           setLoading(false);
         });
+    } else {
+      // If authentication is done and there's no user, stop loading.
+      setLoading(false);
     }
-  }, [user, firestore]);
+  }, [user, userLoading, firestore]);
 
   const filteredActivities = activities.filter(activity => {
     if (filter === 'all') return true;
@@ -79,7 +95,9 @@ export default function ActivityPage() {
             </Link>
           </div>
           <div className="mt-4">
-            <h1 className="text-3xl font-bold text-black mb-2">Activity History</h1>
+            <h1 className="text-3xl font-bold text-black mb-2">
+              Activity History
+            </h1>
             <p className="text-base text-black/70">
               View all your past activities and interactions
             </p>
@@ -138,9 +156,9 @@ export default function ActivityPage() {
         {/* Activity List */}
         <div className="soft-card rounded-2xl bg-white p-8 shadow-lg">
           {loading ? (
-             <div className="flex justify-center items-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
-             </div>
+            <div className="flex justify-center items-center py-12">
+              <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
+            </div>
           ) : (
             <div className="space-y-4">
               {filteredActivities.length > 0 ? (
@@ -173,7 +191,8 @@ export default function ActivityPage() {
               ) : (
                 <div className="py-12 text-center">
                   <p className="text-gray-500">
-                    No activities found for this filter.
+                    No activities found. Start a chat or a simulation to see
+                    your history here.
                   </p>
                 </div>
               )}
